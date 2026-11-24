@@ -1,0 +1,17 @@
+.gstack/
+.claude/
+Jewelry/.claude/
+
+# secrets / local tooling — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+*.sql
+*.dump
+*.bak
+*.map
+.agents/

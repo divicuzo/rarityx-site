@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rarityx.co/sitemap.xml
+Sitemap: https://divicuzo.github.io/rarityx-site/sitemap.xml
