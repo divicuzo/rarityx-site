@@ -36,6 +36,8 @@
    ASCENT — FOUNDATION
    ================================================================ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+/* 2026-11-28 mobile fix: width/height attributes forced a fixed pixel height on images, defeating aspect-ratio. */
+img{height:auto}
 
 :root{
   --bg:#330D1E;

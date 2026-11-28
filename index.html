@@ -73,6 +73,8 @@
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 img,video{-webkit-user-drag:none;user-drag:none;user-select:none;}
+/* 2026-11-28 mobile fix: width/height attributes (e.g. 1920x1920) forced a fixed pixel height on images, defeating aspect-ratio and magnifying photos up to 5x. height:auto lets aspect-ratio govern. */
+img{height:auto}
 
 :root{
   --bg:#330D1E;
@@ -443,7 +445,8 @@ picture.rx-pic{display:contents}
 .s05-scroll-text{font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;text-transform:lowercase;color:#c8909e;}
 .s05-img-col{position:relative;overflow:hidden;display:flex;align-items:stretch;}
 .s05-img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block;filter:brightness(.95) contrast(1.05);}
-.s05-4c-overlay{position:absolute;bottom:10%;left:10%;background:rgba(5,5,5,0.88);padding:clamp(20px,3vw,32px);border:1px solid #5a1a2e;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:320px;}
+/* 2026-11-28: 4Cs card moved out of the photo into the left column (it covered the ring) and fills the dead space there. */
+.s05-4c-overlay{position:static;max-width:420px;margin-top:auto;background:#1e0b14;padding:clamp(20px,3vw,32px);border:1px solid #5a1a2e;}
 @supports not (backdrop-filter:blur(10px)){.s05-4c-overlay{background:#2a0818;}}
 .s05-4c-title{font-family:var(--font-display);font-weight:900;font-size:clamp(22px,2.5vw,32px);color:#f5f5f5;letter-spacing:0.04em;margin-bottom:clamp(12px,2vw,20px);text-transform:uppercase;}
 .s05-4c-list{display:flex;flex-direction:column;}
@@ -465,9 +468,9 @@ picture.rx-pic{display:contents}
 @media(max-width:768px){
   .s05-inner{grid-template-columns:minmax(0,1fr);padding:clamp(80px,12vw,120px) clamp(20px,5vw,40px) 40px;min-height:unset;gap:40px;align-items:flex-start;}
   .s05-main{padding-top:0;}
-  .s05-obsession{font-size:clamp(72px,18vw,120px);line-height:0.88;}
+  .s05-obsession{font-size:clamp(56px,16vw,120px);line-height:0.88;} /* 2026-11-28: 72px min wrapped mid-word at 360px (measured 310px text in 262px) */
   .s05-img-col{height:60vw;min-height:280px;}
-  .s05-4c-overlay{left:5%;bottom:8%;max-width:85%;}
+  .s05-4c-overlay{max-width:100%;margin-top:32px;}
   .metrics-row{grid-template-columns:repeat(2,minmax(0,1fr));}
   .metric-tile:nth-child(2){border-right:none;}
   .metric-tile:nth-child(2),.metric-tile:nth-child(3){border-bottom:1px solid #5a1a2e;}
@@ -576,7 +579,7 @@ picture.rx-pic{display:contents}
 @media(prefers-reduced-motion:reduce){.vault-card-img{opacity:1!important;transform:none!important;}}
 
 @media(max-width:900px){.vault-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:600px){.vault-grid{grid-template-columns:minmax(0,1fr);}.vault-card-img-wrap{aspect-ratio:9/16;height:auto;}.vault-title{line-height:0.88;}}
+@media(max-width:600px){.vault-grid{grid-template-columns:minmax(0,1fr);}.vault-card-img-wrap{aspect-ratio:4/3;height:auto;} /* 2026-11-28: 9/16 cropped 4:3 sources to a 42% sliver at 2.4x upscale on mobile */.vault-title{line-height:0.88;}}
 #section-08 .vault-card[data-rx-scale]:nth-child(2){transition-delay:140ms;}
 #section-08 .vault-card[data-rx-scale]:nth-child(3){transition-delay:280ms;}
 .tool-figure{position:absolute;top:clamp(18px,2.2vw,28px);right:clamp(18px,2.2vw,28px);width:44px;height:64px;opacity:0.32;color:#f5f5f5;pointer-events:none;flex-shrink:0;}
@@ -1657,9 +1660,6 @@ body.mob-open{overflow:hidden;touch-action:none;}
     <div class="s05-main">
       <h2 class="s05-obsession" data-s05-reveal>Obsession.</h2>
       <p class="s05-serif" data-s05-reveal>The rarity is not in the stone. It is in the eye that knows where the light should land.</p>
-    </div>
-    <div class="s05-img-col">
-      <picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Emerald_ring_beside_diamond_2K_202607111709-960.avif 960w, Jewelry/Emerald_ring_beside_diamond_2K_202607111709.avif 1920w" sizes="(max-width: 768px) 100vw, min(92vw, 1100px)"><source type="image/webp" srcset="Jewelry/Emerald_ring_beside_diamond_2K_202607111709-960.webp 960w, Jewelry/Emerald_ring_beside_diamond_2K_202607111709.webp 1920w" sizes="(max-width: 768px) 100vw, min(92vw, 1100px)"><img class="s05-img" src="Jewelry/Emerald_ring_beside_diamond_2K_202607111709.jpeg" alt="Emerald ring beside diamond" loading="lazy" decoding="async" width="1920" height="1920" sizes="(max-width: 768px) 100vw, min(92vw, 1100px)"></picture>
       <div class="s05-4c-overlay" data-s05-reveal>
         <div class="s05-4c-title">THE 4Cs</div>
         <div class="s05-4c-list">
@@ -1669,6 +1669,10 @@ body.mob-open{overflow:hidden;touch-action:none;}
           <div class="s05-4c-item s05-4c-last"><span class="s05-4c-key">CARAT</span><span class="s05-4c-desc">Cut quality returns more visual mass per carat than size ever could. We specify by face-up diameter, not weight.</span></div>
         </div>
       </div>
+    </div>
+    <div class="s05-img-col">
+      <picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Emerald_ring_beside_diamond_2K_202607111709-960.avif 960w, Jewelry/Emerald_ring_beside_diamond_2K_202607111709.avif 1920w" sizes="(max-width: 768px) 100vw, min(92vw, 1100px)"><source type="image/webp" srcset="Jewelry/Emerald_ring_beside_diamond_2K_202607111709-960.webp 960w, Jewelry/Emerald_ring_beside_diamond_2K_202607111709.webp 1920w" sizes="(max-width: 768px) 100vw, min(92vw, 1100px)"><img class="s05-img" src="Jewelry/Emerald_ring_beside_diamond_2K_202607111709.jpeg" alt="Emerald ring beside diamond" loading="lazy" decoding="async" width="1920" height="1920" sizes="(max-width: 768px) 100vw, min(92vw, 1100px)"></picture>
+
     </div>
   </div>
   <div class="metrics-row">

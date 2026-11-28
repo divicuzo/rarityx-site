@@ -10,6 +10,8 @@
   --muted:#c0bcc8;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+/* 2026-11-28 mobile fix: width/height attributes (e.g. 1920x1920) forced a fixed pixel height on images, defeating aspect-ratio and magnifying photos up to 5x inside tall mobile frames. height:auto lets aspect-ratio govern. */
+img{height:auto}
 html,body{overflow-x:clip}
 body{background:#330D1E;color:var(--text);font-family:'Outfit',sans-serif;font-weight:300}
 ::selection{background:#c8c8c8;color:#050505}
