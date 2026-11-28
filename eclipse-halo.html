@@ -96,6 +96,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  align-items: center;
+  text-align: center;
   padding: 0 4vw 9vh;
   pointer-events: none;
 }
@@ -136,7 +138,8 @@
 .scroll-hint {
   position: absolute;
   bottom: 30px;
-  right: 4vw;
+  left: 50%;
+  transform: translateX(-50%);
   font-family: 'Space Mono', monospace;
   font-size: 10px;
   color: rgba(200,200,200,0.45);
@@ -277,12 +280,15 @@
 .story-scrub-copy {
   position: absolute;
   top: 50%;
-  left: 5vw;
-  transform: translateY(-50%);
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 2;
   display: flex;
   flex-direction: column;
-  max-width: 44ch;
+  align-items: center;
+  text-align: center;
+  width: min(92vw, 44ch);
+  max-width: 92vw;
 }
 .ss-eyebrow {
   font-family: 'Space Mono', monospace;
@@ -306,11 +312,13 @@
   width: 44px;
   height: 1px;
   background: var(--chrome);
-  margin-bottom: 32px;
+  margin: 0 auto 32px;
 }
 .ss-annotation {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 3px;
   margin-bottom: 22px;
   opacity: 0;
@@ -470,8 +478,15 @@
    ══════════════════════════════════════════ */
 @media (max-width: 768px) {
   .story-scrub-copy {
-    max-width: 90vw;
-    left: 4vw;
+    width: min(92vw, 44ch);
+    max-width: 92vw;
+    left: 50%;
+  }
+  .ss-annotation {
+    transform: translateY(10px);
+  }
+  .ss-annotation.in {
+    transform: translateY(0);
   }
   #tot-vid {
     opacity: .44;

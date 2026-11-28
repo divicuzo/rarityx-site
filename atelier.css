@@ -100,7 +100,8 @@ picture.rx-pic{display:contents}
     display:flex;
     flex-direction:column;
     justify-content:flex-end;
-    align-items:flex-start;
+    align-items:center;
+    text-align:center;
     padding:0 5vw 22px;
   }
   .rx-light-hero .stage-a .model{
@@ -110,19 +111,21 @@ picture.rx-pic{display:contents}
     font-size:clamp(44px,12vw,68px);
     line-height:.86;
     max-width:92vw;
-    margin:0 0 8px;
+    margin:0 auto 8px;
+    text-align:center;
   }
   .rx-light-hero .stage-a .tag{
     position:relative;
     top:auto;left:auto;right:auto;
     transform:none;
-    text-align:left;
+    text-align:center;
+    margin-left:auto;margin-right:auto;
     max-width:36ch;
     font-size:15px;
     line-height:1.45;
   }
   .rx-light-hero .stage-a .scroll-hint{
-    position:relative;left:auto;bottom:auto;transform:none;margin-top:14px;
+    position:relative;left:auto;bottom:auto;transform:none;margin-top:14px;text-align:center;
   }
   .finale-cta a,.finale-cta-link,.fin-cta{
     white-space:normal;

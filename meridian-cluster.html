@@ -65,7 +65,7 @@
   position:absolute; inset:0; z-index:3;
   pointer-events:none;
   display:flex; flex-direction:column;
-  justify-content:flex-end; padding:0 4vw 9vh;
+  justify-content:flex-end; align-items:center; text-align:center; padding:0 4vw 9vh;
 }
 .stage-a .idx {
   font-family:'Space Mono',monospace; font-size:11px;
@@ -87,7 +87,7 @@
   font-family:'Bodoni Moda',serif; font-style:italic;
   font-weight:300; font-size:clamp(17px,2vw,24px);
   color:rgba(245,245,245,.60); max-width:36ch;
-  margin-top:20px; line-height:1.52;
+  margin-top:20px; margin-left:auto; margin-right:auto; line-height:1.52;
 }
 .stage-a .scroll-hint {
   font-family:'Space Mono',monospace; font-size:10px;
@@ -146,7 +146,7 @@
 
 /* ── REVEAL SECTION ── */
 #reveal { position:relative; height:280vh; background:#080812; }
-#reveal-sticky { position:sticky; top:0; height:100vh; overflow:hidden; }
+#reveal-sticky { position:sticky; top:0; height:100vh; height:100dvh; overflow:hidden; }
 
 #reveal-img {
   position:absolute; top:50%; left:50%;
@@ -641,9 +641,9 @@
     <div id="reveal-crosshair" aria-hidden="true"></div>
 
     <div id="reveal-coords" aria-hidden="true">
-      <span class="rev-coord" style="top:20%;right:calc(50% - clamp(175px,20vw,280px))">BRANCH AXIS</span>
-      <span class="rev-coord" style="top:48%;right:calc(50% - clamp(195px,22vw,300px))">PLATINUM &#xB7; 950 Pt</span>
-      <span class="rev-coord" style="top:70%;right:calc(50% - clamp(168px,19vw,268px))">PEAR CUT</span>
+      <span class="rev-coord" style="top:20%;right:calc(50% - clamp(150px,20vw,280px))">BRANCH AXIS</span>
+      <span class="rev-coord" style="top:48%;right:calc(50% - clamp(150px,22vw,300px))">PLATINUM &#xB7; 950 Pt</span>
+      <span class="rev-coord" style="top:70%;right:calc(50% - clamp(140px,19vw,268px))">PEAR CUT</span>
     </div>
 
     <span id="reveal-label" aria-hidden="true">MERIDIAN SURVEY &middot; BRANCH MAP</span>

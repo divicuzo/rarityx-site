@@ -34,11 +34,11 @@
 #hero{position:relative;height:100vh;height:100dvh;overflow:hidden;background:#0a0a0a}
 #hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #hero .scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,5,5,.3) 0%,transparent 45%,rgba(5,5,5,.6) 100%)}
-.hero-type{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 8vh}
+.hero-type{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 4vw 8vh}
 .hero-type .idx{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#d9d9d5;margin-bottom:14px}
 .hero-type h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(58px,11vw,168px);line-height:.88;color:var(--text)}
 .hero-type h1 em{display:block;font-family:'Bodoni Moda',serif;font-style:normal;font-weight:300;text-transform:none;font-size:.42em;line-height:1.15;color:#e8e6df;padding-bottom:.12em}
-.hero-type .scroll-hint{position:absolute;bottom:28px;right:4vw;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#b9b9b4}
+.hero-type .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#b9b9b4}
 
 /* signature motion: fragment strips — the hero image sliced into 7 vertical
    slivers that shear apart as you scroll out of the hero */
@@ -245,11 +245,11 @@
 .scrub-v7-sticky{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
 #seq-canvas-v7{position:absolute;inset:0;width:100%;height:100%}
 .v7-overlay{position:absolute;inset:0;z-index:2;pointer-events:none}
-.v7-stage-a{position:absolute;bottom:10vh;left:6vw;opacity:1;transition:opacity 120ms cubic-bezier(.23,1,.32,1)}
+.v7-stage-a{position:absolute;bottom:10vh;left:50%;transform:translateX(-50%);text-align:center;width:min(92vw,640px);opacity:1;transition:opacity 120ms cubic-bezier(.23,1,.32,1)}
 .v7-stage-a .v7-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#d9d9d5;margin-bottom:10px}
 .v7-stage-a h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(44px,7.5vw,110px);line-height:.9;color:var(--text)}
-.v7-stage-b{position:absolute;top:50%;right:6vw;transform:translateY(-50%);opacity:0;transition:opacity 120ms cubic-bezier(.23,1,.32,1);text-align:right}
-.v7-stage-b p{font-family:'Bodoni Moda',serif;font-style:normal;font-weight:300;font-size:clamp(18px,2.2vw,28px);color:#d4d4d0;line-height:1.6;max-width:28ch}
+.v7-stage-b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity 120ms cubic-bezier(.23,1,.32,1);text-align:center}
+.v7-stage-b p{font-family:'Bodoni Moda',serif;font-style:normal;font-weight:300;font-size:clamp(18px,2.2vw,28px);color:#d4d4d0;line-height:1.6;max-width:28ch;margin-left:auto;margin-right:auto}
 .v7-bar{position:absolute;left:0;bottom:0;height:2px;background:#c8c8c8;width:0;z-index:3}
 @media(prefers-reduced-motion:reduce){#scrub-v7{height:auto}.scrub-v7-sticky{position:relative;height:auto}}
 @media (max-width:768px){
@@ -281,7 +281,7 @@
       </div>
     </div>
     <div class="v7-bar" id="v7-bar"></div>
-    <span class="scroll-hint" style="position:absolute;bottom:28px;right:4vw;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#b9b9b4;z-index:4;pointer-events:none">Scroll &#8595;</span>
+    <span class="scroll-hint" style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#b9b9b4;z-index:4;pointer-events:none">Scroll &#8595;</span>
   </div>
 </section>
 
