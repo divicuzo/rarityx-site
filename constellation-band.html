@@ -77,8 +77,9 @@
 }
 .atlas-type h1 {
   font-family:'Barlow Condensed',sans-serif; font-weight:900;
-  font-size:clamp(62px,11vw,178px); line-height:.86;
+  font-size:clamp(62px,11vw,150px); line-height:.86;
   text-transform:uppercase; color:var(--text); margin:0;
+  overflow-wrap:normal; word-break:normal; hyphens:none;
 }
 /* em removed — subtitle now .atlas-subtitle */
 .atlas-type .scroll-hint {
@@ -443,7 +444,7 @@
   .gallery-cell[data-reveal]:hover { transform:scale(1.02); }
 }
 @media (max-width:580px) {
-  .atlas-type h1 { font-size:clamp(40px,13vw,62px); }
+  .atlas-type h1 { font-size:clamp(30px,10vw,62px); }
   .gallery-grid { grid-template-columns:minmax(0,1fr); }
   .gallery-cell:nth-child(3) { grid-column:auto; }
   .gallery-cell:nth-child(3) img { aspect-ratio:4/5; }
