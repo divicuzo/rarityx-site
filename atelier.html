@@ -124,7 +124,6 @@ ul,ol{list-style:none;}
 @media(max-width:768px){.finale-cta a,.imgseq-caption-link{min-height:44px;white-space:normal}}
 picture.rx-pic{display:contents}
 :focus-visible{outline:1px solid var(--accent);outline-offset:3px;}
-:focus:not(:focus-visible){outline:none;}
 
 ::-webkit-scrollbar{width:4px;height:4px;}
 ::-webkit-scrollbar-track{background:var(--bg);}
@@ -182,7 +181,7 @@ picture.rx-pic{display:contents}
 .nav-drop-item{display:block;font-family:'Space Mono',monospace;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#c8909e;text-decoration:none;padding:10px 20px;transition:color .15s,background .15s;white-space:nowrap;}
 .nav-drop-item:hover{color:#f5f5f5;background:rgba(90,26,46,0.5);}
 .s09-piece-list{display:flex;flex-direction:column;gap:0;margin-top:10px;}
-.s09-piece-item{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#c8909e;text-decoration:none;padding:7px 0;border-bottom:1px solid rgba(90,26,46,.3);transition:color .2s,padding-left .2s;display:block;}
+.s09-piece-item{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#c8909e;text-decoration:none;padding:7px 0;border-bottom:1px solid rgba(90,26,46,.3);transition:color .2s,padding-left .2s;display:flex;align-items:center;min-height:44px;}
 .s09-piece-item:last-child{border-bottom:none;}
 .s09-piece-item:hover{color:#f5f5f5;padding-left:8px;}
 
@@ -194,6 +193,7 @@ picture.rx-pic{display:contents}
 
 @media(max-width:768px){
   .header-inner{padding:0 20px;grid-template-columns:auto minmax(0,1fr) auto;}
+  .section-nav{display:none;}
   .header-left{display:none;}
   .header-center{justify-content:flex-start;}
   .nav-links{display:none;}
@@ -341,7 +341,7 @@ picture.rx-pic{display:contents}
 @media(prefers-reduced-motion:reduce){.horiz-track{transform:none!important;}#section-02{height:auto!important;}.horiz-pin{position:relative;height:auto;overflow:visible;}.horiz-track{flex-direction:column;}.origin-card{flex:none;width:100%;min-height:100dvh;grid-template-columns:minmax(0,1fr);}.origin-year{clip-path:none;}.oc-era,.oc-title,.origin-body{opacity:1;transform:none;}.oc-img{clip-path:none;}.oc-img video{transform:none;}.oc-rule{width:48px;}.oc-dots{display:none;}}
 
 /* Mobile: vertical stack */
-@media(max-width:767px){#section-02{height:auto!important;}.horiz-pin{position:relative;height:auto;overflow-y:auto;}.horiz-track{flex-direction:column;height:auto;transform:none!important;}.origin-card{flex:none;width:100%;min-height:auto;height:auto;display:flex;flex-direction:column;position:relative;border-right:none;border-bottom:1px solid #5a1a2e;}.oc-img{position:relative!important;height:62vw;clip-path:none;width:100%;flex-shrink:0;inset:auto!important;}.oc-img::after{background:linear-gradient(to bottom,transparent 35%,rgba(8,1,5,0.80) 100%)!important;}.origin-year{font-size:clamp(64px,18vw,100px);position:absolute;top:6px;right:4px;bottom:auto;z-index:3;transform:none;opacity:1;transition:none;}.oc-content{position:relative!important;width:100%;padding:24px 24px 44px;inset:auto!important;}.origin-timeline-bar{display:none;}.oc-dots{display:none;}.oc-era,.oc-title,.origin-body{opacity:1!important;transform:none!important;transition:none;}.oc-img video{transform:none;opacity:1!important;transition:none;}.oc-rule{width:48px!important;transition:none;}}
+@media(max-width:767px){#section-02{height:auto!important;}.horiz-pin{position:relative;height:auto;overflow-y:auto;}.horiz-track{flex-direction:column;height:auto;transform:none!important;}.origin-card{flex:none;width:100%;min-height:auto;height:auto;display:flex;flex-direction:column;position:relative;border-right:none;border-bottom:1px solid #5a1a2e;}.oc-num{position:static;padding:20px 24px 0;}.oc-img{position:relative!important;height:62vw;clip-path:none;width:100%;flex-shrink:0;inset:auto!important;}.oc-img::after{background:linear-gradient(to bottom,transparent 35%,rgba(8,1,5,0.80) 100%)!important;}.origin-year{font-size:clamp(64px,18vw,100px);position:absolute;top:6px;right:4px;bottom:auto;z-index:3;transform:none;opacity:1;transition:none;}.oc-content{position:relative!important;width:100%;padding:24px 24px 44px;inset:auto!important;}.origin-timeline-bar{display:none;}.oc-dots{display:none;}.oc-era,.oc-title,.origin-body{opacity:1!important;transform:none!important;transition:none;}.oc-img video{transform:none;opacity:1!important;transition:none;}.oc-rule{width:48px!important;transition:none;}}
 
 /* ============================================================
    SECTION 03 - SUPPLY CHAIN
@@ -381,7 +381,7 @@ picture.rx-pic{display:contents}
 .s04-header{padding:clamp(80px,10vw,140px) clamp(24px,8vw,120px) clamp(60px,7vw,100px);background:#330D1E;border-bottom:1px solid #5a1a2e;overflow:hidden;}
 .s04-header-inner{display:flex;flex-direction:column;gap:20px;}
 .s04-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#c8a8bc;display:block;}
-.s04-wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(72px,13vw,180px);line-height:0.9;text-transform:uppercase;color:#f5f5f5;letter-spacing:-0.02em;white-space:nowrap;}
+.s04-wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(56px,8vw,116px);line-height:0.9;text-transform:uppercase;color:#f5f5f5;letter-spacing:-0.02em;white-space:nowrap;}
 .s04-wordmark-of{font-family:'Bodoni Moda', 'Didot',serif;font-weight:300;font-style:italic;font-size:clamp(52px,9vw,128px);color:#c8c8c8;vertical-align:baseline;margin:0 0.04em;letter-spacing:0;}
 .stack-wrapper{position:relative;background:#330D1E;}
 .stack-card{position:sticky;top:0;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;background:#330D1E;border-bottom:1px solid #5a1a2e;transform-origin:top center;will-change:transform,opacity;overflow:hidden;}
@@ -417,7 +417,7 @@ picture.rx-pic{display:contents}
   .s04-header{padding:clamp(60px,7vw,100px) clamp(20px,4vw,80px) clamp(40px,4vw,60px);}
 }
 @media(max-width:767px){
-  .s04-wordmark{white-space:normal;font-size:clamp(36px,10.5vw,100px);}
+  .s04-wordmark{white-space:normal;font-size:clamp(32px,8.5vw,64px);}
   .stack-card{position:relative;top:auto;min-height:auto;transform:none!important;opacity:1!important;}
   .card-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-items:stretch;min-height:auto;}
   .card-content{padding:48px 24px 56px;order:2;}
@@ -559,8 +559,8 @@ picture.rx-pic{display:contents}
 #section-08{background:#2a0818;padding:clamp(80px,10vw,140px) clamp(24px,8vw,120px) clamp(80px,8vw,120px);min-height:100dvh;display:flex;flex-direction:column;position:relative;z-index:5;}
 .s08-eyebrow{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#888888;margin-bottom:24px;}
 .s08-header{margin-bottom:clamp(40px,6vw,80px);}
-.vault-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(80px,12vw,160px);text-transform:uppercase;color:#f5f5f5;letter-spacing:-0.02em;line-height:0.85;}
-.vault-sub{font-family:'Space Mono',monospace;font-size:14px;letter-spacing:0.18em;text-transform:uppercase;color:#888888;margin-top:20px;}
+.vault-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(80px,12vw,160px);text-transform:uppercase;color:#f5f5f5;letter-spacing:-0.02em;line-height:1.0;}
+.vault-sub{font-family:'Space Mono',monospace;font-size:14px;letter-spacing:0.18em;text-transform:uppercase;color:#888888;margin-top:28px;}
 .vault-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#5a1a2e;margin:0 calc(-1 * clamp(24px,8vw,120px));flex:1;}
 .vault-card{background:#2a0818;overflow:hidden;position:relative;display:flex;flex-direction:column;}
 .vault-card-img-wrap{overflow:hidden;aspect-ratio:9/16;width:100%;position:relative;transform:scale(1.03);transition:transform 500ms cubic-bezier(0.23,1,0.32,1);}
@@ -575,7 +575,7 @@ picture.rx-pic{display:contents}
 .vault-detail{font-family:'Space Mono',monospace;font-size:15px;color:#999999;line-height:1.8;margin-bottom:20px;flex:1;}
 .vault-cta{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#888;border:1px solid #2a2a2a;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;transition:border-color 200ms ease,color 200ms ease;cursor:pointer;align-self:flex-start;}
 .vault-cta:hover{border-color:#888;color:#f5f5f5;}
-.vault-restricted{border-top:1px solid #5a1a2e;padding:20px clamp(24px,8vw,120px);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:#666666;margin:0 calc(-1 * clamp(24px,8vw,120px));}
+.vault-restricted{border-top:1px solid #5a1a2e;padding:20px clamp(24px,8vw,120px);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:#a89a9e;margin:0 calc(-1 * clamp(24px,8vw,120px));}
 @media(prefers-reduced-motion:reduce){.vault-card-img{opacity:1!important;transform:none!important;}}
 
 @media(max-width:900px){.vault-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
@@ -756,7 +756,7 @@ picture.rx-pic{display:contents}
   font-weight: 700;
   font-size: 11px;
   letter-spacing: 0.25em;
-  color: #444;
+  color: #a8a8a8;
   text-transform: uppercase;
 }
 .chicago-divider {
@@ -1066,7 +1066,7 @@ picture.rx-pic{display:contents}
 .imgseq-caption{position:absolute;left:50%;bottom:clamp(28px,4vw,56px);z-index:4;pointer-events:none;width:min(92vw,46ch);max-width:92vw;text-align:center;opacity:0;transform:translate(-50%,16px);transition:opacity 0.9s cubic-bezier(0.22,1,0.36,1),transform 0.9s cubic-bezier(0.22,1,0.36,1);}
 .imgseq-caption.in{opacity:1;transform:translate(-50%,0);}
 .imgseq-caption-eyebrow{display:none;}
-.imgseq-caption-link{display:inline-block;margin-top:14px;pointer-events:auto;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#f5f5f5;text-decoration:none;border-bottom:1px solid rgba(245,245,245,0.4);padding-bottom:4px;transition:border-color 0.25s ease,transform 0.16s cubic-bezier(0.23,1,0.32,1);text-shadow:0 1px 8px rgba(0,0,0,0.7);}
+.imgseq-caption-link{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;pointer-events:auto;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#f5f5f5;text-decoration:none;border:1px solid rgba(245,245,245,0.65);padding:12px 18px;transition:border-color 0.25s ease,background 0.25s ease,transform 0.16s cubic-bezier(0.23,1,0.32,1);}
 .imgseq-caption-link:hover{border-color:#f5f5f5;}
 .imgseq-caption-link:active{transform:scale(0.98);}
 .imgseq-caption-title{font-family:'Bodoni Moda','Didot',serif;font-style:italic;font-weight:300;font-size:clamp(24px,3vw,38px);color:#f5f5f5;line-height:1.15;text-shadow:0 2px 16px rgba(0,0,0,0.7),0 1px 3px rgba(0,0,0,0.85);}
@@ -1114,8 +1114,8 @@ body.mob-open .mob-menu-btn span:nth-child(3){transform:translateY(-7px) rotate(
 .mob-menu-btn::after{content:"";position:absolute;inset:-15px -11px;}
 
 /* ── MOBILE NAV OVERLAY ── */
-.mob-nav-overlay{position:fixed;inset:0;z-index:200;background:rgba(51,13,30,0.98);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity 0.28s ease,transform 0.28s cubic-bezier(.16,1,.3,1);}
-.mob-nav-overlay.is-open{opacity:1;pointer-events:auto;transform:translateY(0);}
+.mob-nav-overlay{position:fixed;inset:0;z-index:200;background:rgba(51,13,30,0.98);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity 0.28s ease,transform 0.28s cubic-bezier(.16,1,.3,1),visibility 0s linear 0.28s;}
+.mob-nav-overlay.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity 0.28s ease,transform 0.28s cubic-bezier(.16,1,.3,1),visibility 0s;}
 body.mob-open{overflow:hidden;touch-action:none;}
 .mob-nav-inner{display:flex;flex-direction:column;flex:1;padding:calc(env(safe-area-inset-top,0px) + 80px) 32px calc(env(safe-area-inset-bottom,0px) + 40px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
 .mob-nav-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);right:20px;font-size:24px;line-height:1;color:var(--text-muted);background:none;border:none;cursor:pointer;padding:10px;z-index:210;-webkit-tap-highlight-color:transparent;}
@@ -1148,7 +1148,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
       </div>
     </div>
     <div class="header-center">
-      <a href="#" class="wordmark"><img src="Jewelry/LOGO_transparent.webp" alt="RarityX" class="header-logo"></a>
+      <a href="#section-vseq-hero" class="wordmark"><img src="Jewelry/LOGO_transparent.webp" alt="RarityX" class="header-logo"></a>
     </div>
     <nav class="header-right">
       <button class="mob-menu-btn" id="mob-menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="mob-nav-overlay"><span></span><span></span><span></span></button>
@@ -1230,7 +1230,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
     <canvas id="vseq-hero-canvas" class="imgseq-canvas" aria-hidden="true"></canvas>
     <div class="imgseq-scrim" aria-hidden="true"></div>
     <div class="imgseq-caption" id="vseq-hero-caption">
-      <span class="imgseq-caption-eyebrow">Fig.00 — The Ring</span>
+      <span class="imgseq-caption-eyebrow">Fig. 00 · The Ring</span>
       <p class="imgseq-caption-title">Every curve considered, from sketch to setting.</p>
       <a class="imgseq-caption-link" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Start with a conversation</a>
     </div>
@@ -1370,32 +1370,32 @@ body.mob-open{overflow:hidden;touch-action:none;}
 <!-- IMAGE MARQUEE — RINGS BELT -->
 <div class="img-marquee-section img-marquee-section--rings" aria-hidden="true">
   <div class="img-marquee-track">
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_0190205ab0.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_0190205ab0.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_0190205ab0.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_2e91a5d43e.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_2e91a5d43e.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_2e91a5d43e.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_0190205ab0.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_0190205ab0.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_0190205ab0.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_2e91a5d43e.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_2e91a5d43e.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_2e91a5d43e.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_30bec667b0.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_34488083f7.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_34488083f7.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_34488083f7.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_34488083f7.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_34488083f7.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_34488083f7.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_363a924410.jpg" alt="" loading="lazy" decoding="async"></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_4297d08ccf.jpg" alt="" loading="lazy" decoding="async"></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_47a743863d.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_5d42587dcb-960.avif 960w, Jewelry/Whisk_5d42587dcb.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_5d42587dcb-960.webp 960w, Jewelry/Whisk_5d42587dcb.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_5d42587dcb.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_5f0fd0e4b2-960.avif 960w, Jewelry/Whisk_5f0fd0e4b2.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_5f0fd0e4b2-960.webp 960w, Jewelry/Whisk_5f0fd0e4b2.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_5f0fd0e4b2.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_5d42587dcb-960.avif 960w, Jewelry/Whisk_5d42587dcb.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_5d42587dcb-960.webp 960w, Jewelry/Whisk_5d42587dcb.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_5d42587dcb.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_5f0fd0e4b2-960.avif 960w, Jewelry/Whisk_5f0fd0e4b2.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_5f0fd0e4b2-960.webp 960w, Jewelry/Whisk_5f0fd0e4b2.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_5f0fd0e4b2.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_92fd25b4a5.jpg" alt="" loading="lazy" decoding="async"></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_ab5c9d5cf9.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_ca4da0a7b3-960.avif 960w, Jewelry/Whisk_ca4da0a7b3.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_ca4da0a7b3-960.webp 960w, Jewelry/Whisk_ca4da0a7b3.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_ca4da0a7b3.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_ca4da0a7b3-960.avif 960w, Jewelry/Whisk_ca4da0a7b3.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_ca4da0a7b3-960.webp 960w, Jewelry/Whisk_ca4da0a7b3.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_ca4da0a7b3.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_cbabd445f5.jpg" alt="" loading="lazy" decoding="async"></div>
     <!-- duplicated for seamless loop -->
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_0190205ab0.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_0190205ab0.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_0190205ab0.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_2e91a5d43e.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_2e91a5d43e.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_2e91a5d43e.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_0190205ab0.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_0190205ab0.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_0190205ab0.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_2e91a5d43e.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_2e91a5d43e.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_2e91a5d43e.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_30bec667b0.webp" alt="" loading="lazy" decoding="async"></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_34488083f7.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_34488083f7.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_34488083f7.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_34488083f7.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_34488083f7.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_34488083f7.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_363a924410.jpg" alt="" loading="lazy" decoding="async"></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_4297d08ccf.jpg" alt="" loading="lazy" decoding="async"></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_47a743863d.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_5d42587dcb-960.avif 960w, Jewelry/Whisk_5d42587dcb.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_5d42587dcb-960.webp 960w, Jewelry/Whisk_5d42587dcb.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_5d42587dcb.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_5f0fd0e4b2-960.avif 960w, Jewelry/Whisk_5f0fd0e4b2.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_5f0fd0e4b2-960.webp 960w, Jewelry/Whisk_5f0fd0e4b2.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_5f0fd0e4b2.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_5d42587dcb-960.avif 960w, Jewelry/Whisk_5d42587dcb.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_5d42587dcb-960.webp 960w, Jewelry/Whisk_5d42587dcb.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_5d42587dcb.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_5f0fd0e4b2-960.avif 960w, Jewelry/Whisk_5f0fd0e4b2.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_5f0fd0e4b2-960.webp 960w, Jewelry/Whisk_5f0fd0e4b2.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_5f0fd0e4b2.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_92fd25b4a5.jpg" alt="" loading="lazy" decoding="async"></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_ab5c9d5cf9.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_ca4da0a7b3-960.avif 960w, Jewelry/Whisk_ca4da0a7b3.avif 1408w" sizes="180px"><source type="image/webp" srcset="Jewelry/Whisk_ca4da0a7b3-960.webp 960w, Jewelry/Whisk_ca4da0a7b3.webp 1408w" sizes="180px"><img src="Jewelry/Whisk_ca4da0a7b3.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/Whisk_ca4da0a7b3-960.avif 960w, Jewelry/Whisk_ca4da0a7b3.avif 1408w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/Whisk_ca4da0a7b3-960.webp 960w, Jewelry/Whisk_ca4da0a7b3.webp 1408w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/Whisk_ca4da0a7b3.jpg" alt="" loading="lazy" decoding="async" width="1408" height="768" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
     <div class="img-marquee-item"><img src="Jewelry/Whisk_cbabd445f5.jpg" alt="" loading="lazy" decoding="async"></div>
   </div>
 </div>
@@ -1451,7 +1451,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
           <p class="oc-era">The First Ring</p>
           <div class="oc-rule" aria-hidden="true"></div>
           <p class="oc-title">The First Gift</p>
-          <p class="origin-body">Archduke Maximilian of Austria commissions a diamond ring for Mary of Burgundy — the first recorded diamond engagement ring. A single gesture creates a cultural convention that outlasts the empire that commissioned it.</p>
+          <p class="origin-body">Archduke Maximilian of Austria commissions a diamond ring for Mary of Burgundy, the first recorded diamond engagement ring. A single gesture creates a cultural convention that outlasts the empire that commissioned it.</p>
         </div>
         <div class="oc-img" aria-hidden="true">
           <video muted loop playsinline poster="Jewelry/Portfolio_pieces_vids/diam_huggie_earring.poster.jpg" preload="none"><source src="Jewelry/Portfolio_pieces_vids/diam_huggie_earring.mp4" type="video/mp4"></video>
@@ -1535,7 +1535,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
           <p class="oc-era">The Designer Era</p>
           <div class="oc-rule" aria-hidden="true"></div>
           <p class="oc-title">Point of View</p>
-          <p class="origin-body">The supply chain is visible. D2C ateliers source direct. The 4Cs are understood by the client. What remains as the genuine differentiator — the thing that cannot be priced by weight or grade — is the designer's point of view. RarityX was founded on this position.</p>
+          <p class="origin-body">The supply chain is visible. D2C ateliers source direct. The 4Cs are understood by the client. What remains as the genuine differentiator, the thing that cannot be priced by weight or grade, is the designer's point of view. RarityX was founded on this position.</p>
         </div>
         <div class="oc-img" aria-hidden="true">
           <video muted loop playsinline preload="none" poster="Jewelry/Portfolio_pieces_vids/Big_radiant_fancy_ring.poster.jpg"><source src="Jewelry/Portfolio_pieces_vids/Big_radiant_fancy_ring.mp4" type="video/mp4"></video>
@@ -1591,8 +1591,8 @@ body.mob-open{overflow:hidden;touch-action:none;}
         <div class="card-content">
           <div class="card-num" aria-hidden="true">01</div>
           <p class="card-sub">Value / Durability / Sustainability</p>
-          <h3 class="card-concept">Sustainable value.<br>No maintenance required.</h3>
-          <p class="card-body">A D/IF round brilliant in 2024 clears customs in a jacket pocket. A GIA certificate transfers ownership with a signature. No storage fees. No depreciation infrastructure. The asset wears itself.</p>
+          <h3 class="card-concept">Sustainable value, with no maintenance required.</h3>
+          <p class="card-body">A D/IF round brilliant in 2024 clears customs in a jacket pocket. A GIA certificate transfers ownership with a signature. The asset wears itself. Storage and depreciation stay out of the picture.</p>
           <div class="card-label"><span class="card-label-line"></span><span class="card-label-text">Sustained Value</span></div>
         </div>
         <div class="card-image-wrap">
@@ -1640,7 +1640,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
           <div class="card-num" aria-hidden="true">04</div>
           <p class="card-sub">Design / Authorship / Intent</p>
           <h3 class="card-concept">Drawn first.<br>Worn forever.</h3>
-          <p class="card-body">The designer's hand precedes every element. Form, proportion, setting logic — resolved on paper before metal is cut. The piece that results carries its authorship forward, outlasting both.</p>
+          <p class="card-body">The designer's hand precedes every element. Form, proportion, setting logic: resolved on paper before metal is cut. The piece that results carries its authorship forward, outlasting both.</p>
           <div class="card-label"><span class="card-label-line"></span><span class="card-label-text">The Design Object</span></div>
         </div>
         <div class="card-image-wrap">
@@ -1663,10 +1663,10 @@ body.mob-open{overflow:hidden;touch-action:none;}
       <div class="s05-4c-overlay" data-s05-reveal>
         <div class="s05-4c-title">THE 4Cs</div>
         <div class="s05-4c-list">
-          <div class="s05-4c-item"><span class="s05-4c-key">CUT</span><span class="s05-4c-desc">Where the designer's intent is visible. Light performance is designed, not found.</span></div>
-          <div class="s05-4c-item"><span class="s05-4c-key">COLOR</span><span class="s05-4c-desc">D–F for cold light. G–H for warmth against skin. The choice is contextual, not hierarchical.</span></div>
-          <div class="s05-4c-item"><span class="s05-4c-key">CLARITY</span><span class="s05-4c-desc">The inclusion that nobody sees matters less than the one that catches afternoon light. Eye-clean is a minimum, not a ceiling.</span></div>
-          <div class="s05-4c-item s05-4c-last"><span class="s05-4c-key">CARAT</span><span class="s05-4c-desc">Cut quality returns more visual mass per carat than size ever could. We specify by face-up diameter, not weight.</span></div>
+          <div class="s05-4c-item"><span class="s05-4c-key">CUT</span><span class="s05-4c-desc">Where the designer's intent is visible. Light performance is designed into every stone.</span></div>
+          <div class="s05-4c-item"><span class="s05-4c-key">COLOR</span><span class="s05-4c-desc">D–F for cold light. G–H for warmth against skin. The choice follows the design and the wearer.</span></div>
+          <div class="s05-4c-item"><span class="s05-4c-key">CLARITY</span><span class="s05-4c-desc">The inclusion that nobody sees matters less than the one that catches afternoon light. Eye-clean is where clarity starts.</span></div>
+          <div class="s05-4c-item s05-4c-last"><span class="s05-4c-key">CARAT</span><span class="s05-4c-desc">Cut quality returns more visual mass per carat than size ever could. We specify by face-up diameter.</span></div>
         </div>
       </div>
     </div>
@@ -1678,7 +1678,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
   <div class="metrics-row">
     <div class="metric-tile" data-s05-metric><div class="metric-num">4C</div><div class="metric-label">The grading system</div></div>
     <div class="metric-tile" data-s05-metric><div class="metric-num">57+</div><div class="metric-label">Facets in a brilliant cut</div></div>
-    <div class="metric-tile" data-s05-metric><div class="metric-num">~10B</div><div class="metric-label">Carats mined annually</div></div>
+    <div class="metric-tile" data-s05-metric><div class="metric-num">~120M</div><div class="metric-label">Carats mined annually</div></div>
     <div class="metric-tile" data-s05-metric><div class="metric-num">$82B</div><div class="metric-label">Global market value</div></div>
   </div>
 </section>
@@ -1849,39 +1849,39 @@ body.mob-open{overflow:hidden;touch-action:none;}
   <div class="tools-grid" role="list">
     <article class="tool-item" data-rx-reveal role="listitem">
       <svg viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" class="tool-figure" aria-hidden="true"><circle cx="18" cy="7" r="5"/><line x1="18" y1="12" x2="18" y2="36"/><line x1="18" y1="22" x2="8" y2="32"/><line x1="18" y1="22" x2="28" y2="12"/><circle cx="32" cy="8" r="5"/><line x1="18" y1="36" x2="10" y2="56"/><line x1="18" y1="36" x2="26" y2="56"/></svg>
-      <span class="tool-num">01</span><h3 class="tool-name">Grading Loupe</h3><p class="tool-desc">Inclusions located, typeset, and assessed for optical impact. The loupe is where decisions begin.</p>
+      <h3 class="tool-name">Grading Loupe</h3><p class="tool-desc">Inclusions located, typeset, and assessed for optical impact. The loupe is where decisions begin.</p>
     </article>
     <article class="tool-item" data-rx-reveal role="listitem">
       <svg viewBox="0 0 44 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="tool-figure" aria-hidden="true"><circle cx="18" cy="7" r="5"/><line x1="18" y1="12" x2="18" y2="36"/><line x1="18" y1="22" x2="8" y2="32"/><line x1="18" y1="22" x2="32" y2="24"/><line x1="30" y1="22" x2="34" y2="38"/><line x1="34" y1="22" x2="34" y2="38"/><polygon points="34,40 31,46 34,52 37,46"/><line x1="18" y1="36" x2="10" y2="56"/><line x1="18" y1="36" x2="26" y2="56"/></svg>
-      <span class="tool-num">02</span><h3 class="tool-name">Diamond Tweezers</h3><p class="tool-desc">Stone handled before and after setting verification. Fingerprint removed before photography.</p>
+      <h3 class="tool-name">Diamond Tweezers</h3><p class="tool-desc">Stone handled before and after setting verification. Fingerprint removed before photography.</p>
     </article>
     <article class="tool-item" data-rx-reveal role="listitem">
       <svg viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" class="tool-figure" aria-hidden="true"><circle cx="18" cy="7" r="5"/><line x1="18" y1="12" x2="18" y2="36"/><line x1="18" y1="22" x2="4" y2="28"/><line x1="18" y1="22" x2="32" y2="28"/><line x1="4" y1="28" x2="4" y2="44"/><line x1="32" y1="28" x2="32" y2="44"/><circle cx="18" cy="33" r="5"/><line x1="18" y1="36" x2="10" y2="56"/><line x1="18" y1="36" x2="26" y2="56"/></svg>
-      <span class="tool-num">03</span><h3 class="tool-name">Calipers</h3><p class="tool-desc">Table diameter, girdle thickness, pavilion depth. Every dimension against the CAD file before metal meets stone.</p>
+      <h3 class="tool-name">Calipers</h3><p class="tool-desc">Table diameter, girdle thickness, pavilion depth. Every dimension against the CAD file before metal meets stone.</p>
     </article>
     <article class="tool-item" data-rx-reveal role="listitem">
       <svg viewBox="0 0 40 58" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" class="tool-figure" aria-hidden="true"><circle cx="18" cy="7" r="5"/><line x1="18" y1="12" x2="18" y2="36"/><line x1="18" y1="22" x2="6" y2="34"/><line x1="18" y1="22" x2="30" y2="34"/><rect x="4" y="32" width="28" height="18" rx="1"/><line x1="8" y1="38" x2="28" y2="38"/><line x1="8" y1="42" x2="20" y2="42"/><line x1="18" y1="36" x2="10" y2="56"/><line x1="18" y1="36" x2="26" y2="56"/></svg>
-      <span class="tool-num">04</span><h3 class="tool-name">GIA Certificate</h3><p class="tool-desc">The grade the client trusts. The parameters we source to. Cut, Color, Clarity, Carat confirmed before brief closes.</p>
+      <h3 class="tool-name">GIA Certificate</h3><p class="tool-desc">The grade the client trusts. The parameters we source to. Cut, Color, Clarity, Carat confirmed before brief closes.</p>
     </article>
     <article class="tool-item" data-rx-reveal role="listitem">
       <svg viewBox="0 0 52 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" class="tool-figure" aria-hidden="true"><circle cx="12" cy="7" r="5"/><line x1="12" y1="12" x2="12" y2="36"/><line x1="12" y1="22" x2="4" y2="32"/><line x1="12" y1="22" x2="28" y2="22"/><rect x="28" y="6" width="20" height="28" rx="1"/><line x1="32" y1="13" x2="44" y2="13"/><line x1="32" y1="18" x2="44" y2="18"/><line x1="32" y1="23" x2="40" y2="23"/><line x1="38" y1="34" x2="38" y2="40"/><line x1="34" y1="40" x2="42" y2="40"/><line x1="12" y1="36" x2="4" y2="56"/><line x1="12" y1="36" x2="20" y2="56"/></svg>
-      <span class="tool-num">05</span><h3 class="tool-name">CAD Render</h3><p class="tool-desc">Three views minimum. Prong placement, seat depth, profile edge. The render is reviewed and signed before fabrication.</p>
+      <h3 class="tool-name">CAD Render</h3><p class="tool-desc">Three views minimum. Prong placement, seat depth, profile edge. The render is reviewed and signed before fabrication.</p>
     </article>
     <article class="tool-item" data-rx-reveal role="listitem">
       <svg viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" class="tool-figure" aria-hidden="true"><circle cx="18" cy="7" r="5"/><line x1="18" y1="12" x2="16" y2="36"/><line x1="18" y1="22" x2="6" y2="32"/><line x1="18" y1="22" x2="28" y2="30"/><line x1="28" y1="30" x2="28" y2="42"/><line x1="4" y1="44" x2="36" y2="44"/><circle cx="22" cy="45" r="3"/><line x1="16" y1="36" x2="8" y2="56"/><line x1="16" y1="36" x2="24" y2="56"/></svg>
-      <span class="tool-num">06</span><h3 class="tool-name">Setting Burr</h3><p class="tool-desc">Cuts each prong seat to the stone's culet, not a generic taper. The stone sits flush before a single prong is closed.</p>
+      <h3 class="tool-name">Setting Burr</h3><p class="tool-desc">Cuts each prong seat to the stone's culet. The stone sits flush before a single prong is closed.</p>
     </article>
     <article class="tool-item" data-rx-reveal role="listitem">
       <svg viewBox="0 0 56 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" class="tool-figure" aria-hidden="true"><circle cx="12" cy="7" r="5"/><line x1="12" y1="12" x2="12" y2="36"/><line x1="12" y1="22" x2="4" y2="34"/><line x1="12" y1="22" x2="28" y2="22"/><circle cx="40" cy="28" r="14"/><line x1="40" y1="14" x2="40" y2="42"/><line x1="26" y1="28" x2="54" y2="28"/><line x1="12" y1="36" x2="4" y2="56"/><line x1="12" y1="36" x2="20" y2="56"/></svg>
-      <span class="tool-num">07</span><h3 class="tool-name">Polishing Wheel</h3><p class="tool-desc">Pre-polish, post-setting inspection. Metal surface brought to reflectance standard before delivery.</p>
+      <h3 class="tool-name">Polishing Wheel</h3><p class="tool-desc">Pre-polish, post-setting inspection. Metal surface brought to reflectance standard before delivery.</p>
     </article>
     <article class="tool-item" data-rx-reveal role="listitem">
       <svg viewBox="0 0 56 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="tool-figure" aria-hidden="true"><circle cx="10" cy="7" r="5"/><line x1="10" y1="12" x2="10" y2="36"/><line x1="10" y1="22" x2="4" y2="32"/><line x1="10" y1="22" x2="20" y2="26"/><line x1="10" y1="36" x2="4" y2="56"/><line x1="10" y1="36" x2="16" y2="56"/><circle cx="46" cy="7" r="5"/><line x1="46" y1="12" x2="46" y2="36"/><line x1="46" y1="22" x2="52" y2="32"/><line x1="46" y1="22" x2="36" y2="26"/><line x1="46" y1="36" x2="52" y2="56"/><line x1="46" y1="36" x2="40" y2="56"/><polygon points="28,20 24,27 28,36 32,27"/></svg>
-      <span class="tool-num">08</span><h3 class="tool-name">Consultation Brief</h3><p class="tool-desc">Design document that opens every commission. Brief, mood references, stone parameters, and budget, all confirmed before any work begins.</p>
+      <h3 class="tool-name">Consultation Brief</h3><p class="tool-desc">Design document that opens every commission. Brief, mood references, stone parameters, and budget, all confirmed before any work begins.</p>
     </article>
     <article class="tool-item" data-rx-reveal role="listitem">
       <svg viewBox="0 0 44 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="tool-figure" aria-hidden="true"><circle cx="12" cy="7" r="5"/><line x1="12" y1="12" x2="12" y2="36"/><line x1="12" y1="22" x2="4" y2="32"/><line x1="12" y1="22" x2="26" y2="22"/><line x1="26" y1="22" x2="32" y2="22"/><rect x="30" y="15" width="12" height="12" rx="1"/><line x1="36" y1="15" x2="36" y2="27"/><line x1="30" y1="21" x2="42" y2="21"/><line x1="12" y1="36" x2="4" y2="56"/><line x1="12" y1="36" x2="20" y2="56"/></svg>
-      <span class="tool-num">09</span><h3 class="tool-name">Delivery Certificate</h3><p class="tool-desc">Final piece leaves with GIA report, care documentation, and provenance record. The commission is sealed at handoff.</p>
+      <h3 class="tool-name">Delivery Certificate</h3><p class="tool-desc">Final piece leaves with GIA report, care documentation, and provenance record. The commission is sealed at handoff.</p>
     </article>
   </div>
 </section>
@@ -1896,7 +1896,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
     <div class="step-img-wrap"><img class="step-img" data-rx-scale src="Jewelry/ICZ-HFC-WG20_2-C3648_600x.webp" alt="CAD design" loading="lazy" width="600" height="400" style="object-position:center 30%" decoding="async"></div>
   </article>
   <article class="step-row reverse reveal" data-step="02">
-    <div class="step-content"><p class="step-num">Step 02</p><h2 class="step-name">Wax Model and Casting</h2><p class="step-desc">The wax carries every decision made in the brief. Investment casting translates CAD geometry into metal. The shrinkage rate is known. The outcome is not a surprise — it is a confirmation.</p></div>
+    <div class="step-content"><p class="step-num">Step 02</p><h2 class="step-name">Wax Model and Casting</h2><p class="step-desc">The wax carries every decision made in the brief. Investment casting translates CAD geometry into metal. The shrinkage rate is known. The outcome is not a surprise. It is a confirmation.</p></div>
     <div class="step-img-wrap"><img class="step-img" data-rx-scale src="Jewelry/Whisk_ab5c9d5cf9.jpg" alt="Wax casting" loading="lazy" width="600" height="400" decoding="async"></div>
   </article>
   <article class="step-row reveal" data-step="03">
@@ -1908,7 +1908,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
     <div class="step-img-wrap"><img class="step-img" data-rx-scale src="Jewelry/14MM-GICC-GR_A_600x.webp" alt="Metal preparation" loading="lazy" width="600" height="400" decoding="async"></div>
   </article>
   <article class="step-row reveal" data-step="05">
-    <div class="step-content"><p class="step-num">Step 05</p><h2 class="step-name">Setting</h2><p class="step-desc">Stone seated. Prongs secured in opposing pairs, not in sequence. Tension distributed evenly. The stone does not move. No light leaks beneath the girdle. The setting is only complete when the loupe confirms both of these things simultaneously.</p></div>
+    <div class="step-content"><p class="step-num">Step 05</p><h2 class="step-name">Setting</h2><p class="step-desc">Stone seated. Prongs secured in opposing pairs. Tension distributed evenly. The stone does not move. No light leaks beneath the girdle. The setting is only complete when the loupe confirms both of these things simultaneously.</p></div>
     <div class="step-img-wrap"><img class="step-img" data-rx-scale src="Jewelry/15MM-ICZBIC-WG20_600x.webp" alt="Diamond setting" loading="lazy" width="600" height="400" style="object-position:center 30%" decoding="async"></div>
   </article>
   <article class="step-row reverse reveal" data-step="06">
@@ -1920,24 +1920,24 @@ body.mob-open{overflow:hidden;touch-action:none;}
 <!-- IMAGE MARQUEE — MID PAGE -->
 <div class="img-marquee-section" aria-hidden="true">
   <div class="img-marquee-track">
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f1.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f1.webp 800w" sizes="180px"><img src="Jewelry/f1.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f2.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f2.webp 800w" sizes="180px"><img src="Jewelry/f2.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f3.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f3.webp 800w" sizes="180px"><img src="Jewelry/f3.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f4.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f4.webp 800w" sizes="180px"><img src="Jewelry/f4.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f5.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f5.webp 800w" sizes="180px"><img src="Jewelry/f5.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f6.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f6.webp 800w" sizes="180px"><img src="Jewelry/f6.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f1.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f1.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f1.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f2.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f2.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f2.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f3.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f3.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f3.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f4.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f4.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f4.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f5.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f5.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f5.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f6.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f6.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f6.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
     <div class="img-marquee-item"><img src="Jewelry/f7.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f8.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f8.webp 800w" sizes="180px"><img src="Jewelry/f8.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f9.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f9.webp 800w" sizes="180px"><img src="Jewelry/f9.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f1.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f1.webp 800w" sizes="180px"><img src="Jewelry/f1.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f2.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f2.webp 800w" sizes="180px"><img src="Jewelry/f2.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f3.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f3.webp 800w" sizes="180px"><img src="Jewelry/f3.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f4.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f4.webp 800w" sizes="180px"><img src="Jewelry/f4.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f5.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f5.webp 800w" sizes="180px"><img src="Jewelry/f5.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f6.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f6.webp 800w" sizes="180px"><img src="Jewelry/f6.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f8.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f8.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f8.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f9.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f9.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f9.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f1.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f1.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f1.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f2.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f2.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f2.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f3.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f3.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f3.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f4.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f4.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f4.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f5.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f5.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f5.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f6.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f6.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f6.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
     <div class="img-marquee-item"><img src="Jewelry/f7.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f8.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f8.webp 800w" sizes="180px"><img src="Jewelry/f8.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f9.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f9.webp 800w" sizes="180px"><img src="Jewelry/f9.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f8.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f8.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f8.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f9.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f9.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f9.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
   </div>
 </div>
 
@@ -1953,7 +1953,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
       <div class="vault-card-info">
         <div class="vault-status">By Consultation Only</div>
         <a href="solstice-solitaire.html" style="text-decoration:none"><div class="vault-name">Solstice Solitaire</div></a>
-        <div class="vault-detail">950 platinum · four-prong solitaire<br>2.0ct–2.5ct round brilliant<br>D–F color · IF–VS1 clarity<br><br>Solitaire engagement ring designed around peak light performance. The prong geometry was drawn first — the stone sourced to fill it.</div>
+        <div class="vault-detail">950 platinum · four-prong solitaire<br>2.0ct–2.5ct round brilliant<br>D–F color · IF–VS1 clarity<br><br>Solitaire engagement ring designed around peak light performance. The prong geometry was drawn first; the stone was sourced to fill it.</div>
         <button type="button" class="vault-cta" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/rarityxcollective/new-meeting'});}else{window.location.href='https://calendly.com/rarityxcollective/new-meeting';}">Enquire</button>
       </div>
     </div>
@@ -1971,12 +1971,12 @@ body.mob-open{overflow:hidden;touch-action:none;}
       <div class="vault-card-info">
         <div class="vault-status">Portfolio Piece</div>
         <a href="fragment-band.html" style="text-decoration:none"><div class="vault-name">Fragment Band</div></a>
-        <div class="vault-detail">Mixed metals — yellow gold, rose gold, platinum, black rhodium<br>Seven-band stacking set · seven diamond cuts<br>Round · princess · bezel · emerald · marquise · pavé · pavé noir<br><br>Stacking ring set designed to work individually or as a system. The logic holds in every combination.</div>
+        <div class="vault-detail">Mixed metals: yellow gold, rose gold, platinum, black rhodium<br>Seven-band stacking set · seven diamond cuts<br>Round · princess · bezel · emerald · marquise · pavé · pavé noir<br><br>Stacking ring set designed to work individually or as a system. The logic holds in every combination.</div>
         <button type="button" class="vault-cta" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/rarityxcollective/new-meeting'});}else{window.location.href='https://calendly.com/rarityxcollective/new-meeting';}">Enquire</button>
       </div>
     </div>
   </div>
-  <div class="vault-restricted">All commissions are made to specification and non-transferable. A new commission begins with a consultation, not a selection. The pieces shown are portfolio references — not inventory, not active transactions.</div>
+  <div class="vault-restricted">All commissions are made to specification and non-transferable. A new commission begins with a consultation, not a selection. The pieces shown are portfolio references.</div>
 </section>
 
 
@@ -2000,7 +2000,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
   <canvas id="chicago-3d-bg" aria-hidden="true"></canvas>
   <div class="chicago-inner">
     <div class="chicago-eyebrow" data-rx-reveal>RX / CHICAGO, IL / 2026</div>
-    <h2 class="chicago-title" data-rx-reveal>Book a<br>Consultation<br>Visit.</h2>
+    <h2 class="chicago-title" data-rx-reveal>Visit the<br>Atelier</h2>
     <p class="chicago-sub" data-rx-reveal>One commission at a time. Chicago is where the design conversation begins. The consultation is not a sales meeting. It is the first act of making.</p>
     <div class="chicago-meta-grid">
       <div class="chicago-meta-block" data-rx-reveal>
@@ -2021,7 +2021,6 @@ body.mob-open{overflow:hidden;touch-action:none;}
     </div>
     <div class="chicago-cta-row" data-rx-reveal>
       <button type="button" class="chicago-cta" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/rarityxcollective/new-meeting'});}else{window.location.href='https://calendly.com/rarityxcollective/new-meeting';}">Request a Visit Date</button>
-      <div class="chicago-avail">Today. We have availability.</div>
     </div>
   </div>
   <div class="chicago-time-strip">
@@ -2033,26 +2032,26 @@ body.mob-open{overflow:hidden;touch-action:none;}
 <!-- IMAGE MARQUEE — FOOTER -->
 <div class="img-marquee-section img-marquee-section--alt" aria-hidden="true">
   <div class="img-marquee-track" style="animation-direction:reverse;">
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f10.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f10.webp 800w" sizes="180px"><img src="Jewelry/f10.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f11.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f11.webp 800w" sizes="180px"><img src="Jewelry/f11.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f12.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f12.webp 800w" sizes="180px"><img src="Jewelry/f12.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f13.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f13.webp 800w" sizes="180px"><img src="Jewelry/f13.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f14.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f14.webp 800w" sizes="180px"><img src="Jewelry/f14.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f15.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f15.webp 800w" sizes="180px"><img src="Jewelry/f15.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f16.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f16.webp 800w" sizes="180px"><img src="Jewelry/f16.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f17.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f17.webp 800w" sizes="180px"><img src="Jewelry/f17.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f18.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f18.webp 800w" sizes="180px"><img src="Jewelry/f18.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f19.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f19.webp 800w" sizes="180px"><img src="Jewelry/f19.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f10.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f10.webp 800w" sizes="180px"><img src="Jewelry/f10.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f11.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f11.webp 800w" sizes="180px"><img src="Jewelry/f11.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f12.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f12.webp 800w" sizes="180px"><img src="Jewelry/f12.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f13.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f13.webp 800w" sizes="180px"><img src="Jewelry/f13.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f14.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f14.webp 800w" sizes="180px"><img src="Jewelry/f14.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f15.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f15.webp 800w" sizes="180px"><img src="Jewelry/f15.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f16.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f16.webp 800w" sizes="180px"><img src="Jewelry/f16.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f17.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f17.webp 800w" sizes="180px"><img src="Jewelry/f17.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f18.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f18.webp 800w" sizes="180px"><img src="Jewelry/f18.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f19.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f19.webp 800w" sizes="180px"><img src="Jewelry/f19.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f10.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f10.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f10.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f11.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f11.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f11.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f12.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f12.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f12.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f13.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f13.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f13.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f14.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f14.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f14.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f15.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f15.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f15.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f16.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f16.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f16.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f17.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f17.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f17.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f18.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f18.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f18.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f19.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f19.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f19.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f10.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f10.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f10.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f11.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f11.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f11.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f12.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f12.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f12.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f13.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f13.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f13.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f14.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f14.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f14.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f15.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f15.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f15.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f16.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f16.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f16.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f17.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f17.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f17.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f18.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f18.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f18.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+    <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f19.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f19.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f19.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
   </div>
 </div>
 
@@ -2061,7 +2060,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
   <div class="s09-main">
     <div class="s09-left">
       <h2 class="s09-left-title" data-rx-reveal>The Atelier</h2>
-      <p class="s09-left-body" data-rx-reveal style="transition-delay:0.15s">RarityX operates from a single position: design precedes the stone. In an industry that built its story on the commodity value of diamonds, the question of what the designer contributes — and why that is irreplaceable — has never been more relevant.<br><br>Every stone in commerce is available to the same buyer. The D/IF round brilliant that one designer selects is accessible to any other. What cannot be replicated is the point of view that determines where that stone sits, how the prongs are positioned, and what light the piece was made to catch.<br><br>We source to specification. We maintain no inventory. There is no middleman between you and the designer — every quote is free, and every conversation is the opening of a real design process, not a sales call. All pieces are pre-sold before fabrication begins.</p>
+      <p class="s09-left-body" data-rx-reveal style="transition-delay:0.15s">RarityX operates from a single position: design precedes the stone. In an industry that built its story on the commodity value of diamonds, the question of what the designer contributes, and why that is irreplaceable, has never been more relevant.<br><br>Every stone in commerce is available to the same buyer. The D/IF round brilliant that one designer selects is accessible to any other. What cannot be replicated is the point of view that determines where that stone sits, how the prongs are positioned, and what light the piece was made to catch.<br><br>We source to specification. We maintain no inventory. There is no middleman between you and the designer. Every quote is free, and every conversation opens a real design process. All pieces are pre-sold before fabrication begins.</p>
     </div>
     <div class="s09-right">
       <div class="s09-right-label" data-rx-reveal>The Designer</div>
@@ -2074,8 +2073,8 @@ body.mob-open{overflow:hidden;touch-action:none;}
   <div class="s09-contact">
     <div class="s09-cta-col">
       <div class="s09-cta-title">Book a Design Consult Today</div>
-      <p style="font-family:Outfit,sans-serif;font-size:15px;color:#888;line-height:1.7;margin-bottom:14px;max-width:320px;">A design consultation is a free 45-minute conversation about your brief — no fee, no obligation. We work with one new commission at a time.</p>
-      <p style="font-family:Outfit,sans-serif;font-size:14px;color:#a8a8a8;line-height:1.7;margin-bottom:20px;max-width:320px;">Send us anything that shows us your direction — a link, a saved image, a magazine cutout. That's often where the best briefs start.</p>
+      <p style="font-family:Outfit,sans-serif;font-size:15px;color:#c8c8c8;line-height:1.7;margin-bottom:14px;max-width:320px;">A design consultation is a free 45-minute conversation about your brief. We work with one new commission at a time.</p>
+      <p style="font-family:Outfit,sans-serif;font-size:14px;color:#c8c8c8;line-height:1.7;margin-bottom:20px;max-width:320px;">Send us anything that shows us your direction: a link, a saved image, a magazine cutout. That's often where the best briefs start.</p>
       <a href="mailto:rarityxcollective@gmail.com" class="s09-email">rarityxcollective@gmail.com</a>
       <button type="button" class="s09-btn" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/rarityxcollective/new-meeting'});}else{window.location.href='https://calendly.com/rarityxcollective/new-meeting';}">Book a Design Consult &rarr;</button>
     </div>
@@ -2105,26 +2104,26 @@ body.mob-open{overflow:hidden;touch-action:none;}
     <!-- S09 portfolio belt -->
     <div class="img-marquee-section img-marquee-section--atelier" aria-hidden="true" style="margin-top:clamp(40px,6vw,80px);">
       <div class="img-marquee-track">
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f20.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f20.webp 800w" sizes="180px"><img src="Jewelry/f20.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f21.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f21.webp 800w" sizes="180px"><img src="Jewelry/f21.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f22.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f22.webp 800w" sizes="180px"><img src="Jewelry/f22.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f23.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f23.webp 800w" sizes="180px"><img src="Jewelry/f23.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f24.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f24.webp 800w" sizes="180px"><img src="Jewelry/f24.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f25.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f25.webp 800w" sizes="180px"><img src="Jewelry/f25.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f26.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f26.webp 800w" sizes="180px"><img src="Jewelry/f26.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f27.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f27.webp 800w" sizes="180px"><img src="Jewelry/f27.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f20.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f20.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f20.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f21.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f21.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f21.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f22.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f22.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f22.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f23.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f23.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f23.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f24.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f24.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f24.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f25.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f25.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f25.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f26.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f26.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f26.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f27.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f27.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f27.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
         <div class="img-marquee-item"><img src="Jewelry/f28.jpg" alt="" loading="lazy" decoding="async"></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f29.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f29.webp 800w" sizes="180px"><img src="Jewelry/f29.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f20.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f20.webp 800w" sizes="180px"><img src="Jewelry/f20.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f21.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f21.webp 800w" sizes="180px"><img src="Jewelry/f21.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f22.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f22.webp 800w" sizes="180px"><img src="Jewelry/f22.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f23.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f23.webp 800w" sizes="180px"><img src="Jewelry/f23.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f24.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f24.webp 800w" sizes="180px"><img src="Jewelry/f24.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f25.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f25.webp 800w" sizes="180px"><img src="Jewelry/f25.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f26.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f26.webp 800w" sizes="180px"><img src="Jewelry/f26.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f27.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f27.webp 800w" sizes="180px"><img src="Jewelry/f27.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f29.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f29.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f29.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f20.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f20.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f20.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f21.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f21.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f21.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f22.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f22.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f22.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f23.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f23.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f23.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f24.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f24.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f24.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f25.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f25.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f25.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f26.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f26.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f26.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f27.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f27.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f27.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
         <div class="img-marquee-item"><img src="Jewelry/f28.jpg" alt="" loading="lazy" decoding="async"></div>
-        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f29.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f29.webp 800w" sizes="180px"><img src="Jewelry/f29.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+        <div class="img-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f29.avif 800w" sizes="(max-width: 700px) 60vw, 430px"><source type="image/webp" srcset="Jewelry/f29.webp 800w" sizes="(max-width: 700px) 60vw, 430px"><img src="Jewelry/f29.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="(max-width: 700px) 60vw, 430px"></picture></div>
       </div>
     </div>
   <div class="s09-footer">
