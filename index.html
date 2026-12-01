@@ -465,6 +465,22 @@ picture.rx-pic{display:contents}
 [data-s05-metric]{opacity:0;transform:translateY(24px);}
 @media(scripting:none){[data-s05-reveal],[data-s05-metric]{opacity:1;transform:none;}}
 @media(prefers-reduced-motion:reduce){[data-s05-reveal],[data-s05-metric]{opacity:1!important;transform:none!important;transition:none!important;}.s05-img,.metric-tile{transition:none!important;}}
+/* ── NO-GSAP FALLBACK: JS adds .no-gsap to <html> when the GSAP CDN fails.
+   Same end-state as prefers-reduced-motion for section 02 (cards stack
+   vertically, all text visible) so no content is ever unreachable. ── */
+@media(min-width:768px){
+  html.no-gsap .horiz-track{transform:none!important;}
+  html.no-gsap #section-02{height:auto!important;}
+  html.no-gsap .horiz-pin{position:relative;height:auto;overflow:visible;}
+  html.no-gsap .horiz-track{flex-direction:column;}
+  html.no-gsap .origin-card{flex:none;width:100%;min-height:100dvh;grid-template-columns:minmax(0,1fr);}
+  html.no-gsap .origin-year{clip-path:none;}
+  html.no-gsap .oc-era,html.no-gsap .oc-title,html.no-gsap .origin-body{opacity:1;transform:none;}
+  html.no-gsap .oc-img{clip-path:none;}
+  html.no-gsap .oc-img video{transform:none;opacity:1!important;transition:none;}
+  html.no-gsap .oc-rule{width:48px;}
+  html.no-gsap .oc-dots{display:none;}
+}
 @media(max-width:768px){
   .s05-inner{grid-template-columns:minmax(0,1fr);padding:clamp(80px,12vw,120px) clamp(20px,5vw,40px) 40px;min-height:unset;gap:40px;align-items:flex-start;}
   .s05-main{padding-top:0;}
@@ -2213,6 +2229,9 @@ body.mob-open{overflow:hidden;touch-action:none;}
     if (window.gsap && window.ScrollTrigger) {
       gsap.to(prog, { open: 1, ease: 'none', scrollTrigger: { trigger: '#section-01', start: 'top top', end: '60% top', scrub: 1.8 } });
       gsap.to(prog, { rise: 1, ease: 'none', scrollTrigger: { trigger: '#section-01', start: '50% top', end: 'bottom top', scrub: 1.8 } });
+    } else {
+      // No GSAP: show the box already open with the ring risen (final state).
+      prog.open = 1; prog.rise = 1;
     }
 
     function resize() {
@@ -2366,7 +2385,13 @@ body.mob-open{overflow:hidden;touch-action:none;}
 (function () {
   'use strict';
 
-  gsap.registerPlugin(ScrollTrigger);
+  // GSAP + ScrollTrigger are CDN-loaded. If either failed to load, the
+  // registerPlugin call below used to throw and kill this whole IIFE —
+  // reveals never ran, header/nav never bound, page read as blank.
+  // Detect once here and degrade to a static, fully readable page instead.
+  var hasGsap = (typeof window.gsap !== 'undefined') && (typeof window.ScrollTrigger !== 'undefined');
+  if (!hasGsap) { document.documentElement.classList.add('no-gsap'); }
+  if (hasGsap) { gsap.registerPlugin(ScrollTrigger); }
 
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2379,11 +2404,18 @@ body.mob-open{overflow:hidden;touch-action:none;}
       orientation: 'vertical',
       touchMultiplier: 2
     });
-    // Single RAF via GSAP ticker — do NOT also start requestAnimationFrame loop
-    gsap.ticker.add(function(time) { lenis.raf(time * 1000); });
-    gsap.ticker.lagSmoothing(0);
-    lenis.on('scroll', function() { ScrollTrigger.update(); });
-  } catch(e) { /* Lenis CDN may not be available */ }
+    if (hasGsap) {
+      // Single RAF via GSAP ticker — do NOT also start requestAnimationFrame loop
+      gsap.ticker.add(function(time) { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+      lenis.on('scroll', function() { ScrollTrigger.update(); });
+    } else {
+      // No GSAP: drive Lenis with its own RAF loop so smooth scroll and
+      // nav-dot scrolling keep working.
+      var driveLenis = function(time) { lenis.raf(time); requestAnimationFrame(driveLenis); };
+      requestAnimationFrame(driveLenis);
+    }
+  } catch(e) { /* Lenis CDN may not be available */ lenis = undefined; }
 
   // ── 2. GRID INTRO REVEAL ────────────────────────────────
   var cells = Array.from(document.querySelectorAll('.grid-cell'));
@@ -2406,7 +2438,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
 
   // ── 3. HORIZONTAL SCROLL - SECTION 02 ───────────────────
   var track = document.getElementById('origin-track');
-  if (track && !prefersReduced) {
+  if (track && hasGsap && !prefersReduced) {
     var mm02 = gsap.matchMedia();
     mm02.add('(min-width: 768px)', function() {
     var sec02    = document.getElementById('section-02');
@@ -2481,7 +2513,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
   }
 
   // ── 4. STICKY STACK - SECTION 04 ────────────────────────
-  if (!prefersReduced) {
+  if (hasGsap && !prefersReduced) {
     var mm04 = gsap.matchMedia();
     mm04.add('(min-width: 768px)', function() {
     var stackCards = gsap.utils.toArray('.stack-card');
@@ -2508,7 +2540,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
 
   // ── 5. SECTION 05 REVEALS ───────────────────────────────
   var revEls05 = document.querySelectorAll('[data-s05-reveal]');
-  if (!prefersReduced) {
+  if (!prefersReduced && hasGsap) {
     revEls05.forEach(function(el, i) {
       gsap.fromTo(el, { opacity: 0, y: 32 }, {
         opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', delay: i * 0.12,
@@ -2540,10 +2572,17 @@ body.mob-open{overflow:hidden;touch-action:none;}
   // ── 6. HEADER SCROLL ────────────────────────────────────
   var hdr = document.getElementById('site-header');
   if (hdr) {
-    ScrollTrigger.create({
-      start: 'top -80',
-      onUpdate: function(self) { hdr.classList.toggle('scrolled', self.progress > 0); }
-    });
+    if (hasGsap) {
+      ScrollTrigger.create({
+        start: 'top -80',
+        onUpdate: function(self) { hdr.classList.toggle('scrolled', self.progress > 0); }
+      });
+    } else {
+      // No GSAP: plain scroll listener for the header scrim.
+      var onHdrScroll = function() { hdr.classList.toggle('scrolled', window.scrollY > 80); };
+      window.addEventListener('scroll', onHdrScroll, { passive: true });
+      onHdrScroll();
+    }
   }
 
   // ── 7. SECTION PROGRESS DOTS ────────────────────────────
