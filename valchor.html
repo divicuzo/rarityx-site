@@ -762,10 +762,10 @@ ol.steps li p {
 </section>
 
 <!-- ──────────────────────────────────────────────
-     S5 — STUDY   valchor-study-marigold.jpg full bleed
+     S5 — STUDY   valchor-marigold-loop.mp4 full bleed, constant loop, pause on hover (his video, 2026-12-03)
      ────────────────────────────────────────────── -->
 <section id="study" aria-label="Surface study — The Marigold">
-  <img id="study-img" src="Jewelry/valchor/valchor-study-marigold.jpg" alt="The Marigold — oval white diamond ring in yellow gold, turning in warm light" width="1920" height="1080" loading="lazy" decoding="async" data-slot="study-marigold-wide" data-alt="The Marigold — oval white diamond ring in yellow gold, turning in warm light">
+  <video id="study-img" src="Jewelry/valchor/valchor-marigold-loop.mp4" poster="Jewelry/valchor/valchor-marigold-loop-poster.jpg" aria-label="The Marigold — oval white diamond ring in yellow gold, turning in warm light" autoplay muted loop playsinline preload="auto"></video>
   <div class="study-scrim" aria-hidden="true"></div>
   <div class="study-text">
     <p class="study-headline">The oval turns. The light turns with it.</p>
@@ -999,6 +999,24 @@ ol.steps li p {
     });
   }, { threshold: 0.28 });
   studyIO.observe(studySec);
+
+  /* MARIGOLD LOOP — constant loop, pause on hover (desktop), tap toggles (touch).
+     Reduced motion: hold on the poster frame. The audio track stays in the
+     file; the loop plays muted (browsers block autoplay with sound). */
+  var studyVid = document.getElementById('study-img');
+  if (studyVid && studyVid.tagName === 'VIDEO') {
+    var userPaused = false;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      studyVid.removeAttribute('autoplay');
+      studyVid.pause();
+    }
+    studySec.addEventListener('mouseenter', function () { studyVid.pause(); });
+    studySec.addEventListener('mouseleave', function () { if (!userPaused) { studyVid.play(); } });
+    studySec.addEventListener('click', function () {
+      if (studyVid.paused) { userPaused = false; studyVid.play(); }
+      else { userPaused = true; studyVid.pause(); }
+    });
+  }
 })();
 </script>
 
