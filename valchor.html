@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://assets.calendly.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src https://calendly.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VALCHOR | RarityX</title>
+<meta name="description" content="VALCHOR — seven pieces, designed first in Chicago, then made to order. By RarityX.">
+<link rel="canonical" href="https://rarityx.co/valchor.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rarityx.co/valchor.html">
+<meta property="og:title" content="VALCHOR | RarityX">
+<meta property="og:description" content="VALCHOR — seven pieces, designed first in Chicago, then made to order. By RarityX.">
+<meta property="og:image" content="https://rarityx.co/Jewelry/valchor/valchor-hero-nocturne-v3.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VALCHOR | RarityX">
+<meta name="twitter:description" content="VALCHOR — seven pieces, designed first in Chicago, then made to order. By RarityX.">
+<meta name="twitter:image" content="https://rarityx.co/Jewelry/valchor/valchor-hero-nocturne-v3.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"VALCHOR","description":"Seven pieces, designed first in Chicago, then made to order.","brand":{"@type":"Brand","name":"RarityX"},"url":"https://rarityx.co/valchor.html","hasPart":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Nocturne","url":"https://rarityx.co/valchor.html#piece-nocturne"},{"@type":"ListItem","position":2,"name":"The Amber Pear","url":"https://rarityx.co/valchor.html#piece-amber-pear"},{"@type":"ListItem","position":3,"name":"The Twin Drops","url":"https://rarityx.co/valchor.html#piece-twin-drops"},{"@type":"ListItem","position":4,"name":"The Triad","url":"https://rarityx.co/valchor.html#piece-triad"},{"@type":"ListItem","position":5,"name":"The White Heart","url":"https://rarityx.co/valchor.html#piece-white-heart"},{"@type":"ListItem","position":6,"name":"The Full Circle","url":"https://rarityx.co/valchor.html#piece-full-circle"},{"@type":"ListItem","position":7,"name":"The Marigold","url":"https://rarityx.co/valchor.html#piece-marigold"}]}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,300;1,6..96,400&family=Outfit:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script>if(!window.gsap)document.documentElement.classList.add('no-gsap');</script>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="atelier.css">
+<style>
+/* HALLMARK v2.0.0 — 16-rule Floor non-waivable; theme deal: Atelier; sloplint --render — 2026-12-03 — GATE: PARTIAL — valchor.html own-file 11 findings, all held/recorded (see PAGE.md): 67×5 + 63×1 = site button/next-piece patterns (identical on live solstice); 37 = 4-family site system; 68×2 = 9 empty slots, stills pending; WARN 11 = parent-ordered hover zoom; F18 = slots wired by src. atelier.css 55 pre-existing (live on solstice). copy-lint 0 FAIL 0 WARN. tasteskill gate ERROR — no Chrome on this box (consistency/layout not run). Render tier not run — no headless browser on this box. */
+:root {
+  --bg:     #330D1E;
+  --surface:#3f1525;
+  --text:   #f5f5f5;
+  --muted:  #d4b0c0;
+  --accent: #c8c8c8;
+  --divider:#5a1a2e;
+  --gold:   #c9a227;
+  --night:  #060608;
+  --night-3: #030303;
+  --hero-scrim: linear-gradient(to bottom, rgba(4,4,6,.15) 0%, transparent 30%, rgba(4,4,6,.62) 82%, rgba(4,4,6,.88) 100%);
+  --study-scrim: linear-gradient(to bottom, rgba(3,3,3,.72) 0%, rgba(3,3,3,.08) 40%, rgba(3,3,3,.08) 60%, rgba(3,3,3,.72) 100%);
+  --finale-glow: radial-gradient(ellipse 64% 52% at 50% 50%, rgba(200,180,160,.04) 0%, transparent 70%);
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-serif: 'Bodoni Moda', serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --text-92: rgba(245,242,238,.92);
+  --text-75: rgba(245,245,245,.75);
+  --text-60: rgba(245,245,245,.60);
+  --text-40: rgba(245,245,245,.40);
+  --muted-65: rgba(212,176,192,.65);
+  --accent-60: rgba(200,200,200,.60);
+  --accent-25: rgba(200,200,200,.25);
+}
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+#hero {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--text);
+}
+#hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* hero fall — canvas frame sequence (take 2, accepted as-is); hidden until
+   the first frame is drawn, so the v3 poster underneath is the fallback layer
+   (reduced motion / no-GSAP / no-JS / frames failing to load) */
+#hero-fall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity .45s ease;
+  pointer-events: none;
+}
+#hero.fall-ready #hero-fall { opacity: 1; }
+/* scroll hint fades once the fall has started (class, not inline style,
+   so it never fights the entrance tween on the same element) */
+#hero.fall-scrolled .hero-scroll-hint { opacity: 0 !important; transition: opacity .3s ease; }
+#hero .scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-scrim);
+}
+.hero-type {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 0 4vw 9vh;
+}
+.hero-h1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(72px, 13vw, 200px);
+  line-height: .86;
+  color: var(--text);
+  letter-spacing: .005em;
+  margin: 0;
+  text-wrap: balance;
+}
+.hw {
+  overflow: hidden;
+  display: block;
+}
+.hw-inner {
+  display: block;
+}
+.js .hw-inner {
+  transform: translateY(100%);
+}
+.hero-line {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-75);
+  max-width: 46ch;
+  margin: 20px 0 0;
+}
+.hero-cta {
+  margin-top: 32px;
+}
+.hero-cta a {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--divider);
+  padding: 20px 52px;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+.hero-cta a:hover {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+.js .hero-line,
+.js .hero-cta {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--accent-60);
+  z-index: 2;
+  pointer-events: none;
+}
+.js .hero-scroll-hint {
+  opacity: 0;
+}
+
+/* ─────────────────────────────────────────
+   STATEMENT
+───────────────────────────────────────── */
+#statement {
+  position: relative;
+  background: var(--bg);
+  padding: 20vh 6vw;
+}
+.statement-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+}
+.statement-inner h2,
+.pieces-inner h2,
+.steps-inner h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(44px, 6vw, 96px);
+  line-height: 1.0;
+  color: var(--text);
+  margin: 0;
+  text-wrap: balance;
+}
+.statement-rule {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin: 28px auto;
+}
+.statement-inner p {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--muted);
+  max-width: 48ch;
+  margin: 0 auto;
+}
+
+/* ─────────────────────────────────────────
+   PIECES
+───────────────────────────────────────── */
+#pieces {
+  position: relative;
+  background: var(--bg);
+  padding: 16vh 6vw;
+  border-top: 1px solid var(--divider);
+}
+.pieces-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.pieces-rule,
+.steps-rule {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin: 24px 0 56px;
+}
+.pieces-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.piece {
+  transition: transform .3s ease;
+}
+.piece:hover {
+  transform: translateY(-2px);
+}
+.piece-frame {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--surface);
+}
+.piece-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+.piece:hover .piece-frame img {
+  transform: scale(1.02);
+}
+.piece-info {
+  padding: 20px 0 0;
+}
+.piece-info h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+.piece-spec {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.piece-line {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-75);
+  margin: 0;
+}
+.piece.consult {
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 28px;
+  text-decoration: none;
+}
+.piece.consult h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+.piece.consult p {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-75);
+  margin: 0 0 20px;
+}
+.consult-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.piece.consult:hover .consult-link {
+  text-decoration: underline;
+}
+
+/* ─────────────────────────────────────────
+   STEPS
+───────────────────────────────────────── */
+#steps {
+  background: var(--surface);
+  padding: 16vh 6vw;
+  border-top: 1px solid var(--divider);
+}
+.steps-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+ol.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+}
+ol.steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .26em;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 20px;
+}
+ol.steps li h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+ol.steps li p {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--muted);
+  max-width: 34ch;
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────
+   STUDY — marigold full bleed
+───────────────────────────────────────── */
+#study {
+  position: relative;
+  height: 75vh;
+  overflow: hidden;
+  background: var(--night-3);
+}
+#study-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.study-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--study-scrim);
+}
+.study-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 2;
+  gap: 16px;
+}
+.study-headline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(32px, 4.8vw, 74px);
+  color: var(--text-92);
+  margin: 0;
+}
+.study-rule {
+  width: 28px;
+  height: 1px;
+  background: var(--accent-25);
+}
+.js .study-headline {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .95s ease .18s, transform .95s cubic-bezier(.16,1,.3,1) .18s;
+}
+.js .study-headline.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.js .study-rule {
+  opacity: 0;
+  transition: opacity .6s ease .34s;
+}
+.js .study-rule.in {
+  opacity: 1;
+}
+
+/* ─────────────────────────────────────────
+   FINALE
+───────────────────────────────────────── */
+#finale {
+  position: relative;
+  min-height: 88vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+#finale::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--finale-glow);
+  pointer-events: none;
+}
+.finale-stack {
+  position: relative;
+  z-index: 2;
+  padding: 14vh 4vw;
+  text-align: center;
+}
+.finale-stack h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(44px, 11vw, 168px);
+  text-transform: uppercase;
+  line-height: 1.0;
+  color: var(--text);
+  text-wrap: balance;
+}
+.finale-stack h2 span { display: block; }
+.finale-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(16px, 1.8vw, 24px);
+  color: var(--text-40);
+  display: block;
+  margin-top: 24px;
+  letter-spacing: .01em;
+}
+.finale-cta {
+  margin-top: 9vh;
+}
+.finale-cta a {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--divider);
+  padding: 20px 52px;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+.finale-cta a:hover {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+/* gold-dust canvases (Three.js; created by script, absent without JS/WebGL) */
+.rx-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* rx-marquee override for dark bg on this page */
+.rx-marquee { background:var(--night); }
+.rx-marquee-item { background:var(--night); }
+.rx-marquee-item img { object-fit:contain; background:var(--night); }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width:900px) {
+  .pieces-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  ol.steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  #study { height: 55vh; }
+}
+@media (max-width:580px) {
+  .pieces-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-h1 { font-size: clamp(58px, 16vw, 120px); }
+  /* mobile nav: logo + conversation link must fit 360–390px */
+  .nav { padding: 12px 16px; gap: 12px; }
+  .nav .wordmark img { height: 56px; }
+  .nav .mono {
+    font-size: 10px;
+    white-space: normal;
+    text-align: right;
+    max-width: 52vw;
+    line-height: 1.4;
+  }
+  /* hero CTA wraps instead of clipping at 390px */
+  .hero-cta a {
+    white-space: normal;
+    text-align: center;
+    max-width: calc(100vw - 40px);
+    line-height: 1.35;
+  }
+}
+
+/* ─────────────────────────────────────────
+   REDUCED MOTION
+───────────────────────────────────────── */
+@media (prefers-reduced-motion:reduce) {
+  .js .hw-inner,
+  .js .hero-line,
+  .js .hero-cta,
+  .js .hero-scroll-hint,
+  .js .study-headline,
+  .js .study-rule { opacity: 1 !important; transform: none !important; }
+}
+
+/* ─────────────────────────────────────────
+   NO GSAP (CDN failed) — the .js hero states are only cleared by the
+   GSAP timeline; without GSAP the title, line, CTA and hint show plain.
+───────────────────────────────────────── */
+.no-gsap .hw-inner,
+.no-gsap .hero-line,
+.no-gsap .hero-cta,
+.no-gsap .hero-scroll-hint { opacity: 1 !important; transform: none !important; }
+</style>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+<a href="#hero" class="skip-link">Skip to content</a>
+
+<nav class="nav">
+  <a class="wordmark" href="atelier.html" data-rx-nav>
+    <img src="Jewelry/LOGO_transparent.webp" alt="RarityX" loading="eager">
+  </a>
+  <a class="mono" href="https://calendly.com/rarityxcollective/new-meeting" data-rx-nav target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Start with a conversation</a>
+</nav>
+
+<!-- ──────────────────────────────────────────────
+     S1 — HERO   hero-fall-frames-his-v2/frame-001.jpg (first reversed
+     frame of his second video — the video's last frame; v9, NOTE-v3 §11.
+     His order: last video only, reversed, no warping/smoothing. The
+     camera breathes in the take, so the scrub pulses — see §10/§11.
+     v3 still stays the og/twitter + atelier poster.)
+     ────────────────────────────────────────────── -->
+<section id="hero" aria-label="VALCHOR — The Nocturne">
+  <img id="hero-img" src="Jewelry/valchor/hero-fall-frames-his-v2/frame-001.jpg" alt="The Nocturne — a Y-necklace in white gold with round diamond strings joined by a downward triangle and three hanging pears, laid on white marble" width="1920" height="1080" fetchpriority="high" data-slot="hero-nocturne-wide" data-alt="The Nocturne — a Y-necklace in white gold with round diamond strings joined by a downward triangle and three hanging pears, laid on white marble">
+  <canvas id="hero-fall" aria-hidden="true"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="hero-type">
+    <h1 class="hero-h1">
+      <span class="hw"><span class="hw-inner">VALCHOR</span></span>
+    </h1>
+    <p class="hero-line">Seven pieces, designed first in Chicago, then made to order.</p>
+    <div class="hero-cta">
+      <a href="https://calendly.com/rarityxcollective/new-meeting" data-rx-nav target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Start with a conversation</a>
+    </div>
+  </div>
+  <span class="hero-scroll-hint" aria-hidden="true">Scroll &darr;</span>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     S2 — STATEMENT
+     ────────────────────────────────────────────── -->
+<section id="statement" aria-label="Seven pieces, each one drawn first">
+  <div class="statement-inner">
+    <h2 class="reveal">Seven pieces, each one drawn first</h2>
+    <div class="statement-rule reveal" aria-hidden="true"></div>
+    <p class="reveal">Each piece starts as a drawing. The drawing is approved before anything is made, and the piece is made for one person, once.</p>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     S3 — THE SEVEN PIECES
+     ────────────────────────────────────────────── -->
+<section id="pieces" aria-label="The seven pieces">
+  <div class="pieces-inner">
+    <h2 class="reveal">The seven pieces</h2>
+    <div class="pieces-rule reveal" aria-hidden="true"></div>
+    <div class="pieces-grid">
+
+      <article class="piece reveal" id="piece-nocturne">
+        <div class="piece-frame">
+          <img src="Jewelry/valchor/valchor-nocturne-v4.jpg" alt="The Nocturne — Y-necklace in white gold, round diamond strings, triangle join and three hanging pears" width="800" height="1000" loading="lazy" decoding="async" data-slot="nocturne-card" data-alt="The Nocturne — Y-necklace in white gold, round diamond strings, triangle join and three hanging pears">
+        </div>
+        <div class="piece-info">
+          <h3>The Nocturne</h3>
+          <p class="piece-spec">Y-necklace<br>white gold, round diamonds, triangle join, three pears</p>
+          <p class="piece-line">A Y of round diamonds, joined by a triangle, ending in three pears.</p>
+        </div>
+      </article>
+
+      <article class="piece reveal" id="piece-amber-pear">
+        <div class="piece-frame">
+          <img src="Jewelry/valchor/valchor-amber-pear.jpg" alt="The Amber Pear — yellow champagne pear diamond ring with two white marquise side stones" width="800" height="1000" loading="lazy" decoding="async" data-slot="amber-pear-card" data-alt="The Amber Pear — yellow champagne pear diamond ring with two white marquise side stones">
+        </div>
+        <div class="piece-info">
+          <h3>The Amber Pear</h3>
+          <p class="piece-spec">Ring<br>yellow champagne pear, two white marquise sides</p>
+          <p class="piece-line">A yellow pear between two white marquise stones.</p>
+        </div>
+      </article>
+
+      <article class="piece reveal" id="piece-twin-drops">
+        <div class="piece-frame">
+          <img src="Jewelry/valchor/valchor-twin-drops.jpg" alt="The Twin Drops — mirrored pair of pear drop earrings in white diamonds" width="800" height="1000" loading="lazy" decoding="async" data-slot="twin-drops-card" data-alt="The Twin Drops — mirrored pair of pear drop earrings in white diamonds">
+        </div>
+        <div class="piece-info">
+          <h3>The Twin Drops</h3>
+          <p class="piece-spec">Earrings<br>white diamonds, mirrored pair</p>
+          <p class="piece-line">Pear, round, pear, twice, mirrored.</p>
+        </div>
+      </article>
+
+      <article class="piece reveal" id="piece-triad">
+        <div class="piece-frame">
+          <img src="Jewelry/valchor/valchor-triad-v2.jpg" alt="The Triad — three-stone ring, emerald-cut centre with two trapezoid side stones" width="800" height="1000" loading="lazy" decoding="async" data-slot="triad-card" data-alt="The Triad — three-stone ring, emerald-cut centre with two trapezoid side stones">
+        </div>
+        <div class="piece-info">
+          <h3>The Triad</h3>
+          <p class="piece-spec">Ring<br>emerald-cut centre, two trapezoid sides</p>
+          <p class="piece-line">An emerald cut between two trapezoids.</p>
+        </div>
+      </article>
+
+      <article class="piece reveal" id="piece-white-heart">
+        <div class="piece-frame">
+          <img src="Jewelry/valchor/valchor-azure-heart-v3.jpg" alt="The White Heart — heart-shaped white diamond ring with a white diamond halo" width="800" height="1000" loading="lazy" decoding="async" data-slot="white-heart-card" data-alt="The White Heart — heart-shaped white diamond ring with a white diamond halo">
+        </div>
+        <div class="piece-info">
+          <h3>The White Heart</h3>
+          <p class="piece-spec">Ring<br>white diamond heart, halo and pav&eacute; band</p>
+          <p class="piece-line">A white diamond heart in a halo of white diamonds.</p>
+        </div>
+      </article>
+
+      <article class="piece reveal" id="piece-full-circle">
+        <div class="piece-frame">
+          <img src="Jewelry/valchor/valchor-full-circle-v2.jpg" alt="The Full Circle — wide band fully pavé-set with white diamonds" width="800" height="1000" loading="lazy" decoding="async" data-slot="full-circle-card" data-alt="The Full Circle — wide band fully pavé-set with white diamonds">
+        </div>
+        <div class="piece-info">
+          <h3>The Full Circle</h3>
+          <p class="piece-spec">Band<br>white diamonds, pav&eacute;, end to end</p>
+          <p class="piece-line">No centre stone. The whole band is the stone.</p>
+        </div>
+      </article>
+
+      <article class="piece reveal" id="piece-marigold">
+        <div class="piece-frame">
+          <img src="Jewelry/valchor/valchor-marigold.jpg" alt="The Marigold — oval white diamond ring with halo and pavé band in yellow gold" width="800" height="1000" loading="lazy" decoding="async" data-slot="marigold-card" data-alt="The Marigold — oval white diamond ring with halo and pavé band in yellow gold">
+        </div>
+        <div class="piece-info">
+          <h3>The Marigold</h3>
+          <p class="piece-spec">Ring<br>oval centre, halo and pav&eacute; band, yellow gold</p>
+          <p class="piece-line">An oval in yellow gold, with a halo and a pav&eacute; band.</p>
+        </div>
+      </article>
+
+      <a class="piece consult reveal" href="https://calendly.com/rarityxcollective/new-meeting" data-rx-nav target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">
+        <h3>A conversation first</h3>
+        <p>Tell us which piece caught your eye.</p>
+        <span class="consult-link">Start with a conversation &rarr;</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     S4 — HOW A COMMISSION WORKS
+     ────────────────────────────────────────────── -->
+<section id="steps" aria-label="How a commission works">
+  <div class="steps-inner">
+    <h2 class="reveal">How a commission works</h2>
+    <div class="steps-rule reveal" aria-hidden="true"></div>
+    <ol class="steps">
+      <li class="reveal">
+        <h3>A conversation</h3>
+        <p>Start with a conversation about the piece you want. Bring a picture, a stone, or nothing at all.</p>
+      </li>
+      <li class="reveal">
+        <h3>A design</h3>
+        <p>We draw it first. You see the design before anything is made, and change it until it is right.</p>
+      </li>
+      <li class="reveal">
+        <h3>Made once</h3>
+        <p>The piece is made once, for you, in gold and white diamonds.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     S5 — STUDY   valchor-study-marigold.jpg full bleed
+     ────────────────────────────────────────────── -->
+<section id="study" aria-label="Surface study — The Marigold">
+  <img id="study-img" src="Jewelry/valchor/valchor-study-marigold.jpg" alt="The Marigold — oval white diamond ring in yellow gold, turning in warm light" width="1920" height="1080" loading="lazy" decoding="async" data-slot="study-marigold-wide" data-alt="The Marigold — oval white diamond ring in yellow gold, turning in warm light">
+  <div class="study-scrim" aria-hidden="true"></div>
+  <div class="study-text">
+    <p class="study-headline">The oval turns. The light turns with it.</p>
+    <div class="study-rule"></div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     S6 — FINALE
+     ────────────────────────────────────────────── -->
+<section id="finale" aria-label="A commission starts with a conversation">
+  <div class="finale-stack">
+    <h2 class="chrome-type">
+      <span>A commission</span>
+      <span>starts with</span>
+      <span>a conversation</span>
+    </h2>
+    <em class="finale-em reveal">Tell us which piece caught your eye, or bring a design of your own.</em>
+    <div class="finale-cta reveal">
+      <a href="https://calendly.com/rarityxcollective/new-meeting" data-rx-nav target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Start with a conversation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEXT PIECE ───────────────────────────────────────── -->
+<a class="next-piece" href="solstice-solitaire.html" data-rx-nav>
+  <span class="np-label">Next piece</span>
+  <span class="np-name">Solstice<br>Solitaire</span>
+  <span class="np-arrow">&#8594;</span>
+</a>
+
+<!-- ─── IMAGE MARQUEE ────────────────────────────────── -->
+<div class="rx-marquee" aria-hidden="true">
+  <div class="rx-marquee-track">
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f1.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f1.webp 800w" sizes="180px"><img src="Jewelry/f1.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f2.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f2.webp 800w" sizes="180px"><img src="Jewelry/f2.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f3.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f3.webp 800w" sizes="180px"><img src="Jewelry/f3.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f4.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f4.webp 800w" sizes="180px"><img src="Jewelry/f4.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f5.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f5.webp 800w" sizes="180px"><img src="Jewelry/f5.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f6.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f6.webp 800w" sizes="180px"><img src="Jewelry/f6.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><img src="Jewelry/f7.jpg"  alt="" loading="lazy" decoding="async"></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f8.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f8.webp 800w" sizes="180px"><img src="Jewelry/f8.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f9.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f9.webp 800w" sizes="180px"><img src="Jewelry/f9.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f10.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f10.webp 800w" sizes="180px"><img src="Jewelry/f10.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f11.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f11.webp 800w" sizes="180px"><img src="Jewelry/f11.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f12.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f12.webp 800w" sizes="180px"><img src="Jewelry/f12.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f13.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f13.webp 800w" sizes="180px"><img src="Jewelry/f13.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f14.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f14.webp 800w" sizes="180px"><img src="Jewelry/f14.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f15.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f15.webp 800w" sizes="180px"><img src="Jewelry/f15.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f16.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f16.webp 800w" sizes="180px"><img src="Jewelry/f16.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f1.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f1.webp 800w" sizes="180px"><img src="Jewelry/f1.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f2.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f2.webp 800w" sizes="180px"><img src="Jewelry/f2.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f3.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f3.webp 800w" sizes="180px"><img src="Jewelry/f3.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f4.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f4.webp 800w" sizes="180px"><img src="Jewelry/f4.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f5.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f5.webp 800w" sizes="180px"><img src="Jewelry/f5.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f6.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f6.webp 800w" sizes="180px"><img src="Jewelry/f6.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><img src="Jewelry/f7.jpg"  alt="" loading="lazy" decoding="async"></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f8.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f8.webp 800w" sizes="180px"><img src="Jewelry/f8.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f9.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f9.webp 800w" sizes="180px"><img src="Jewelry/f9.jpg"  alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f10.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f10.webp 800w" sizes="180px"><img src="Jewelry/f10.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f11.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f11.webp 800w" sizes="180px"><img src="Jewelry/f11.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f12.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f12.webp 800w" sizes="180px"><img src="Jewelry/f12.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f13.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f13.webp 800w" sizes="180px"><img src="Jewelry/f13.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f14.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f14.webp 800w" sizes="180px"><img src="Jewelry/f14.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f15.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f15.webp 800w" sizes="180px"><img src="Jewelry/f15.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+    <div class="rx-marquee-item"><picture class="rx-pic"><source type="image/avif" srcset="Jewelry/f16.avif 800w" sizes="180px"><source type="image/webp" srcset="Jewelry/f16.webp 800w" sizes="180px"><img src="Jewelry/f16.jpg" alt="" loading="lazy" decoding="async" width="800" height="800" sizes="180px"></picture></div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ───────────────────────────────────────────── -->
+<footer class="rx-foot">
+  <a href="atelier.html" data-rx-nav>&larr; Atelier</a>
+  <span>Valchor &middot; MMXXVI</span>
+</footer>
+
+<script src="atelier.js"></script>
+
+<!-- ── GOLD DUST — Three.js particle field (hero + faint finale echo) ── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js" integrity="sha384-RRHfJ6w1mTlKUBMYT/hvnRiOzEB/vyRV3DrQOseb6oYfvaZSfdd0byS4bHps0k2R" crossorigin="anonymous"></script>
+<script>
+(function () {
+  if (!window.THREE) return;
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function makeField(sectionId, count, opacity) {
+    var section = document.getElementById(sectionId);
+    if (!section) return null;
+    var canvas = document.createElement('canvas');
+    canvas.className = 'rx-dust';
+    canvas.setAttribute('aria-hidden', 'true');
+    section.appendChild(canvas);
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    } catch (err) { canvas.remove(); return null; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 50);
+    camera.position.z = 9;
+    var pos = new Float32Array(count * 3);
+    var seed = new Float32Array(count * 2);
+    for (var i = 0; i < count; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 16;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1;
+      seed[i * 2] = Math.random() * Math.PI * 2;
+      seed[i * 2 + 1] = 0.25 + Math.random() * 0.75;
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    var mat = new THREE.PointsMaterial({
+      color: 0xd9b45a, size: 0.05, transparent: true, opacity: opacity,
+      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+    });
+    var points = new THREE.Points(geo, mat);
+    scene.add(points);
+    var field = { section: section, canvas: canvas, renderer: renderer, scene: scene, camera: camera, points: points, pos: pos, seed: seed, count: count, baseOpacity: opacity, visible: false };
+    field.resize = function () {
+      var w = section.clientWidth, h = section.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    field.resize();
+    return field;
+  }
+  var fields = [];
+  var hero = makeField('hero', 260, 0.5);
+  var finale = makeField('finale', 120, 0.32);
+  if (hero) fields.push(hero);
+  if (finale) fields.push(finale);
+  if (!fields.length) return;
+  function render(t) {
+    fields.forEach(function (f) {
+      if (!f.visible) return;
+      var arr = f.pos;
+      for (var i = 0; i < f.count; i++) {
+        arr[i * 3 + 1] += Math.sin(t * 0.00022 * f.seed[i * 2 + 1] + f.seed[i * 2]) * 0.0016;
+        arr[i * 3] += Math.cos(t * 0.00016 * f.seed[i * 2 + 1] + f.seed[i * 2]) * 0.0012;
+      }
+      f.points.geometry.attributes.position.needsUpdate = true;
+      f.points.rotation.y = t * 0.00002;
+      f.points.material.opacity = f.baseOpacity * (0.85 + 0.15 * Math.sin(t * 0.0004));
+      f.renderer.render(f.scene, f.camera);
+    });
+  }
+  /* reduced motion: one still frame, no loop */
+  if (prefersReduced) { fields.forEach(function (f) { f.visible = true; }); render(0); return; }
+  var running = false;
+  function loop(t) {
+    running = false;
+    if (document.hidden) return;
+    render(t || 0);
+    if (fields.some(function (f) { return f.visible; })) { running = true; requestAnimationFrame(loop); }
+  }
+  function kick() {
+    if (!running && !document.hidden && fields.some(function (f) { return f.visible; })) {
+      running = true; requestAnimationFrame(loop);
+    }
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      fields.forEach(function (f) {
+        if (f.section === e.target) f.visible = e.isIntersecting;
+      });
+    });
+    kick();
+  }, { threshold: 0 });
+  fields.forEach(function (f) { io.observe(f.section); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+  window.addEventListener('resize', function () { fields.forEach(function (f) { f.resize(); }); });
+})();
+</script>
+
+<!-- ── HERO ENTRANCE ── -->
+<script>
+(function () {
+  if (!window.gsap) return;
+  /* NB (2026-12-03, jump fix): the poster must NEVER be zoomed. The scrub
+     canvas draws every frame at cover scale 1.0, centred — the same crop
+     as this img at scale 1.0. The entrance used to settle the poster at
+     scale 1.08 (1.15 → 1.08 over 1.8s); when frame 1 loaded, the canvas
+     faded in over 0.45s and the picture visibly SNAPPED from 1.08x to 1.0x
+     — the "jumps weird" glitch he saw in preview v6, firing right as he
+     started scrolling. Poster zoom deleted; the type entrance keeps the
+     motion. The poster is the fallback layer underneath the canvas. */
+  gsap.timeline({ delay: 0.25 })
+    .to('.hw-inner', {
+      y: 0, duration: 0.85, ease: 'power3.out'
+    })
+    .to('.hero-line', {
+      opacity: 1, y: 0, duration: 0.7, ease: 'power2.out'
+    }, '-=0.3')
+    .to('.hero-cta', {
+      opacity: 1, y: 0, duration: 0.7, ease: 'power2.out'
+    }, '-=0.3')
+    .to('.hero-scroll-hint', {
+      opacity: 1, duration: 0.5, ease: 'power1.out'
+    }, '-=0.2');
+})();
+</script>
+
+<!-- ── REVEALS IO ── -->
+<script>
+(function () {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.28 });
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    io.observe(el);
+  });
+})();
+</script>
+
+<!-- ── STUDY IO ── -->
+<script>
+(function () {
+  var studySec = document.getElementById('study');
+  if (!studySec) return;
+  var studyIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        studySec.querySelectorAll('.study-headline, .study-rule')
+          .forEach(function (el) { el.classList.add('in'); });
+      }
+    });
+  }, { threshold: 0.28 });
+  studyIO.observe(studySec);
+})();
+</script>
+
+<!-- ── SCROLL MOTION — GSAP ScrollTrigger (solstice system) ── -->
+<script>
+(function () {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* HERO FALL — real fall, frame sequence from HIS video, reversed
+     (his order 2026-12-03: run the video in reverse so it reads as a fall
+     — necklace in air → falling onto the table. Take-2 frames superseded,
+     kept as fallback in hero-fall-frames/.) The GSAP-only poster fall
+     (zoom-move, his 65/100) is DEAD — deleted here, never ship it again.
+     STABILISED (NOTE-v3 §9, Dec 3): his video has a hard cut at ~3.25s —
+     the triangle jumps 132px and the drop stretches 25% in one frame step
+     (scrub frames 009→010), which is the "weirdly stretch and glitchy"
+     he saw in v7. The 48 frames here are the -stab set: each frame warped
+     (similarity about the triangle top) onto a smooth monotone trajectory
+     (median + 11-frame average + PAVA), max step 12px/frame, plus an 8.1%
+     bottom-anchored overscan hiding the warp borders. Hero frame 1 is the
+     4s frame itself (same moment, overscanned) — poster and canvas frame 1
+     are the same file, so the handoff is pixel-identical.
+     ScrollTrigger pins #hero; its progress drives the frame index through
+     a rAF loop with lerp smoothing. Sticky type rides the same progress:
+     visible over the suspended necklace, lifts/fades mid-fall so the
+     landing is unobstructed, settles back over the landed piece. The fall
+     runs the whole sequence and eases into the wide table shot at the end,
+     so the type returns over a nearly-settled frame. Fallbacks — reduced
+     motion, no-GSAP, no-JS, frame 1 failing — all leave the hero poster
+     (the reversed sequence's first frame). */
+  (function () {
+    var hero = document.getElementById('hero');
+    var canvas = document.getElementById('hero-fall');
+    var type = hero ? hero.querySelector('.hero-type') : null;
+    if (!hero || !canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var COUNT = 38;
+    var BASE = 'Jewelry/valchor/hero-fall-frames-his-v2/frame-';
+    var imgs = new Array(COUNT);
+    var target = 0, current = 0, shown = -1, running = false;
+
+    function pad(n) { return ('00' + n).slice(-3); }
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var w = Math.max(1, Math.round(hero.clientWidth * dpr));
+      var h = Math.max(1, Math.round(hero.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w; canvas.height = h; shown = -1;
+      }
+    }
+    function draw(idx) {
+      var img = imgs[idx];
+      if (!img || !img.complete || !img.naturalWidth) return;
+      var cw = canvas.width, ch = canvas.height;
+      var s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    }
+    function typeFor(p) {
+      /* [opacity, yPercent] for the sticky type at progress p; null at the
+         top so the entrance end state rules untouched */
+      if (p <= 0.001) return null;
+      if (p < 0.2) return [1, 0];
+      if (p < 0.45) { var k = (p - 0.2) / 0.25; return [1 - k, -30 * k]; }
+      if (p < 0.6) return [0, -30];
+      if (p < 0.85) { var k2 = (p - 0.6) / 0.25; return [k2, -30 * (1 - k2)]; }
+      return [1, 0];
+    }
+    function render() {
+      var idx = Math.min(COUNT - 1, Math.floor(current * COUNT));
+      if (idx !== shown) { shown = idx; draw(idx); }
+      if (type) {
+        var t = typeFor(current);
+        if (t) {
+          type.style.opacity = t[0].toFixed(3);
+          type.style.transform = 'translateY(' + t[1].toFixed(1) + '%)';
+        } else { type.style.opacity = ''; type.style.transform = ''; }
+      }
+    }
+    function loop() {
+      current += (target - current) * 0.12;
+      if (Math.abs(target - current) < 0.0005) current = target;
+      render();
+      if (current !== target) requestAnimationFrame(loop);
+      else running = false;
+    }
+    function kick() { if (!running) { running = true; requestAnimationFrame(loop); } }
+    function loadRest() {
+      /* prefetch frames 2–48, 6 in flight; a failed frame keeps the
+         previous one painted (draw skips incomplete images — no black flash) */
+      var next = 2, inflight = 0;
+      function pump() {
+        while (inflight < 6 && next <= COUNT) {
+          var i = next++;
+          inflight++;
+          var im = new Image();
+          /* paint a late frame the moment it lands (live page): without
+             this, a frame that arrives after its scroll position was
+             reached waits for the next scroll event — stall, then leap */
+          im.onload = im.onerror = function () { inflight--; pump(); render(); };
+          im.src = BASE + pad(i) + '.jpg';
+          imgs[i - 1] = im;
+        }
+      }
+      pump();
+    }
+    size();
+    var first = new Image();
+    first.onload = function () {
+      imgs[0] = first;
+      hero.classList.add('fall-ready');
+      size();
+      render();
+      loadRest();
+    };
+    first.onerror = function () { /* frame 1 failed — static poster stays */ };
+    first.src = BASE + '001.jpg';
+    window.addEventListener('resize', function () { size(); render(); });
+    ScrollTrigger.create({
+      trigger: '#hero', start: 'top top',
+      end: function () { return '+=' + (window.innerWidth <= 580 ? '80%' : '120%'); },
+      pin: true, scrub: true, anticipatePin: 1,
+      onUpdate: function (self) {
+        target = self.progress;
+        if (self.progress > 0.02) hero.classList.add('fall-scrolled');
+        else hero.classList.remove('fall-scrolled');
+        kick();
+      }
+    });
+  })();
+
+  /* study — Marigold parallax, solstice stone pattern (scale 1.1, ±19px) */
+  var studyImg = document.getElementById('study-img');
+  if (studyImg) {
+    gsap.set(studyImg, { scale: 1.1 });
+    ScrollTrigger.create({
+      trigger: '#study', start: 'top bottom', end: 'bottom top', scrub: 1.4,
+      onUpdate: function (self) {
+        var shift = (self.progress - 0.5) * 38;
+        studyImg.style.transform = 'scale(1.1) translateY(' + shift + 'px)';
+      }
+    });
+  }
+
+  /* finale — chrome type reveals line by line, centred */
+  var lines = document.querySelectorAll('.finale-stack h2 span');
+  if (lines.length) {
+    gsap.fromTo(lines, { y: 48, opacity: 0, x: 0 }, {
+      y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: 0.14,
+      scrollTrigger: { trigger: '#finale', start: 'top 72%', once: true }
+    });
+  }
+})();
+</script>
+
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</body>
+</html>

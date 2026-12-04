@@ -15,3 +15,6 @@ id_rsa*
 *.bak
 *.map
 .agents/
+
+# audit scratch — never commit
+.taste-skill/
