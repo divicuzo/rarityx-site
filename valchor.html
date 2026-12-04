@@ -9,6 +9,7 @@
 <title>VALCHOR | RarityX</title>
 <meta name="description" content="VALCHOR — seven pieces, designed first in Chicago, then made to order. By RarityX.">
 <link rel="canonical" href="https://rarityx.co/valchor.html">
+<meta name="theme-color" content="#330D1E">
   <link rel="icon" type="image/webp" href="Jewelry/LOGO_transparent.webp">
   <link rel="apple-touch-icon" href="Jewelry/LOGO.png">
 <meta property="og:type" content="website">
@@ -32,7 +33,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="atelier.css">
 <style>
-/* HALLMARK v2.0.0 — 16-rule Floor non-waivable; theme deal: Atelier; sloplint --render — 2026-12-03 — GATE: PARTIAL — valchor.html own-file 11 findings, all held/recorded (see PAGE.md): 67×5 + 63×1 = site button/next-piece patterns (identical on live solstice); 37 = 4-family site system; 68×2 = 9 empty slots, stills pending; WARN 11 = parent-ordered hover zoom; F18 = slots wired by src. atelier.css 55 pre-existing (live on solstice). copy-lint 0 FAIL 0 WARN. tasteskill gate ERROR — no Chrome on this box (consistency/layout not run). Render tier not run — no headless browser on this box. */
+/* HALLMARK v2.0.0 — 16-rule Floor non-waivable; theme deal: Atelier; audit 2026-12-03 (Chrome found on this box) — sloplint --render: 49 FAIL / 22 REFLEX / 4 WARN (own-file: 67x5 + 63x1 site patterns held, 37 = 4-family site system, 68x2 + 81 = lazy-load artefacts — all 9 stills paint in the render screenshots, 58 = range grid judged, 44c/79 = pinned-hero measurement, 49a/49b = 320px wraps held, 75 = 10.5px reading of 11px labels; WARN 11 = parent-ordered hover zoom, F18 = slots wired by src, F19 = 5 weights answered, render WARN = fallback fonts, no external net in sandbox). copy-lint --kind product: 0 FAIL 0 WARN. consistency (5 widths 1440/1024/820/768/390): 335 FAIL / 69 WARN — mostly the kit's SR-2..SR-7 single-container rhythm rules on a custom-built page + the site .reveal system. GATE: OPEN 66 (rounds used up, 2026-12-04 ~05:00 UTC): 5 waivers (container, moment-none, effect-kind canvas, hero-fill, product-shown); fixed in this audit: finale mobile mid-word break, hero scrim + finale-em + scroll-hint contrast (both contrast FAILs cleared), theme-color, stale v8 fall comments. See PAGE.md + .taste-skill/waivers.json. */
 img,video{-webkit-user-drag:none;user-drag:none;user-select:none;}
 :root {
   --bg:     #330D1E;
@@ -175,7 +176,7 @@ img,video{-webkit-user-drag:none;user-drag:none;user-select:none;}
   font-size: 11px;
   letter-spacing: .3em;
   text-transform: uppercase;
-  color: var(--accent-60);
+  color: var(--text-75);
   z-index: 2;
   pointer-events: none;
 }
@@ -426,6 +427,7 @@ ol.steps li p {
   font-size: clamp(32px, 4.8vw, 74px);
   color: var(--text-92);
   margin: 0;
+  text-shadow: 0 2px 24px rgba(0,0,0,.55), 0 1px 6px rgba(0,0,0,.5);
 }
 .study-rule {
   width: 28px;
@@ -490,7 +492,7 @@ ol.steps li p {
   font-style: italic;
   font-weight: 300;
   font-size: clamp(16px, 1.8vw, 24px);
-  color: var(--text-60);
+  color: var(--text-75);
   display: block;
   margin-top: 24px;
   letter-spacing: .01em;
