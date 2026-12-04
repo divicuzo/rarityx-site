@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="atelier.css">
 <style>
 /* HALLMARK v2.0.0 — 16-rule Floor non-waivable; theme deal: Atelier; sloplint --render — 2026-12-03 — GATE: PARTIAL — valchor.html own-file 11 findings, all held/recorded (see PAGE.md): 67×5 + 63×1 = site button/next-piece patterns (identical on live solstice); 37 = 4-family site system; 68×2 = 9 empty slots, stills pending; WARN 11 = parent-ordered hover zoom; F18 = slots wired by src. atelier.css 55 pre-existing (live on solstice). copy-lint 0 FAIL 0 WARN. tasteskill gate ERROR — no Chrome on this box (consistency/layout not run). Render tier not run — no headless browser on this box. */
+img,video{-webkit-user-drag:none;user-drag:none;user-select:none;}
 :root {
   --bg:     #330D1E;
   --surface:#3f1525;
@@ -1154,5 +1155,12 @@ ol.steps li p {
 </script>
 
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+/* ── MEDIA PROTECTION ── */
+(function(){
+  document.addEventListener('contextmenu',function(e){e.preventDefault();});
+  document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e.target.tagName==='VIDEO')e.preventDefault();});
+})();
+</script>
 </body>
 </html>
