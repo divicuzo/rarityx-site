@@ -169,7 +169,7 @@
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .3em;
   text-transform: uppercase;
   color: var(--accent-60);
@@ -548,7 +548,7 @@ ol.steps li p {
   .nav { padding: 12px 16px; gap: 12px; }
   .nav .wordmark img { height: 56px; }
   .nav .mono {
-    font-size: 10px;
+    font-size: 11px;
     white-space: normal;
     text-align: right;
     max-width: 52vw;
@@ -560,6 +560,11 @@ ol.steps li p {
     text-align: center;
     max-width: calc(100vw - 40px);
     line-height: 1.35;
+  }
+  /* finale head: "CONVERSATION" must fit whole at 360–390px (fallback
+     fonts are wider than Barlow Condensed; the 44px min broke it mid-word) */
+  .finale-stack h2 {
+    font-size: clamp(38px, 10.5vw, 64px);
   }
 }
 
@@ -1004,15 +1009,16 @@ ol.steps li p {
      — necklace in air → falling onto the table. Take-2 frames superseded,
      kept as fallback in hero-fall-frames/.) The GSAP-only poster fall
      (zoom-move, his 65/100) is DEAD — deleted here, never ship it again.
-     STABILISED (NOTE-v3 §9, Dec 3): his video has a hard cut at ~3.25s —
-     the triangle jumps 132px and the drop stretches 25% in one frame step
-     (scrub frames 009→010), which is the "weirdly stretch and glitchy"
-     he saw in v7. The 48 frames here are the -stab set: each frame warped
-     (similarity about the triangle top) onto a smooth monotone trajectory
-     (median + 11-frame average + PAVA), max step 12px/frame, plus an 8.1%
-     bottom-anchored overscan hiding the warp borders. Hero frame 1 is the
-     4s frame itself (same moment, overscanned) — poster and canvas frame 1
-     are the same file, so the handoff is pixel-identical.
+     v9 (NOTE-v3 §11, Dec 3 22:13): built from his SECOND video only
+     (md5 95ac96bd), reversed, 38 frames, no warp/stabilise — his call,
+     he knows it pulses. Hero frame 1 is the first reversed frame (the
+     video's last frame); poster and canvas frame 1 are the same file, so
+     the handoff is pixel-identical. Earlier sets kept as fallbacks:
+     hero-fall-frames-his/ (65), hero-fall-frames-his-4s/ (48),
+     hero-fall-frames-his-4s-stab/ (48, v8 — jittery, superseded).
+     The v8 -stab set warped each frame onto a smooth trajectory to hide
+     the hard cut at ~3.25s in his first video; v8 read as jittery and
+     was replaced by v9. Do not rebuild from those sets.
      ScrollTrigger pins #hero; its progress drives the frame index through
      a rAF loop with lerp smoothing. Sticky type rides the same progress:
      visible over the suspended necklace, lifts/fades mid-fall so the
@@ -1080,7 +1086,7 @@ ol.steps li p {
     }
     function kick() { if (!running) { running = true; requestAnimationFrame(loop); } }
     function loadRest() {
-      /* prefetch frames 2–48, 6 in flight; a failed frame keeps the
+      /* prefetch frames 2–38, 6 in flight; a failed frame keeps the
          previous one painted (draw skips incomplete images — no black flash) */
       var next = 2, inflight = 0;
       function pump() {
