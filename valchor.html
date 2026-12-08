@@ -79,22 +79,20 @@ img,video{-webkit-user-drag:none;user-drag:none;user-select:none;}
   object-fit: cover;
   display: block;
 }
-/* hero fall — canvas frame sequence (take 2, accepted as-is); hidden until
-   the first frame is drawn, so the v3 poster underneath is the fallback layer
-   (reduced motion / no-GSAP / no-JS / frames failing to load) */
-#hero-fall {
+/* hero video — looping Nocturne clip (his video, Dec 7, upscaled 1080p →
+   2560×1440); the poster underneath is the fallback layer (reduced
+   motion / no-JS / video failing to load) */
+#hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   display: block;
-  opacity: 0;
-  transition: opacity .45s ease;
   pointer-events: none;
 }
-#hero.fall-ready #hero-fall { opacity: 1; }
-/* scroll hint fades once the fall has started (class, not inline style,
-   so it never fights the entrance tween on the same element) */
+/* scroll hint fades once the hero has started scrolling (class, not inline
+   style, so it never fights the entrance tween on the same element) */
 #hero.fall-scrolled .hero-scroll-hint { opacity: 0 !important; transition: opacity .3s ease; }
 #hero .scrim {
   position: absolute;
@@ -617,15 +615,16 @@ ol.steps li p {
 </nav>
 
 <!-- ──────────────────────────────────────────────
-     S1 — HERO   hero-fall-frames-his-v2/frame-001.jpg (first reversed
-     frame of his second video — the video's last frame; v9, NOTE-v3 §11.
-     His order: last video only, reversed, no warping/smoothing. The
-     camera breathes in the take, so the scrub pulses — see §10/§11.
+     S1 — HERO   valchor-hero-nocturne-video.mp4 (his video, Dec 7 —
+     the Nocturne Y-necklace push-in, upscaled 1920×1080 → 2560×1440;
+     loops muted. Replaces the scroll-driven frame-sequence fall
+     (hero-fall-frames-his-v2, v9) — his Dec 7 call: the hero was
+     pixelated, use this video now. Frames kept in repo as fallback.
      v3 still stays the og/twitter + atelier poster.)
      ────────────────────────────────────────────── -->
 <section id="hero" aria-label="VALCHOR — The Nocturne">
-  <img id="hero-img" src="Jewelry/valchor/hero-fall-frames-his-v2/frame-001.jpg" alt="The Nocturne — a Y-necklace in white gold with round diamond strings joined by a downward triangle and three hanging pears, laid on white marble" width="1920" height="1080" fetchpriority="high" data-slot="hero-nocturne-wide" data-alt="The Nocturne — a Y-necklace in white gold with round diamond strings joined by a downward triangle and three hanging pears, laid on white marble">
-  <canvas id="hero-fall" aria-hidden="true"></canvas>
+  <img id="hero-img" src="Jewelry/valchor/valchor-hero-nocturne-video-poster.jpg" alt="The Nocturne — a Y-necklace in white gold with round diamond strings joined by a downward triangle and three hanging pears, laid on white marble" width="2560" height="1440" fetchpriority="high" data-slot="hero-nocturne-wide" data-alt="The Nocturne — a Y-necklace in white gold with round diamond strings joined by a downward triangle and three hanging pears, laid on white marble">
+  <video id="hero-video" src="Jewelry/valchor/valchor-hero-nocturne-video.mp4" poster="Jewelry/valchor/valchor-hero-nocturne-video-poster.jpg" aria-hidden="true" autoplay muted loop playsinline preload="auto"></video>
   <div class="scrim" aria-hidden="true"></div>
   <div class="hero-type">
     <h1 class="hero-h1">
@@ -960,7 +959,7 @@ ol.steps li p {
      faded in over 0.45s and the picture visibly SNAPPED from 1.08x to 1.0x
      — the "jumps weird" glitch he saw in preview v6, firing right as he
      started scrolling. Poster zoom deleted; the type entrance keeps the
-     motion. The poster is the fallback layer underneath the canvas. */
+     motion. The poster is the fallback layer underneath the video. */
   gsap.timeline({ delay: 0.25 })
     .to('.hw-inner', {
       y: 0, duration: 0.85, ease: 'power3.out'
@@ -1036,127 +1035,25 @@ ol.steps li p {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* HERO FALL — real fall, frame sequence from HIS video, reversed
-     (his order 2026-12-03: run the video in reverse so it reads as a fall
-     — necklace in air → falling onto the table. Take-2 frames superseded,
-     kept as fallback in hero-fall-frames/.) The GSAP-only poster fall
-     (zoom-move, his 65/100) is DEAD — deleted here, never ship it again.
-     v9 (NOTE-v3 §11, Dec 3 22:13): built from his SECOND video only
-     (md5 95ac96bd), reversed, 38 frames, no warp/stabilise — his call,
-     he knows it pulses. Hero frame 1 is the first reversed frame (the
-     video's last frame); poster and canvas frame 1 are the same file, so
-     the handoff is pixel-identical. Earlier sets kept as fallbacks:
-     hero-fall-frames-his/ (65), hero-fall-frames-his-4s/ (48),
-     hero-fall-frames-his-4s-stab/ (48, v8 — jittery, superseded).
-     The v8 -stab set warped each frame onto a smooth trajectory to hide
-     the hard cut at ~3.25s in his first video; v8 read as jittery and
-     was replaced by v9. Do not rebuild from those sets.
-     ScrollTrigger pins #hero; its progress drives the frame index through
-     a rAF loop with lerp smoothing. Sticky type rides the same progress:
-     visible over the suspended necklace, lifts/fades mid-fall so the
-     landing is unobstructed, settles back over the landed piece. The fall
-     runs the whole sequence and eases into the wide table shot at the end,
-     so the type returns over a nearly-settled frame. Fallbacks — reduced
-     motion, no-GSAP, no-JS, frame 1 failing — all leave the hero poster
-     (the reversed sequence's first frame). */
+  /* HERO VIDEO — looping Nocturne clip (Dec 7: his video, upscaled to
+     2560×1440, replaces the scroll-driven frame-sequence fall — his call,
+     the old hero was pixelated). Reduced motion: pause on the poster.
+     Scroll hint fades once the hero starts scrolling. */
   (function () {
     var hero = document.getElementById('hero');
-    var canvas = document.getElementById('hero-fall');
-    var type = hero ? hero.querySelector('.hero-type') : null;
-    if (!hero || !canvas) return;
-    var ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    var COUNT = 38;
-    var BASE = 'Jewelry/valchor/hero-fall-frames-his-v2/frame-';
-    var imgs = new Array(COUNT);
-    var target = 0, current = 0, shown = -1, running = false;
-
-    function pad(n) { return ('00' + n).slice(-3); }
-    function size() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      var w = Math.max(1, Math.round(hero.clientWidth * dpr));
-      var h = Math.max(1, Math.round(hero.clientHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w; canvas.height = h; shown = -1;
-      }
+    var vid = document.getElementById('hero-video');
+    if (!hero) return;
+    if (vid && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      vid.removeAttribute('autoplay');
+      vid.pause();
     }
-    function draw(idx) {
-      var img = imgs[idx];
-      if (!img || !img.complete || !img.naturalWidth) return;
-      var cw = canvas.width, ch = canvas.height;
-      var s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-      var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
-    }
-    function typeFor(p) {
-      /* [opacity, yPercent] for the sticky type at progress p; null at the
-         top so the entrance end state rules untouched */
-      if (p <= 0.001) return null;
-      if (p < 0.2) return [1, 0];
-      if (p < 0.45) { var k = (p - 0.2) / 0.25; return [1 - k, -30 * k]; }
-      if (p < 0.6) return [0, -30];
-      if (p < 0.85) { var k2 = (p - 0.6) / 0.25; return [k2, -30 * (1 - k2)]; }
-      return [1, 0];
-    }
-    function render() {
-      var idx = Math.min(COUNT - 1, Math.floor(current * COUNT));
-      if (idx !== shown) { shown = idx; draw(idx); }
-      if (type) {
-        var t = typeFor(current);
-        if (t) {
-          type.style.opacity = t[0].toFixed(3);
-          type.style.transform = 'translateY(' + t[1].toFixed(1) + '%)';
-        } else { type.style.opacity = ''; type.style.transform = ''; }
-      }
-    }
-    function loop() {
-      current += (target - current) * 0.12;
-      if (Math.abs(target - current) < 0.0005) current = target;
-      render();
-      if (current !== target) requestAnimationFrame(loop);
-      else running = false;
-    }
-    function kick() { if (!running) { running = true; requestAnimationFrame(loop); } }
-    function loadRest() {
-      /* prefetch frames 2–38, 6 in flight; a failed frame keeps the
-         previous one painted (draw skips incomplete images — no black flash) */
-      var next = 2, inflight = 0;
-      function pump() {
-        while (inflight < 6 && next <= COUNT) {
-          var i = next++;
-          inflight++;
-          var im = new Image();
-          /* paint a late frame the moment it lands (live page): without
-             this, a frame that arrives after its scroll position was
-             reached waits for the next scroll event — stall, then leap */
-          im.onload = im.onerror = function () { inflight--; pump(); render(); };
-          im.src = BASE + pad(i) + '.jpg';
-          imgs[i - 1] = im;
-        }
-      }
-      pump();
-    }
-    size();
-    var first = new Image();
-    first.onload = function () {
-      imgs[0] = first;
-      hero.classList.add('fall-ready');
-      size();
-      render();
-      loadRest();
-    };
-    first.onerror = function () { /* frame 1 failed — static poster stays */ };
-    first.src = BASE + '001.jpg';
-    window.addEventListener('resize', function () { size(); render(); });
+    if (!window.gsap || !window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.create({
-      trigger: '#hero', start: 'top top',
-      end: function () { return '+=' + (window.innerWidth <= 580 ? '80%' : '120%'); },
-      pin: true, scrub: true, anticipatePin: 1,
+      trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true,
       onUpdate: function (self) {
-        target = self.progress;
         if (self.progress > 0.02) hero.classList.add('fall-scrolled');
         else hero.classList.remove('fall-scrolled');
-        kick();
       }
     });
   })();
