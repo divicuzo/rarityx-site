@@ -162,19 +162,19 @@ img,video{-webkit-user-drag:none;user-drag:none;user-select:none;}
   color: var(--bg);
   border-color: var(--accent);
 }
-.js .hero-line,
-.js .hero-cta {
+/* the type stays off the start screen (Dec 7, his call): it appears at
+   75% of the fall, driven by the scroll script below — the parent hides
+   the whole block, so the line and CTA need no per-child hiding */
+.js .hero-type {
   opacity: 0;
-  transform: translateY(10px);
 }
 .hero-scroll-hint {
   position: absolute;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 22px;
+  right: 22px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .3em;
+  font-size: 10px;
+  letter-spacing: .28em;
   text-transform: uppercase;
   color: var(--text-75);
   z-index: 2;
@@ -581,6 +581,7 @@ ol.steps li p {
   .js .hero-line,
   .js .hero-cta,
   .js .hero-scroll-hint,
+  .js .hero-type,
   .js .study-headline,
   .js .study-rule { opacity: 1 !important; transform: none !important; }
 }
@@ -592,7 +593,8 @@ ol.steps li p {
 .no-gsap .hw-inner,
 .no-gsap .hero-line,
 .no-gsap .hero-cta,
-.no-gsap .hero-scroll-hint { opacity: 1 !important; transform: none !important; }
+.no-gsap .hero-scroll-hint,
+.no-gsap .hero-type { opacity: 1 !important; transform: none !important; }
 </style>
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
@@ -960,21 +962,16 @@ ol.steps li p {
      scale 1.08 (1.15 → 1.08 over 1.8s); when frame 1 loaded, the canvas
      faded in over 0.45s and the picture visibly SNAPPED from 1.08x to 1.0x
      — the "jumps weird" glitch he saw in preview v6, firing right as he
-     started scrolling. Poster zoom deleted; the type entrance keeps the
-     motion. The poster is the fallback layer underneath the canvas. */
+     started scrolling. Poster zoom deleted; the poster is the fallback
+     layer underneath the canvas.
+     Dec 7 (his call): the type NO LONGER enters on load — the start
+     screen is just the necklace. Only the small scroll hint fades in,
+     bottom-right. The VALCHOR type appears at 75% of the fall (see
+     typeFor below in the scroll script). */
   gsap.timeline({ delay: 0.25 })
-    .to('.hw-inner', {
-      y: 0, duration: 0.85, ease: 'power3.out'
-    })
-    .to('.hero-line', {
-      opacity: 1, y: 0, duration: 0.7, ease: 'power2.out'
-    }, '-=0.3')
-    .to('.hero-cta', {
-      opacity: 1, y: 0, duration: 0.7, ease: 'power2.out'
-    }, '-=0.3')
     .to('.hero-scroll-hint', {
-      opacity: 1, duration: 0.5, ease: 'power1.out'
-    }, '-=0.2');
+      opacity: 0.6, duration: 0.5, ease: 'power1.out'
+    });
 })();
 </script>
 
@@ -1050,17 +1047,20 @@ ol.steps li p {
      hero-fall-frames-his-4s-stab/ (48, v8 — jittery, superseded).
      Do not rebuild from those sets.
      ScrollTrigger pins #hero; its progress drives the frame index through
-     a rAF loop with lerp smoothing. Sticky type rides the same progress:
-     visible over the suspended necklace, lifts/fades mid-fall so the
-     landing is unobstructed, settles back over the landed piece. The fall
-     runs the whole sequence and eases into the wide table shot at the end,
-     so the type returns over a nearly-settled frame. Fallbacks — reduced
-     motion, no-GSAP, no-JS, frame 1 failing — all leave the hero poster
-     (the reversed sequence's first frame). */
+     a rAF loop with lerp smoothing. The type stays OFF the start screen
+     (Dec 7, his call) and appears at 75% of the fall, fading in by 90%
+     while the title slides up out of its mask — so the landing is
+     unobstructed until the piece has nearly settled, and the type
+     arrives over a nearly-settled frame. The scroll hint sits small at
+     the bottom-right of the canvas and fades once scrolling starts.
+     Fallbacks — reduced motion, no-GSAP, no-JS, frame 1 failing — all
+     leave the hero poster (the reversed sequence's first frame), with
+     the type shown plain (see the reduced-motion / no-gsap rules). */
   (function () {
     var hero = document.getElementById('hero');
     var canvas = document.getElementById('hero-fall');
     var type = hero ? hero.querySelector('.hero-type') : null;
+    var hw = type ? type.querySelector('.hw-inner') : null;
     if (!hero || !canvas) return;
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -1087,13 +1087,12 @@ ol.steps li p {
       ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
     }
     function typeFor(p) {
-      /* [opacity, yPercent] for the sticky type at progress p; null at the
-         top so the entrance end state rules untouched */
+      /* [opacity, yPercent] for the type at progress p; null at the
+         top so the CSS initial state (hidden) rules untouched.
+         Hidden until 75% of the fall, then fades in by 90%. */
       if (p <= 0.001) return null;
-      if (p < 0.2) return [1, 0];
-      if (p < 0.45) { var k = (p - 0.2) / 0.25; return [1 - k, -30 * k]; }
-      if (p < 0.6) return [0, -30];
-      if (p < 0.85) { var k2 = (p - 0.6) / 0.25; return [k2, -30 * (1 - k2)]; }
+      if (p < 0.75) return [0, 0];
+      if (p < 0.9) { var k = (p - 0.75) / 0.15; return [k, 0]; }
       return [1, 0];
     }
     function render() {
@@ -1104,7 +1103,12 @@ ol.steps li p {
         if (t) {
           type.style.opacity = t[0].toFixed(3);
           type.style.transform = 'translateY(' + t[1].toFixed(1) + '%)';
-        } else { type.style.opacity = ''; type.style.transform = ''; }
+          /* the title slides up out of its mask as the block fades in */
+          if (hw) hw.style.transform = 'translateY(' + ((1 - t[0]) * 100).toFixed(1) + '%)';
+        } else {
+          type.style.opacity = ''; type.style.transform = '';
+          if (hw) hw.style.transform = '';
+        }
       }
     }
     function loop() {
