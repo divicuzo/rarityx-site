@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://assets.calendly.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://assets.calendly.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://www.googletagmanager.com; media-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com; frame-src https://calendly.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NatureX by Rarity X | RarityX</title>
+<meta name="description" content="NatureX by Rarity X is a leaf-born collection. Marquise leaves, vine shanks, designed first in Chicago, then made to order.">
+<link rel="canonical" href="https://rarityx.co/naturex.html">
+<meta name="theme-color" content="#330D1E">
+<link rel="icon" type="image/webp" href="Jewelry/LOGO_transparent.webp">
+<link rel="apple-touch-icon" href="Jewelry/LOGO.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rarityx.co/naturex.html">
+<meta property="og:title" content="NatureX by Rarity X | RarityX">
+<meta property="og:description" content="NatureX by Rarity X is a leaf-born collection, designed first in Chicago, then made to order.">
+<meta property="og:image" content="https://rarityx.co/Jewelry/naturex/naturex-hero-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NatureX by Rarity X | RarityX">
+<meta name="twitter:description" content="NatureX by Rarity X is a leaf-born collection, designed first in Chicago, then made to order.">
+<meta name="twitter:image" content="https://rarityx.co/Jewelry/naturex/naturex-hero-poster.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"NatureX by Rarity X","description":"A leaf-born collection of marquise leaves and vine shanks, designed first in Chicago, then made to order.","brand":{"@type":"Brand","name":"RarityX"},"url":"https://rarityx.co/naturex.html","hasPart":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Fern","url":"https://rarityx.co/naturex.html#piece-fern"},{"@type":"ListItem","position":2,"name":"Style I, Rose Gold Vine","url":"https://rarityx.co/naturex.html#style-1"},{"@type":"ListItem","position":3,"name":"Style II, Oval Floral","url":"https://rarityx.co/naturex.html#style-2"},{"@type":"ListItem","position":4,"name":"Style III, Emerald Cluster","url":"https://rarityx.co/naturex.html#style-3"}]}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,300;1,6..96,400&family=Outfit:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="atelier.css">
+<style>
+/* Hallmark audit 2026-12-11: tokens, minmax tracks, focus-visible,
+   .js-scoped hidden states fixed. Waived: eyebrow/tracked-mono labels
+   and 4 font families (locked RarityX atelier system, VALCHOR parity);
+   hero headline below fold (owner spec: scroll-scrub, logo last). */
+img,video{-webkit-user-drag:none;user-drag:none;user-select:none;}
+:root{--bg:#330D1E;--surface:#3f1525;--text:#f5f5f5;--muted:#d4b0c0;--divider:#5a1a2e;--gold:#c9a227;--night:#060608;
+--font-display:'Barlow Condensed',sans-serif;--font-serif:'Bodoni Moda',serif;--font-body:'Outfit',sans-serif;--font-mono:'Space Mono',monospace;
+--text-75:rgba(245,245,245,.75);--text-60:rgba(245,245,245,.60);--canvas:#0a0908;--paper:#f4f1ec;--scrim-top:rgba(4,4,6,.35);--scrim-bottom:rgba(4,4,6,.8);--shadow-k:rgba(0,0,0,.9);--shadow-p:rgba(0,0,0,.95);--shadow-soft:rgba(0,0,0,.8);--gold-glow:rgba(201,162,39,.07);}
+html,body{overflow-x:clip;}body{background:var(--bg);color:var(--text);margin:0;font-family:var(--font-body);}
+
+/* HERO — frame-by-frame scroll scrub. Tall scroll track; sticky stage.
+   Scroll position drives the frame sequence (no autoplay): down plays the
+   ring forward to the in-film RARITYX logo, up reverses it. Sticky copy
+   flanks the ring left/right on web, centered on mobile, then yields so
+   the film's own logo is the last thing standing. */
+#hero{position:relative;height:480vh;height:480svh;background:var(--canvas);}
+/* Stage is JS-pinned (fixed while the track scrolls, released at both
+   ends) — position:sticky alone breaks in some in-app preview webviews,
+   leaving the black track exposed. Canvas cover-fills the viewport. */
+.hero-stage{position:absolute;top:0;left:0;width:100%;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:var(--canvas);}
+#hero-poster,#hero-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(to bottom,var(--scrim-top),transparent 35%,transparent 60%,var(--scrim-bottom));pointer-events:none;}
+.hero-caption{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);z-index:3;pointer-events:none;font-family:var(--font-mono);font-size:clamp(18px,2vw,26px);letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;color:var(--gold);white-space:nowrap;will-change:opacity;text-shadow:0 1px 14px var(--shadow-p);}
+.hero-beat{position:absolute;top:50%;transform:translateY(-50%);z-index:2;max-width:27ch;pointer-events:none;will-change:opacity,transform;}
+.hero-beat.left{left:5vw;text-align:left;}
+.hero-beat.right{right:5vw;text-align:right;}
+.hero-beat .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px;text-shadow:0 1px 10px var(--shadow-k);}
+.hero-beat p{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:clamp(18px,1.55vw,23px);line-height:1.5;color:var(--text);margin:0;text-shadow:0 1px 12px var(--shadow-p),0 0 36px var(--shadow-soft);}
+.hero-callout{display:none;}
+/* Desktop only: technical diagram callouts, separated into the corners
+   with air around the ring. Mobile keeps the original serif beats. */
+@media(min-width:821px){
+  .hero-beat{top:auto;transform:none;max-width:320px;}
+  .hero-beat.left{left:4.5vw;}
+  .hero-beat.right{right:4.5vw;}
+  .hero-beat[data-beat="0"],.hero-beat[data-beat="1"]{top:15vh;}
+  .hero-beat[data-beat="2"],.hero-beat[data-beat="3"]{bottom:14vh;}
+  .hero-beat[data-beat="4"]{top:44%;}
+  .hero-beat>.k,.hero-beat>p{display:none;}
+  .hero-callout{display:block;}
+  .hero-callout .rule{display:block;width:30px;height:1px;background:var(--text-75);margin:0 0 18px;box-shadow:0 1px 8px var(--shadow-k);}
+  .hero-beat.right .hero-callout .rule{margin-left:auto;}
+  /* Serif elegance (owner, 2026-12-12): callout placement + sync
+     kept, bold condensed type reverted to the earlier Bodoni. */
+  .hero-callout strong{display:block;font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:clamp(28px,2.3vw,36px);line-height:1.15;letter-spacing:0;color:var(--text);text-shadow:0 1px 12px var(--shadow-p),0 0 36px var(--shadow-soft);}
+  .hero-beat[data-beat="0"] .hero-callout strong{font-size:clamp(48px,4.6vw,72px);line-height:1.05;}
+  .hero-callout span{display:block;margin-top:12px;font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:16.5px;line-height:1.65;letter-spacing:0;color:var(--text-75);text-shadow:0 1px 12px var(--shadow-p),0 0 30px var(--shadow-soft);}
+}
+.js .hero-beat,.js .hero-caption{opacity:0;}
+.hero-scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--text-75);z-index:3;}
+@media(max-width:820px){
+  .hero-beat{left:50%!important;right:auto;max-width:31ch;transform:translate(-50%,0);}
+  .hero-beat.left,.hero-beat.right{text-align:center;}
+  .hero-beat.left{top:11%;}
+  .hero-beat.right{top:auto;bottom:10%;}
+  .hero-beat p{font-size:18px;line-height:1.5;}
+}
+@media(prefers-reduced-motion:reduce){#hero{height:100dvh}.hero-beat{opacity:0}.hero-beat.first,.hero-beat.last{opacity:1}.hero-caption{opacity:1}.hero-scroll-hint{display:none}}
+@media(prefers-reduced-motion:reduce) and (max-width:820px){.hero-stage.reduced .hero-beat.last{left:50%!important;right:auto;top:auto;bottom:10%;text-align:center}}
+
+section{padding:16vh 6vw;position:relative;}
+.inner{max-width:1300px;margin:0 auto;}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);text-align:center;display:block;margin-bottom:24px;}
+h2{overflow-wrap:break-word;min-width:0;font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(44px,6vw,92px);line-height:1;text-align:center;margin:0;text-wrap:balance;}
+.rule{width:48px;height:1px;background:var(--gold);margin:32px auto;}
+.lede{font-weight:300;font-size:18px;line-height:1.7;color:var(--text-75);max-width:62ch;margin:0 auto;text-align:center;}
+
+.fern-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:64px;align-items:stretch;}
+.fern-grid figure{margin:0;background:var(--paper);}
+.fern-grid img{width:100%;height:auto;display:block;aspect-ratio:1;object-fit:contain;background:var(--paper);}
+.fern-keyshot{position:relative;cursor:pointer;}
+.fern-keyshot video{width:100%;height:auto;display:block;aspect-ratio:1;object-fit:cover;background:var(--canvas);}
+.fern-keyshot .hint{position:absolute;right:16px;bottom:14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--text-75);text-shadow:0 1px 10px var(--shadow-p);pointer-events:none;opacity:0;transition:opacity .3s;}
+.fern-keyshot:hover .hint,.fern-keyshot.paused .hint{opacity:1;}
+.fern-main{display:flex;flex-direction:column;gap:16px;}
+.fern-caption{flex:1;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--divider);border-top:2px solid var(--gold);padding:32px 40px;text-align:left;}
+.fern-caption .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:16px;}
+.fern-caption h3{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:clamp(24px,2.4vw,34px);line-height:1.25;margin:0 0 16px;color:var(--text);}
+.fern-caption p{font-weight:300;font-size:16px;line-height:1.7;color:var(--text-75);margin:0;max-width:52ch;}
+.fern-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--divider);}
+.fern-specs div span{font-family:var(--font-mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;}
+.fern-specs div{font-weight:300;font-size:14.5px;line-height:1.55;color:var(--text-75);}
+.fern-stack{display:grid;gap:16px;align-content:start;}
+@media(max-width:820px){.fern-grid{grid-template-columns:minmax(0,1fr)}.fern-caption{padding:28px 24px}.fern-specs{grid-template-columns:1fr;gap:16px}}
+
+.style{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center;margin-top:12vh;}
+.style.flip{direction:rtl}.style.flip>*{direction:ltr}
+.style-imgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;}
+.style-imgs figure{margin:0;background:var(--paper);}
+.style-imgs img{width:100%;display:block;aspect-ratio:1;object-fit:cover;}
+.style .num{font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;}
+.style h3{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(36px,4.4vw,64px);line-height:1;margin:16px 0 20px;}
+.style p{font-weight:300;font-size:17px;line-height:1.7;color:var(--text-75);margin:0;max-width:44ch;}
+@media(max-width:820px){.style{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+#trio{background:var(--night);text-align:center;}
+#trio video{width:min(420px,88vw);aspect-ratio:9/16;object-fit:cover;display:block;margin:56px auto 0;}
+#process figure{margin:56px auto 0;max-width:980px;}
+#process img{width:100%;display:block;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px;}
+.step{border-top:1px solid var(--divider);padding-top:24px;}
+.step .n{font-family:var(--font-mono);color:var(--gold);font-size:12px;letter-spacing:.3em;}
+.step h3{font-family:var(--font-display);text-transform:uppercase;font-weight:800;font-size:28px;margin:12px 0 8px;}
+.step p{font-weight:300;color:var(--text-75);line-height:1.65;margin:0;}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+#finale{text-align:center;background:radial-gradient(ellipse 64% 52% at 50% 50%,var(--gold-glow),transparent 70%),var(--bg);}
+.cta{display:inline-block;margin-top:40px;font-family:var(--font-mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--text);text-decoration:none;border:1px solid var(--gold);padding:20px 52px;transition:background .3s,color .3s,transform .3s cubic-bezier(.16,1,.3,1);}
+.cta:hover{background:var(--gold);color:var(--bg);transform:translateY(-2px);}
+.cta:active{transform:translateY(0);}
+.cta:focus-visible,.rx-foot a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;}
+.fern-grid figure,.style-imgs figure{overflow:hidden;}
+.fern-grid img,.style-imgs img{transition:transform 1.2s cubic-bezier(.16,1,.3,1);}
+.fern-grid figure:hover img,.style-imgs figure:hover img{transform:scale(1.03);}
+.fern-caption.reveal{transition-delay:.08s;}
+.fern-stack figure:nth-child(2).reveal{transition-delay:.14s;}
+.style-imgs figure:nth-child(2).reveal{transition-delay:.1s;}
+@keyframes hint-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.hero-scroll-hint{animation:hint-pulse 2.6s ease-in-out infinite;}
+@media(prefers-reduced-motion:reduce){.hero-scroll-hint{animation:none}.fern-grid img,.style-imgs img{transition:none}.cta{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header id="hero" aria-label="NatureX by Rarity X">
+  <div class="hero-stage">
+    <img id="hero-poster" src="Jewelry/naturex/hero-frames/frame-001.webp" alt="The Fern ring, marquise leaves in yellow gold, turning in light" width="1280" height="720" fetchpriority="high">
+    <canvas id="hero-canvas" role="img" aria-label="The Fern ring, marquise leaves in yellow gold, turning in light as you scroll, settling on the RarityX logo"></canvas>
+    <div class="hero-scrim"></div>
+    <div class="hero-beat left first" data-beat="0">
+      <span class="k">NatureX</span>
+      <p>Leaves, set in gold. Nothing here was drawn straight.</p>
+      <div class="hero-callout"><span class="rule"></span><strong>NatureX</strong><span>Leaf-born collection<br>The Fern ring</span></div>
+    </div>
+    <div class="hero-beat right" data-beat="1">
+      <span class="k">The Sprays</span>
+      <p>Two sprays of marquise leaves hold one round brilliant between them.</p>
+      <div class="hero-callout"><span class="rule"></span><strong>Center Stone</strong><span>Round brilliant<br>Held between two sprays</span></div>
+    </div>
+    <div class="hero-beat left" data-beat="2">
+      <span class="k">The Setting</span>
+      <p>Every marquise is placed leaf by leaf, matched to its neighbour.</p>
+      <div class="hero-callout"><span class="rule"></span><strong>Leaf Sprays</strong><span>Marquise leaves<br>Set leaf by leaf</span></div>
+    </div>
+    <div class="hero-beat right" data-beat="3">
+      <span class="k">The Vine</span>
+      <p>The shoulders bypass like stems. The shank twists, and keeps growing.</p>
+      <div class="hero-callout"><span class="rule"></span><strong>Vine Shank</strong><span>Bypass shoulders<br>Twisted like a stem</span></div>
+    </div>
+    <div class="hero-beat left last" data-beat="4">
+      <span class="k">By Rarity X</span>
+      <p>Designed first in Chicago. Then made to order, for one hand.</p>
+      <div class="hero-callout"><span class="rule"></span><strong>By Rarity X</strong><span>Designed first in Chicago<br>Made to order</span></div>
+    </div>
+    <div class="hero-caption" id="hero-caption">NatureX</div>
+    <div class="hero-scroll-hint" id="scroll-hint">Scroll</div>
+    <noscript><style>#hero{height:100dvh}.hero-beat{opacity:0}.hero-beat.first,.hero-beat.last{opacity:1}.hero-caption{opacity:1}.hero-scroll-hint{display:none}@media(max-width:820px){.hero-beat.last{left:50%!important;right:auto;top:auto;bottom:10%;text-align:center}}</style></noscript>
+  </div>
+</header>
+
+<!-- INTRO / THE FERN -->
+<section id="piece-fern" aria-label="The Fern">
+  <div class="inner">
+    <span class="eyebrow reveal">The Collection</span>
+    <h2 class="reveal">Grown,<br>Not Built</h2>
+    <div class="rule reveal"></div>
+    <p class="lede reveal">NatureX begins with one ring: the Fern. A round brilliant held between two sprays of marquise leaves, the shoulders bypassing like stems, the shank twisting into a vine. Every style in the collection grows from that first leaf.</p>
+    <div class="fern-grid">
+      <div class="fern-main">
+        <figure class="fern-keyshot reveal" id="fern-keyshot-fig">
+          <video id="fern-keyshot" src="Jewelry/naturex/fern-keyshot.mp4" poster="Jewelry/naturex/fern-keyshot-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="The Fern ring from the front, turning gently left to right. Hover or tap to pause."></video>
+          <span class="hint" id="fern-keyshot-hint">Paused</span>
+        </figure>
+        <div class="fern-caption reveal">
+          <span class="k">The Fern, Three Views</span>
+          <h3>One ring, read from every side.</h3>
+          <p>From the front you see the leaf sprays. In profile, the vine rising to the stone. At three-quarter, the marquises trailing down the shank. Rest your cursor on the film to hold it still.</p>
+          <div class="fern-specs">
+            <div><span>Center</span>Round brilliant, held high between the sprays</div>
+            <div><span>Leaves</span>Marquise diamonds, matched leaf to leaf</div>
+            <div><span>Shank</span>Twisting yellow gold vine, bypass shoulders</div>
+          </div>
+        </div>
+      </div>
+      <div class="fern-stack">
+        <figure class="reveal"><img src="Jewelry/naturex/fern-still-profile.webp" alt="The Fern ring in profile: vine shank and leaf shoulders rising to the center stone" loading="lazy" width="1200" height="1200"></figure>
+        <figure class="reveal"><img src="Jewelry/naturex/fern-still-three-quarter.webp" alt="The Fern ring at three-quarter view: marquise accents along the twisting gold shank" loading="lazy" width="1200" height="1200"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STYLES -->
+<section id="styles" aria-label="NatureX styles">
+  <div class="inner">
+    <span class="eyebrow reveal">Three Styles</span>
+    <h2 class="reveal">One Leaf,<br>Three Seasons</h2>
+
+    <article class="style" id="style-1">
+      <div class="style-imgs">
+        <figure class="reveal"><img src="Jewelry/naturex/fern-style1-rosegold-front.webp" alt="Style I front: rose gold three-stone ring with vine shoulders" loading="lazy" width="1200" height="1200"></figure>
+        <figure class="reveal"><img src="Jewelry/naturex/fern-style1-rosegold-side.webp" alt="Style I side: marquise leaves trailing down the rose gold shank" loading="lazy" width="1200" height="1200"></figure>
+      </div>
+      <div class="reveal">
+        <span class="num">Style I</span>
+        <h3>Rose Gold Vine</h3>
+        <p>Three stones on a twisting rose gold vine. The center leads, two companions follow, and marquise leaves trail down the shank like the last of autumn.</p>
+      </div>
+    </article>
+
+    <article class="style flip" id="style-2">
+      <div class="style-imgs">
+        <figure class="reveal"><img src="Jewelry/naturex/fern-style2-oval-yellowgold-front.webp" alt="Style II front: oval center in yellow gold with floral marquise clusters" loading="lazy" width="1200" height="1200"></figure>
+        <figure class="reveal"><img src="Jewelry/naturex/fern-style2-oval-yellowgold-side.webp" alt="Style II side: floral clusters blooming along the split yellow gold shank" loading="lazy" width="1200" height="1200"></figure>
+      </div>
+      <div class="reveal">
+        <span class="num">Style II</span>
+        <h3>Oval Floral</h3>
+        <p>An oval center in yellow gold, floral clusters blooming at each shoulder. The shank splits and rejoins, a stem parting around the stone.</p>
+      </div>
+    </article>
+
+    <article class="style" id="style-3">
+      <div class="style-imgs">
+        <figure class="reveal"><img src="Jewelry/naturex/fern-style3-emerald-whitegold-front.webp" alt="Style III front: emerald-cut center on a white gold cluster band" loading="lazy" width="1200" height="1200"></figure>
+        <figure class="reveal"><img src="Jewelry/naturex/fern-style3-emerald-whitegold-side.webp" alt="Style III side: mixed-cut cluster stones wrapping the white gold band" loading="lazy" width="1200" height="1200"></figure>
+      </div>
+      <div class="reveal">
+        <span class="num">Style III</span>
+        <h3>Emerald Cluster</h3>
+        <p>An emerald cut held above a white gold band of gathered stones: rounds, pears and marquises, clustered the way frost gathers on a leaf edge.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- TRIO FILM -->
+<section id="trio" aria-label="The three styles together">
+  <div class="inner">
+    <span class="eyebrow reveal">Together</span>
+    <h2 class="reveal">The Whole<br>Garden</h2>
+    <video src="Jewelry/naturex/fern-trio.mp4" poster="Jewelry/naturex/fern-trio-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Film of the three NatureX styles turning together"></video>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" aria-label="How NatureX is made">
+  <div class="inner">
+    <span class="eyebrow reveal">The Process</span>
+    <h2 class="reveal">Drawn By Hand,<br>Leaf By Leaf</h2>
+    <div class="rule reveal"></div>
+    <p class="lede reveal">Each NatureX piece starts as a bench drawing: top view, profile, every marquise placed before a stone is sourced. The render is made from that drawing, and the ring is made from the render.</p>
+    <figure class="reveal"><img src="Jewelry/naturex/fern-bench-sheet.webp" alt="Hand-drawn bench sheet for the Fern ring: top and profile studies with leaf placement" loading="lazy" width="1400" height="1050"></figure>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><h3>The Drawing</h3><p>Your piece is drawn first: proportions, leaf count, the way the vine turns. Nothing is ordered until the drawing is right.</p></div>
+      <div class="step reveal"><span class="n">02</span><h3>The Stones</h3><p>Stones are sourced to the drawing, not the other way around. Marquises matched leaf to leaf, center chosen for the hand.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>The Making</h3><p>Made to order in the atelier. One piece per commission. There is no inventory shelf behind this page.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section id="finale" aria-label="Book a consultation">
+  <div class="inner">
+    <span class="eyebrow reveal">NatureX by Rarity X</span>
+    <h2 class="reveal">Yours Grows<br>From A Conversation</h2>
+    <p class="lede reveal" style="margin-top:28px;">Tell us which style caught your eye, or bring a leaf of your own. Consultations are free, and every quote is drawn before it is priced.</p>
+    <a class="cta reveal" href="https://calendly.com/rarityxcollective/new-meeting" data-rx-nav target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a>
+  </div>
+</section>
+
+<!-- ─── NEXT PIECE ───────────────────────────────────────── -->
+<a class="next-piece" href="lp-v6.html" data-rx-nav>
+  <span class="np-label">Back to the beginning</span>
+  <span class="np-name">Pav&eacute;<br>Arc</span>
+  <span class="np-arrow">&#8594;</span>
+</a>
+
+<footer class="rx-foot">
+  <a href="atelier.html" data-rx-nav>Atelier</a>
+  <span>NatureX by Rarity X, MMXXVI</span>
+</footer>
+
+<script src="atelier.js"></script>
+<script>
+(function(){
+  /* Frame-by-frame scroll scrub: scroll position IS the playhead.
+     Sequence: Jewelry/naturex/hero-frames/frame-001..073.webp
+     (73 frames, every other source frame of the 24fps hero film,
+     ending on the in-film RARITYX logo). Preview builds may inject
+     window.__HERO_FRAMES__ (data URIs) instead of file paths. */
+  var COUNT=73;
+  var hero=document.getElementById('hero'),stage=document.querySelector('.hero-stage'),canvas=document.getElementById('hero-canvas'),
+      poster=document.getElementById('hero-poster'),caption=document.getElementById('hero-caption'),
+      beats=Array.prototype.slice.call(document.querySelectorAll('.hero-beat')),
+      hint=document.getElementById('scroll-hint');
+  var ctx=canvas.getContext('2d');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile=window.matchMedia('(max-width:820px)');
+  function src(i){
+    if(window.__HERO_FRAMES__)return window.__HERO_FRAMES__[i];
+    return 'Jewelry/naturex/hero-frames/frame-'+String(i+1).padStart(3,'0')+'.webp';
+  }
+  var imgs=new Array(COUNT),loaded=new Array(COUNT).fill(false);
+  function load(i,done){
+    if(imgs[i]){if(done){if(loaded[i])done();
+      else imgs[i].addEventListener('load',done,{once:true});}return;}
+    var im=new Image();
+    im.onload=function(){loaded[i]=true;if(done)done();requestDraw();};
+    im.src=src(i);imgs[i]=im;
+  }
+  /* progressive preload: first + last, then coarse-to-fine strides so
+     any scroll position quickly has a near frame, then fills in */
+  (function preload(){
+    var order=[0,COUNT-1],seen={};seen[0]=1;seen[COUNT-1]=1;
+    [12,6,3,1].forEach(function(s){for(var i=0;i<COUNT;i+=s)if(!seen[i]){seen[i]=1;order.push(i);}});
+    for(var i=0;i<COUNT;i++)if(!seen[i])order.push(i);
+    var next=0,active=0;
+    function pump(){
+      while(active<6&&next<order.length){
+        (function(idx){active++;var im=new Image();
+          im.onload=im.onerror=function(){loaded[idx]=!!im.naturalWidth;active--;pump();requestDraw();};
+          im.src=src(idx);imgs[idx]=im;})(order[next++]);
+      }
+    }
+    pump();
+  })();
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  function ease(t){return 1-Math.pow(1-t,3);}
+  function nearestLoaded(i){
+    if(loaded[i])return i;
+    for(var d=1;d<COUNT;d++){
+      if(i-d>=0&&loaded[i-d])return i-d;
+      if(i+d<COUNT&&loaded[i+d])return i+d;
+    }
+    return -1;
+  }
+  function drawCover(im,alpha){
+    var cw=canvas.width,ch=canvas.height,iw=im.naturalWidth,ih=im.naturalHeight;
+    var s=Math.max(cw/iw,ch/ih),w=iw*s,h=ih*s;
+    ctx.globalAlpha=alpha;
+    ctx.drawImage(im,(cw-w)/2,(ch-h)/2,w,h);
+    ctx.globalAlpha=1;
+  }
+  var current=reduced?COUNT-1:0,target=current,rafId=null;
+  function draw(){
+    var lo=Math.floor(current),hi=Math.min(COUNT-1,lo+1),frac=current-lo;
+    var a=nearestLoaded(lo);
+    if(a<0)return;
+    ctx.fillStyle='#0a0908';ctx.fillRect(0,0,canvas.width,canvas.height);
+    drawCover(imgs[a],1);
+    /* crossfade into the next frame for smooth between-frame motion */
+    if(frac>0.01&&hi!==lo&&loaded[hi]&&a===lo)drawCover(imgs[hi],frac);
+    poster.style.visibility='hidden';
+    canvas.dataset.frame=String(Math.round(current)+1);
+  }
+  function sizeCanvas(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=Math.round(canvas.clientWidth*dpr);
+    canvas.height=Math.round(canvas.clientHeight*dpr);
+    draw();
+  }
+  function progress(){
+    var track=hero.offsetHeight-window.innerHeight;
+    if(track<=0)return reduced?1:0;
+    return clamp(-hero.getBoundingClientRect().top/track);
+  }
+  function smooth(t){t=clamp(t);return t*t*(3-2*t);}
+  /* Frame mapping remapped for the longer 480vh track: the ring
+     portion (frames 1-38) takes the first 68% of scroll so the
+     five text beats have room; the logo portion (frames 38-73)
+     takes the last 32%. In-film logo (frame-read 2026-12-11):
+     ghost forms frame 39 -> ~69.8% scroll, readable frame 45
+     -> ~75%, settled frame 59 -> ~88%, glow decay to 100%. */
+  function frameAt(p){
+    if(p<=0.68)return (p/0.68)*37;
+    return 37+((p-0.68)/0.32)*(COUNT-1-37);
+  }
+  /* Five small text beats, sequential, alternating sides. Each:
+     [fade-in start, full, fade-out start, gone] as scroll %.
+     Last beat is gone at 65% — before the logo ghost forms at
+     ~69.8%, so formation and landing have zero competition.
+     NATUREX caption only after the logo settles: 89-97%. */
+  var BEATS=[[0.03,0.08,0.13,0.17],[0.15,0.20,0.25,0.29],
+             [0.27,0.32,0.37,0.41],[0.39,0.44,0.49,0.53],
+             [0.51,0.56,0.61,0.65]];
+  function applyText(p){
+    beats.forEach(function(el,i){
+      var b=BEATS[i];
+      var inT=smooth((p-b[0])/(b[1]-b[0]));
+      var outT=smooth((p-b[2])/(b[3]-b[2]));
+      el.style.opacity=inT*(1-outT);
+      var isLeft=el.classList.contains('left');
+      if(!mobile.matches){
+        var slide=24*(1-inT)+30*outT;
+        el.style.transform='translateX('+((isLeft?-slide:slide))+'px)';
+      }else{
+        var drift=(isLeft?-1:1)*(12*outT-8*(1-inT));
+        el.style.transform='translate(-50%,'+drift+'px)';
+      }
+    });
+    caption.style.opacity=smooth((p-0.89)/0.08);
+    hint.style.opacity=1-clamp(p/0.04);
+    hint.style.visibility=p>0.04?'hidden':'visible'; /* pulse animation overrides opacity */
+  }
+  function tick(){
+    rafId=null;
+    var diff=target-current;
+    if(Math.abs(diff)>0.01){
+      current+=diff*0.14; /* buttery catch-up, still scroll-locked */
+      if(Math.abs(target-current)<=0.01)current=target;
+      draw();
+      rafId=requestAnimationFrame(tick);
+    }else{current=target;draw();}
+  }
+  function requestDraw(){if(rafId===null)rafId=requestAnimationFrame(tick);}
+  function pin(){
+    /* Keep the frames canvas locked to the viewport for the whole
+       scroll track: fixed while the track spans the viewport,
+       parked at the track's top/bottom outside it. */
+    var r=hero.getBoundingClientRect(),vh=window.innerHeight;
+    if(r.top<=0&&r.bottom>=vh){
+      stage.style.position='fixed';stage.style.top='0';stage.style.bottom='auto';
+    }else if(r.bottom<vh){
+      stage.style.position='absolute';stage.style.top='auto';stage.style.bottom='0';
+    }else{
+      stage.style.position='absolute';stage.style.top='0';stage.style.bottom='auto';
+    }
+  }
+  function onScroll(){
+    pin();
+    var p=progress();
+    target=frameAt(p);
+    hero.dataset.progress=p.toFixed(3);
+    applyText(p);
+    requestDraw();
+  }
+  if(reduced){
+    /* static settled state: final logo frame + side copy + caption */
+    load(COUNT-1,function(){current=target=COUNT-1;sizeCanvas();});
+    stage.classList.add('reduced');
+    beats.forEach(function(el){
+      el.style.opacity=(el.classList.contains('first')||el.classList.contains('last'))?1:0;
+    });
+    caption.style.opacity=1;
+    window.addEventListener('resize',sizeCanvas);
+    sizeCanvas();
+    return;
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',function(){sizeCanvas();onScroll();});
+  sizeCanvas();
+  onScroll();
+})();
+</script>
+<script>
+(function(){
+  /* Fern keyshot: front-only left-right sway, hover pauses,
+     leave resumes; tap toggles on touch. Plays only in view. */
+  var fig=document.getElementById('fern-keyshot-fig'),
+      vid=document.getElementById('fern-keyshot');
+  if(!fig||!vid)return;
+  var hoverHold=false,tapHold=false,inView=false;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sync(){
+    var hold=hoverHold||tapHold||reduced||!inView;
+    fig.classList.toggle('paused',hoverHold||tapHold);
+    if(hold){if(!vid.paused)vid.pause();}
+    else if(vid.paused){var p=vid.play();if(p&&p.catch)p.catch(function(){});}
+  }
+  fig.addEventListener('mouseenter',function(){hoverHold=true;sync();});
+  fig.addEventListener('mouseleave',function(){hoverHold=false;sync();});
+  fig.addEventListener('click',function(){
+    if(window.matchMedia('(hover: none)').matches){tapHold=!tapHold;sync();}
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      inView=es[0].isIntersecting;sync();
+    },{threshold:0.25}).observe(fig);
+  }else{inView=true;}
+  sync();
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZTHB0HLNT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PZTHB0HLNT');</script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</body>
+</html>
