@@ -27,6 +27,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,300;1,6..96,400&family=Outfit:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="atelier.css">
+<!-- 2026-12-15: Calendly popup CSS. The widget.js (line 516) creates the
+     overlay/popup DOM but ships NO positioning styles — without this file
+     .calendly-overlay/.calendly-popup render as static in-flow elements
+     (a 150px strip at the bottom of the page) and the "Book your consult"
+     CTA looks dead. index.html already includes this link (line 1167);
+     naturex.html was missing it. CSP style-src already allows
+     assets.calendly.com. -->
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <style>
 /* Hallmark audit 2026-12-11: tokens, minmax tracks, focus-visible,
    .js-scoped hidden states fixed. Waived: eyebrow/tracked-mono labels

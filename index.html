@@ -151,9 +151,9 @@ picture.rx-pic{display:contents}
 /* ============================================================
    HEADER
    ============================================================ */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:calc(var(--header-h) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:transparent;border-bottom:1px solid transparent;transition:background 0.4s var(--ease-out),border-color 0.4s var(--ease-out),backdrop-filter 0.4s var(--ease-out);will-change:background;}
-.site-header.scrolled{background:rgba(51,13,30,0.90);border-bottom-color:var(--divider);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);}
-.header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:100%;padding:0 32px;gap:0;}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:calc(var(--header-h) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:transparent;border-bottom:1px solid transparent;will-change:background;}
+/* 2026-12-15: header stays transparent always — no scrolled background/border. */
+.header-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;height:100%;padding:0 32px;gap:0;}
 .header-left{display:flex;align-items:center;}
 .city-times{display:flex;flex-direction:column;gap:3px;}
 .city-time{font-family:'Space Mono',monospace;font-size:9px;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);line-height:1.3;white-space:nowrap;transition:color 0.3s var(--ease-out);}
@@ -194,8 +194,6 @@ picture.rx-pic{display:contents}
 @media(max-width:768px){
   .header-inner{padding:0 20px;grid-template-columns:auto minmax(0,1fr) auto;}
   .section-nav{display:none;}
-  .header-left{display:none;}
-  .header-center{justify-content:flex-start;}
   .nav-links{display:none;}
   .cta-btn{font-size:9px;padding:7px 12px;}
   .section-nav{right:12px;}
@@ -1087,6 +1085,18 @@ picture.rx-pic{display:contents}
 .imgseq-caption-link:active{transform:scale(0.98);}
 .imgseq-caption-title{font-family:'Bodoni Moda','Didot',serif;font-style:italic;font-weight:300;font-size:clamp(24px,3vw,38px);color:#f5f5f5;line-height:1.15;text-shadow:0 2px 16px rgba(0,0,0,0.7),0 1px 3px rgba(0,0,0,0.85);}
 .imgseq-section--hero .imgseq-caption-eyebrow{color:#d0a0b0;}
+/* ── HERO SCROLL PROMPT (2026-12-15) ──
+   Small "Scroll ↓" cue, bottom-right of the first screen. Appears on load,
+   fades out on first scroll, with a ~6s timed fade as fallback. The hero
+   caption only fades in after scroll progress > 0.08, so the two never
+   overlap; bottom-right keeps it clear of the centred caption/CTA. */
+.hero-scroll-prompt{position:absolute;right:24px;bottom:24px;z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:rgba(245,245,245,0.8);text-shadow:0 1px 8px rgba(0,0,0,0.65);opacity:0;transition:opacity 0.8s ease;}
+.hero-scroll-prompt.show{opacity:1;}
+.hero-scroll-prompt.gone{opacity:0;visibility:hidden;transition:opacity 0.6s ease,visibility 0s 0.6s;}
+.hero-scroll-chev{font-size:14px;line-height:1;animation:heroChevBob 1.8s ease-in-out infinite;}
+@keyframes heroChevBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(max-width:768px){.hero-scroll-prompt{right:20px;bottom:20px;}}
+@media(prefers-reduced-motion:reduce){.hero-scroll-prompt .hero-scroll-chev{animation:none}}
 @media(max-width:768px){.imgseq-section{height:400vh;}.imgseq-caption{width:min(92vw,46ch);max-width:92vw;}}
 @media(prefers-reduced-motion:reduce){.imgseq-section{height:auto;}.imgseq-sticky{position:relative;height:auto;}.imgseq-bar-wrap,.imgseq-loader{display:none;}.imgseq-canvas{position:static;width:100%;aspect-ratio:16/9;height:auto;}.imgseq-caption{position:static;opacity:1;transform:none;margin:24px auto;text-align:center;max-width:92vw;}}
 /* ── SHARED seq-frag: floating text on all three image sequences ── */
@@ -1107,7 +1117,7 @@ picture.rx-pic{display:contents}
 .works-meta{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#9a9a96}
 .works-strip{overflow:hidden;padding-bottom:3vh}
 .works-track{display:flex;gap:18px;width:max-content;animation:worksMarquee 65s linear infinite}
-.works-strip:hover .works-track{animation-play-state:paused}
+@media(hover:hover){.works-strip:hover .works-track{animation-play-state:paused}}
 @keyframes worksMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .work-card{flex:0 0 clamp(220px,26vw,360px);position:relative;aspect-ratio:3/4;overflow:hidden;text-decoration:none;display:block}
 .work-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.23,1,.32,1);filter:brightness(.78)}
@@ -1118,7 +1128,12 @@ picture.rx-pic{display:contents}
 .work-link-hint{display:block;margin-top:8px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#c8c8c8;opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
 .work-card:hover .work-link-hint{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.works-track{animation:none;flex-wrap:wrap}}
-@media(max-width:768px){.works-head{flex-direction:column;gap:8px}.works-track{animation-duration:40s}}
+/* 2026-12-15: on touch screens the auto-marquee is the ONLY way to reach the
+   later cards (overflow:hidden = no manual scroll), and a tap leaves :hover
+   stuck, pausing it mid-strip — cards 9–11 were unreachable. On mobile the
+   strip becomes a real touch scroller (snap + momentum); the desktop
+   marquee is untouched. */
+@media(max-width:768px){.works-head{flex-direction:column;gap:8px}.works-strip{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none}.works-strip::-webkit-scrollbar{display:none}.works-track{animation:none}.work-card{scroll-snap-align:start}}
 
 /* ── MOBILE HAMBURGER BUTTON ── */
 .mob-menu-btn{position:relative;display:none;flex-direction:column;justify-content:space-between;width:22px;height:15px;padding:0;background:none;border:none;cursor:pointer;z-index:310;flex-shrink:0;-webkit-tap-highlight-color:transparent;}
@@ -1167,16 +1182,9 @@ body.mob-open{overflow:hidden;touch-action:none;}
 <header id="site-header" class="site-header">
   <div class="header-inner">
     <div class="header-left">
-      <div class="city-times">
-        <div id="time-chicago" class="city-time">CHICAGO, USA 00:00 CST</div>
-        <div id="time-india" class="city-time">JAIPUR, IND 00:00 IST</div>
-      </div>
+      <a href="/" class="wordmark" aria-label="RarityX — home"><img src="Jewelry/LOGO_transparent.webp" alt="RarityX" class="header-logo"></a>
     </div>
     <div class="header-center">
-      <a href="#section-vseq-hero" class="wordmark"><img src="Jewelry/LOGO_transparent.webp" alt="RarityX" class="header-logo"></a>
-    </div>
-    <nav class="header-right">
-      <button class="mob-menu-btn" id="mob-menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="mob-nav-overlay"><span></span><span></span><span></span></button>
       <ul class="nav-links">
         <li><a href="#section-02" class="nav-link">ORIGIN</a></li>
         <li><a href="#section-07" class="nav-link">PROCESS</a></li>
@@ -1203,6 +1211,9 @@ body.mob-open{overflow:hidden;touch-action:none;}
             </div>
           </li>
       </ul>
+    </div>
+    <nav class="header-right">
+      <button class="mob-menu-btn" id="mob-menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="mob-nav-overlay"><span></span><span></span><span></span></button>
       <a href="https://calendly.com/rarityxcollective/new-meeting" class="cta-btn" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Start a Conversation</a>
     </nav>
   </div>
@@ -1269,6 +1280,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
     <div class="seq-frag sh-f4" data-win="0.50,0.76" data-depth="235">Pav&eacute; &middot; hand-set &middot; zero compromise</div>
     <div class="seq-frag sh-f5" data-win="0.68,0.94" data-depth="140"><em>Start with a conversation.</em></div>
     <div class="imgseq-bar-wrap" aria-hidden="true"><div class="imgseq-bar-fill" id="vseq-hero-bar"></div></div>
+    <div class="hero-scroll-prompt" id="hero-scroll-prompt" aria-hidden="true"><span>Scroll</span><span class="hero-scroll-chev">&#8595;</span></div>
     <div class="imgseq-loader" id="vseq-hero-loader" aria-hidden="true" style="background:#bebebe">
       <img class="imgseq-poster" src="frames_lp/frame_0189.jpg" alt="" aria-hidden="true" fetchpriority="high">
     </div>
@@ -1718,7 +1730,7 @@ body.mob-open{overflow:hidden;touch-action:none;}
     <h2 class="works-title" data-rx-reveal>Selected<br>Portfolio</h2>
     <span class="works-meta" data-rx-reveal>Ten pieces &middot; MMXXVI</span>
   </div>
-  <div class="works-strip">
+  <div class="works-strip" data-lenis-prevent>
     <div class="works-track">
       <a class="work-card" href="lp-v6.html" data-rx-nav>
         <video muted loop playsinline preload="none" poster="Jewelry/Portfolio_pieces_vids/fancy_pave_necklace.poster.jpg"><source src="Jewelry/Portfolio_pieces_vids/fancy_pave_necklace.mp4" type="video/mp4"></video>
@@ -2604,21 +2616,28 @@ body.mob-open{overflow:hidden;touch-action:none;}
     document.querySelectorAll('[data-s05-metric]').forEach(function(el) { el.style.opacity = 1; el.style.transform = 'none'; });
   }
 
-  // ── 6. HEADER SCROLL ────────────────────────────────────
-  var hdr = document.getElementById('site-header');
-  if (hdr) {
-    if (hasGsap) {
-      ScrollTrigger.create({
-        start: 'top -80',
-        onUpdate: function(self) { hdr.classList.toggle('scrolled', self.progress > 0); }
-      });
-    } else {
-      // No GSAP: plain scroll listener for the header scrim.
-      var onHdrScroll = function() { hdr.classList.toggle('scrolled', window.scrollY > 80); };
-      window.addEventListener('scroll', onHdrScroll, { passive: true });
-      onHdrScroll();
-    }
-  }
+  // ── 6. HEADER ───────────────────────────────────────────
+  // 2026-12-15: the header bar stays transparent always — no scrolled
+  // background/border, so there is no scroll toggle any more.
+
+  // ── 6b. HERO SCROLL PROMPT ──────────────────────────────
+  // 2026-12-15: "Scroll ↓" cue on the first screen. Appears on load,
+  // fades out on first scroll; ~6s timed fade if the user never scrolls.
+  (function () {
+    var prompt = document.getElementById('hero-scroll-prompt');
+    if (!prompt) return;
+    if (window.scrollY > 40) return; // loaded mid-page: never show
+    var gone = false;
+    var dismiss = function () {
+      if (gone) return; gone = true;
+      prompt.classList.add('gone'); prompt.classList.remove('show');
+    };
+    var onScroll = function () { if (window.scrollY > 24) dismiss(); };
+    requestAnimationFrame(function () { prompt.classList.add('show'); });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (typeof lenis !== 'undefined' && lenis && lenis.on) lenis.on('scroll', onScroll);
+    setTimeout(dismiss, 6000);
+  })();
 
   // ── 7. SECTION PROGRESS DOTS ────────────────────────────
   var navDots = document.querySelectorAll('.section-nav .nav-dot');
