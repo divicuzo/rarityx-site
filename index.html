@@ -1133,7 +1133,7 @@ picture.rx-pic{display:contents}
    stuck, pausing it mid-strip — cards 9–11 were unreachable. On mobile the
    strip becomes a real touch scroller (snap + momentum); the desktop
    marquee is untouched. */
-@media(max-width:768px){.works-head{flex-direction:column;gap:8px}.works-strip{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none}.works-strip::-webkit-scrollbar{display:none}.works-track{animation:none}.work-card{scroll-snap-align:start}}
+@media(max-width:768px){.works-head{flex-direction:column;gap:8px}.works-strip{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}.works-strip::-webkit-scrollbar{display:none}.works-track{animation:none}}
 
 /* ── MOBILE HAMBURGER BUTTON ── */
 .mob-menu-btn{position:relative;display:none;flex-direction:column;justify-content:space-between;width:22px;height:15px;padding:0;background:none;border:none;cursor:pointer;z-index:310;flex-shrink:0;-webkit-tap-highlight-color:transparent;}
@@ -1778,12 +1778,12 @@ body.mob-open{overflow:hidden;}
         <div class="work-card-info"><span class="work-name">Sigil<br>Signet</span><span class="work-link-hint">View piece &rarr;</span></div>
       </a>
       <a class="work-card" href="valchor.html" data-rx-nav>
-        <video muted loop playsinline preload="none" poster="Jewelry/valchor/valchor-hero-nocturne-v3.jpg"></video>
+        <video muted loop playsinline preload="none" poster="Jewelry/valchor/valchor-hero-nocturne-v3.jpg"><source src="Jewelry/valchor/valchor-hero-nocturne-video.mp4" type="video/mp4"></video>
         <div class="work-card-grad"></div>
         <div class="work-card-info"><span class="work-name">Valchor</span><span class="work-link-hint">View piece &rarr;</span></div>
       </a>
       <a class="work-card" href="naturex.html" data-rx-nav>
-        <video muted loop playsinline preload="none" poster="Jewelry/naturex/naturex-hero-poster.webp"></video>
+        <video muted loop playsinline preload="none" poster="Jewelry/naturex/fern-trio-poster.webp"><source src="Jewelry/naturex/fern-trio.mp4" type="video/mp4"></video>
         <div class="work-card-grad"></div>
         <div class="work-card-info"><span class="work-name">NatureX</span><span class="work-link-hint">View piece &rarr;</span></div>
       </a>
@@ -1834,12 +1834,12 @@ body.mob-open{overflow:hidden;}
         <div class="work-card-info"><span class="work-name">Sigil<br>Signet</span><span class="work-link-hint">View piece &rarr;</span></div>
       </a>
       <a class="work-card" href="valchor.html" data-rx-nav aria-hidden="true">
-        <video muted loop playsinline preload="none" poster="Jewelry/valchor/valchor-hero-nocturne-v3.jpg"></video>
+        <video muted loop playsinline preload="none" poster="Jewelry/valchor/valchor-hero-nocturne-v3.jpg"><source src="Jewelry/valchor/valchor-hero-nocturne-video.mp4" type="video/mp4"></video>
         <div class="work-card-grad"></div>
         <div class="work-card-info"><span class="work-name">Valchor</span><span class="work-link-hint">View piece &rarr;</span></div>
       </a>
       <a class="work-card" href="naturex.html" data-rx-nav aria-hidden="true">
-        <video muted loop playsinline preload="none" poster="Jewelry/naturex/naturex-hero-poster.webp"></video>
+        <video muted loop playsinline preload="none" poster="Jewelry/naturex/fern-trio-poster.webp"><source src="Jewelry/naturex/fern-trio.mp4" type="video/mp4"></video>
         <div class="work-card-grad"></div>
         <div class="work-card-info"><span class="work-name">NatureX</span><span class="work-link-hint">View piece &rarr;</span></div>
       </a>
@@ -3232,6 +3232,70 @@ body.mob-open{overflow:hidden;}
     document.querySelectorAll('[data-mob-close]').forEach(function(el) {
       el.addEventListener('click', closeMobNav);
     });
+  })();
+
+  // ── WORKS STRIP: mobile auto-advance (25s per loop) ────
+  // Desktop runs the CSS marquee (65s). On mobile (<=768px) the marquee is
+  // a JS driver on scrollLeft instead of a CSS transform: a transform
+  // marquee composed with native touch scrolling has two position
+  // variables, so a drag late in the loop can scroll past the track end
+  // into blank space, and scroll-snap fights the moving transform
+  // (verified: post-swipe scrollLeft drift + a programmatic max-scroll
+  // landing off the content). One variable (scrollLeft) has neither
+  // problem. 25s per 11-piece loop (~104px/s) vs 65s on desktop — clearly
+  // faster on the small canvas, each piece still in view ~6s. Pauses
+  // while the finger is down, resumes 2.5s after release. The :hover
+  // pause does nothing on touch, so this is pointer-based. Respects
+  // reduced motion (no auto-advance) and only runs while in view.
+  (function() {
+    var strip = document.querySelector('.works-strip');
+    if (!strip) return;
+    var track = strip.querySelector('.works-track');
+    if (!track) return;
+    var mq = window.matchMedia('(max-width: 768px)');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var LOOP_MS = 25000, RESUME_MS = 2500;
+    var touching = false, cooling = false, resumeTimer = null, raf = null, last = 0, half = 0, inView = false;
+    function measure() { half = track.scrollWidth / 2; }
+    function active() { return inView && mq.matches && !reduced.matches; }
+    function step(now) {
+      raf = null;
+      if (!active()) return;
+      var dt = Math.min(100, now - last); last = now;
+      if (!touching && !cooling) {
+        var sl = strip.scrollLeft + (half / LOOP_MS) * dt;
+        if (sl >= half) sl -= half; // seamless: second half duplicates the first
+        strip.scrollLeft = sl;
+      }
+      raf = requestAnimationFrame(step);
+    }
+    function kick() {
+      if (raf === null && active()) { measure(); last = performance.now(); raf = requestAnimationFrame(step); }
+    }
+    function pause() {
+      if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+      touching = true; cooling = true;
+    }
+    function release() {
+      touching = false;
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function() { cooling = false; kick(); }, RESUME_MS);
+    }
+    strip.addEventListener('pointerdown', pause, { passive: true });
+    strip.addEventListener('pointermove', function(e) { if (e.buttons) pause(); }, { passive: true });
+    strip.addEventListener('pointerup', release, { passive: true });
+    strip.addEventListener('pointercancel', release, { passive: true });
+    strip.addEventListener('pointerleave', release, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) kick();
+      }, { threshold: 0 }).observe(strip);
+    } else { inView = true; kick(); }
+    if (mq.addEventListener) mq.addEventListener('change', function() { measure(); kick(); });
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', function() { measure(); kick(); });
+    measure(); kick();
   })();
 
   // ── REFRESH SCROLL TRIGGERS ──────────────────────────────────

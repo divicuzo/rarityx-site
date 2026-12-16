@@ -46,6 +46,17 @@ img,video{-webkit-user-drag:none;user-drag:none;user-select:none;}
 --text-75:rgba(245,245,245,.75);--text-60:rgba(245,245,245,.60);--canvas:#0a0908;--paper:#f4f1ec;--scrim-top:rgba(4,4,6,.35);--scrim-bottom:rgba(4,4,6,.8);--shadow-k:rgba(0,0,0,.9);--shadow-p:rgba(0,0,0,.95);--shadow-soft:rgba(0,0,0,.8);--gold-glow:rgba(201,162,39,.07);}
 html,body{overflow-x:clip;}body{background:var(--bg);color:var(--text);margin:0;font-family:var(--font-body);}
 
+/* ── SITE HEADER (2026-12-15): same header as index — logo home top-left,
+   Start a Conversation right, transparent ALWAYS (no scrolled state).
+   The bar itself has no background; the CTA carries a dark translucent
+   chip so it stays legible over this page's light paper sections. ── */
+.rx-header{position:fixed;top:0;left:0;right:0;z-index:100;height:calc(96px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:transparent;border-bottom:1px solid transparent;}
+.rx-header-inner{display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 32px;}
+.rx-header-logo{height:84px;width:auto;display:block;filter:drop-shadow(0 0 2px rgba(200,168,122,0.5)) drop-shadow(0 0 8px rgba(200,168,122,0.18));}
+.rx-header-cta{font-family:var(--font-body);font-size:10px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;border:1px solid var(--gold);padding:12px 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:rgba(6,6,8,0.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:color 0.25s,background 0.25s,border-color 0.25s;}
+.rx-header-cta:hover{background:var(--gold);color:var(--bg);}
+@media(max-width:820px){.rx-header-inner{padding:0 20px;}.rx-header-cta{font-size:9px;padding:7px 12px;}}
+
 /* HERO — frame-by-frame scroll scrub. Tall scroll track; sticky stage.
    Scroll position drives the frame sequence (no autoplay): down plays the
    ring forward to the in-film RARITYX logo, up reverses it. Sticky copy
@@ -158,6 +169,14 @@ h2{overflow-wrap:break-word;min-width:0;font-family:var(--font-display);font-wei
 </style>
 </head>
 <body>
+
+<!-- SITE HEADER — logo home top-left, Start a Conversation right, transparent always -->
+<header class="rx-header">
+  <div class="rx-header-inner">
+    <a href="/" class="rx-header-wordmark" aria-label="RarityX — home"><img src="Jewelry/LOGO_transparent.webp" alt="RarityX" class="rx-header-logo"></a>
+    <a href="https://calendly.com/rarityxcollective/new-meeting" class="rx-header-cta" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Start a Conversation</a>
+  </div>
+</header>
 
 <!-- HERO -->
 <header id="hero" aria-label="NatureX by Rarity X">
