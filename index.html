@@ -1164,6 +1164,152 @@ body.mob-open{overflow:hidden;}
 .mob-vault-item:active{color:#f5f5f5;}
 .mob-nav-cta{display:block;margin-top:36px;font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;border:1px solid var(--accent);padding:16px 24px;text-align:center;transition:color 0.25s,background 0.25s;-webkit-tap-highlight-color:transparent;}
 .mob-nav-cta:active{color:var(--bg);background:var(--accent);}
+
+/* ===== THE SHOWROOM (preview/showroom-dec29) — scoped under #section-showroom ===== */
+#section-showroom{--sr-bg:#330d1e; --sr-deep:#1c0510; --sr-bg2:#160410; --sr-gold:#c6a15b;
+  --sr-champagne:#e5d1a3; --sr-line:#5a1a2e; --sr-text:#f5f5f5; --sr-muted:#c8c8c8;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}
+#section-showroom img, #section-showroom video{display:block;max-width:100%}
+#section-showroom a{color:var(--sr-champagne)}
+#section-showroom #stage{position:fixed;inset:0;z-index:0;background:#1c0510}
+#section-showroom #stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1c0510}
+#section-showroom #stage .veil{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:#1c0510 url(assets/hero-v2.jpg) center/cover no-repeat;transition:opacity .7s ease}
+#section-showroom #stage.ready .veil{opacity:0;pointer-events:none}
+#section-showroom #stage .veil img{width:54px;height:auto;opacity:.95;filter:drop-shadow(0 2px 10px rgba(0,0,0,.85))}
+#section-showroom #stage .veil p{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+#section-showroom #stage .veil .bar{width:180px;height:2px;background:rgba(198,161,91,.3)}
+#section-showroom #stage .veil .bar i{display:block;height:100%;width:0%;background:var(--sr-gold);transition:width .3s ease}
+#section-showroom #stage .grade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(28,5,16,.42) 0%,rgba(28,5,16,0) 26%,rgba(28,5,16,0) 55%,rgba(28,5,16,.66) 100%)}
+#section-showroom #track{position:relative;z-index:1;height:1200vh;height:1200svh}
+#section-showroom #overlays{position:fixed;inset:0;z-index:3;pointer-events:none}
+#section-showroom .stop{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 clamp(20px,6vw,88px) calc(112px + env(safe-area-inset-bottom,0px));
+  opacity:0;visibility:hidden;transform:translateY(18px);
+  transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+#section-showroom .stop.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+#section-showroom .stop.left{align-items:flex-start;text-align:left;
+  background:linear-gradient(90deg,rgba(28,5,16,.72) 0%,rgba(28,5,16,.45) 42%,transparent 62%)}
+#section-showroom .stop.right{align-items:flex-end;text-align:right;
+  background:linear-gradient(270deg,rgba(28,5,16,.72) 0%,rgba(28,5,16,.45) 42%,transparent 62%)}
+#section-showroom .stop.center{align-items:center;text-align:center;justify-content:center;padding-bottom:calc(140px + env(safe-area-inset-bottom,0px));
+  background:radial-gradient(62% 58% at 50% 52%,rgba(28,5,16,.72) 0%,rgba(28,5,16,.30) 60%,transparent 78%)}
+#section-showroom .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0 0 14px;text-shadow:0 1px 12px rgba(0,0,0,.75)}
+#section-showroom .stop.center .kicker, #section-showroom .stop.center .hero-line, #section-showroom .stop.center .scroll-cue, #section-showroom .stop.center .credit, #section-showroom .stop.center .close-note{text-shadow:0 1px 12px rgba(0,0,0,.8)}
+#section-showroom .name{font-family:var(--serif);font-weight:400;font-size:clamp(56px,10vw,148px);line-height:.95;
+  color:var(--sr-champagne);margin:0 0 14px;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+#section-showroom .hero-title{font-family:var(--serif);font-weight:400;font-size:clamp(52px,11vw,150px);line-height:.95;
+  color:var(--sr-text);margin:0 0 16px;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+#section-showroom .hero-line{font-family:var(--serif);font-weight:300;font-size:clamp(19px,2.4vw,28px);line-height:1.45;color:var(--sr-champagne);max-width:22em;margin:0}
+#section-showroom .vow{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(20px,2.2vw,30px);line-height:1.35;color:var(--sr-text);margin:0 0 12px;max-width:20em;text-shadow:0 1px 18px rgba(0,0,0,.6)}
+#section-showroom .facts{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.9;color:var(--sr-muted);margin:0 0 10px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+#section-showroom .piece-line{font-weight:300;font-size:16px;line-height:1.6;color:var(--sr-text);margin:0 0 20px;max-width:30em;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+#section-showroom .cta{pointer-events:auto;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sr-champagne);background:rgba(28,5,16,.45);border:1px solid var(--sr-gold);
+  padding:14px 28px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;text-decoration:none}
+#section-showroom .cta:hover{background:var(--sr-gold);color:var(--sr-bg)}
+#section-showroom .logo{width:60px;height:auto;opacity:.95;margin-bottom:18px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.85))}
+#section-showroom .credit{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sr-muted);margin:18px 0 0}
+#section-showroom .close-line{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(32px,5vw,64px);line-height:1.15;color:var(--sr-text);margin:0 0 14px;max-width:16em;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+#section-showroom .close-note{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sr-muted);margin:0 0 22px}
+#section-showroom .scroll-cue{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sr-muted);margin-top:26px}
+#section-showroom .scroll-cue span{display:block;font-size:14px;line-height:1;margin-top:8px;animation:cueBob 2.2s ease-in-out infinite}
+@keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+#section-showroom .bench-title{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.4vw,76px);line-height:1.05;color:var(--sr-champagne);margin:0 0 14px;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+#section-showroom .bench-sub{font-weight:300;font-size:16px;line-height:1.6;color:var(--sr-muted);margin:0 0 18px;max-width:34em;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+#section-showroom .beats{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 20px;padding:0;list-style:none}
+#section-showroom .beats li{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sr-champagne)}
+#section-showroom .beats li b{color:var(--sr-text);font-weight:400}
+#section-showroom .beats li span{display:block;letter-spacing:.02em;text-transform:none;font-family:var(--sans);font-weight:300;font-size:13px;line-height:1.5;color:var(--sr-text);margin-top:5px;max-width:16em}
+#section-showroom #walknav{position:fixed;left:0;right:0;bottom:0;z-index:4;
+  display:flex;align-items:center;gap:8px;
+  padding:10px clamp(12px,3vw,28px) calc(10px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,rgba(28,5,16,0),rgba(28,5,16,.82) 45%);
+  transition:opacity .4s ease,visibility 0s linear .4s}
+#section-showroom #walknav.hidden{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility 0s linear .4s}
+#section-showroom #walknav button{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--sr-champagne);background:rgba(28,5,16,.55);border:1px solid var(--sr-line);
+  min-height:40px;padding:0 16px;cursor:pointer;white-space:nowrap}
+#section-showroom #walknav button:hover:not(:disabled){border-color:var(--sr-gold)}
+#section-showroom #walknav button:disabled{opacity:.35;cursor:default}
+#section-showroom #walknav button[aria-current="true"]{background:var(--sr-gold);color:var(--sr-bg);border-color:var(--sr-gold)}
+#section-showroom #index{display:flex;gap:6px;flex:1;justify-content:center;min-width:0;overflow-x:auto;scrollbar-width:none}
+#section-showroom #index::-webkit-scrollbar{display:none}
+#section-showroom #index button{padding:0 10px}
+#section-showroom #progress{position:fixed;left:0;top:0;height:3px;width:0%;z-index:11;background:var(--sr-gold)}
+#section-showroom .section{position:relative;z-index:5;background:var(--sr-bg)}
+#section-showroom .section .wrap{max-width:1240px;margin:0 auto;padding:clamp(72px,11vh,128px) clamp(20px,6vw,88px)}
+#section-showroom .section .kicker{margin-bottom:12px}
+#section-showroom .section h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.4vw,72px);line-height:1.05;color:var(--sr-champagne);margin:0 0 16px}
+#section-showroom .section .sub{font-weight:300;font-size:16px;line-height:1.65;color:var(--sr-muted);margin:0 0 40px;max-width:36em}
+#section-showroom #bench-story{background:linear-gradient(180deg,var(--sr-bg),var(--sr-deep))}
+#section-showroom #bench-story .beats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
+#section-showroom .beat{margin:0}
+#section-showroom .beat .media{aspect-ratio:9/16;overflow:hidden;border:1px solid var(--sr-line);background:#1c0510;margin-bottom:14px}
+#section-showroom .beat .media img, #section-showroom .beat .media video{width:100%;height:100%;object-fit:cover}
+#section-showroom .beat .step{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--sr-champagne)}
+#section-showroom .beat p{font-size:14.5px;font-weight:300;line-height:1.55;margin:6px 0 0}
+#section-showroom #consult{min-height:92vh;min-height:92svh;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(90% 70% at 50% 110%,#5a1a2e 0%,#330d1e 55%,#1c0510 100%)}
+#section-showroom #consult .in{display:flex;flex-direction:column;align-items:center;gap:20px;padding:96px 20px}
+#section-showroom #consult .logo{margin-bottom:0}
+#section-showroom #consult .close-line{margin:0}
+#section-showroom #consult .note{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sr-muted);margin:0}
+#section-showroom #fallback{display:none;position:relative;z-index:6;background:var(--sr-bg)}
+body.fallback #section-showroom #stage, body.fallback #section-showroom #overlays, body.fallback #section-showroom #walknav, body.fallback #section-showroom #track, body.fallback #section-showroom #progress{display:none}
+body.fallback #section-showroom #fallback{display:block}
+body.fallback #section-showroom .section, body.fallback #section-showroom #consult{display:none}
+#section-showroom .fb-hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:96px 20px;position:relative;overflow:hidden}
+#section-showroom .fb-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+#section-showroom .fb-hero .in{position:relative;z-index:1}
+#section-showroom .fb-piece{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);align-items:center;
+  padding:clamp(64px,10vh,120px) clamp(20px,8vw,120px);background:linear-gradient(180deg,var(--sr-bg),var(--sr-deep))}
+#section-showroom .fb-piece.flip .fb-media{order:2}
+#section-showroom .fb-media{aspect-ratio:4/5;overflow:hidden;border:1px solid var(--sr-line);background:#1c0510}
+#section-showroom .fb-media img{width:100%;height:100%;object-fit:cover}
+#section-showroom .fb-spec{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:560px}
+#section-showroom .fb-bench{padding:clamp(64px,10vh,120px) clamp(20px,8vw,120px);background:var(--sr-deep)}
+#section-showroom .fb-beats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
+#section-showroom .fb-beat{margin:0}
+#section-showroom .fb-beat .fb-media{aspect-ratio:9/16}
+#section-showroom .fb-beat-step{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);display:block;margin:14px 0 6px}
+#section-showroom .fb-beat-line{font-weight:300;font-size:15px;line-height:1.55;margin:0}
+#section-showroom .fb-close{min-height:100svh;display:grid;place-items:center;text-align:center;padding:96px 20px;
+  background:radial-gradient(90% 70% at 50% 110%,#5a1a2e 0%,#330d1e 55%,#1c0510 100%)}
+#section-showroom .fb-close .in{display:flex;flex-direction:column;align-items:center;gap:22px}
+#section-showroom .fb-note{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sr-muted);text-align:center;padding:18px 20px 28px}
+@media (max-width:820px){
+#section-showroom .fb-piece{grid-template-columns:minmax(0,1fr);gap:28px;padding:64px 20px}
+#section-showroom .fb-piece.flip .fb-media{order:0}
+#section-showroom .fb-beats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#section-showroom #bench-story .beats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#section-showroom .stop{padding-left:20px;padding-right:20px;padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+#section-showroom .stop.right{align-items:flex-start;text-align:left}
+#section-showroom .beats li span{max-width:12em}
+#section-showroom #walknav button{padding:0 10px}
+#section-showroom #index button{padding:0 8px}
+}
+@media (max-width:520px){
+#section-showroom .fb-beats{grid-template-columns:minmax(0,1fr)}
+#section-showroom #bench-story .beats-grid{grid-template-columns:minmax(0,1fr)}
+#section-showroom .name{font-size:clamp(48px,15vw,72px)}
+#section-showroom #walknav{flex-wrap:wrap;justify-content:space-between}
+#section-showroom #index{order:3;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){
+#section-showroom .stop{transition:none}
+#section-showroom #stage .veil{transition:none}
+#section-showroom .scroll-cue span{animation:none}
+}
+/* ── Transplant additions ── */
+#section-showroom.sr-past-track #stage,#section-showroom.sr-past-track #overlays,#section-showroom.sr-past-track #walknav,#section-showroom.sr-past-track #progress{display:none}
+#section-showroom .stop.close{background:transparent;justify-content:flex-end;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+#section-showroom .stop.close .logo{display:none}
+
 </style>
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <!-- Google tag (gtag.js) -->
@@ -1265,6 +1411,498 @@ body.mob-open{overflow:hidden;}
   <div class="nav-dot" data-section="09" role="button" tabindex="0" aria-label="Go to: The Atelier" data-label="The Atelier"></div>
   <div class="nav-dot" data-section="chicago" role="button" tabindex="0" aria-label="Go to: Book a Consultation" data-label="Book a Consultation"></div>
 </nav>
+
+<!-- ================= THE SHOWROOM (preview) ================= -->
+<section id="section-showroom">
+<noscript><style>#section-showroom #stage,#section-showroom #track,#section-showroom #overlays,#section-showroom #walknav,#section-showroom #progress,#section-showroom #bench-story,#section-showroom #consult{display:none}#section-showroom #fallback{display:block}</style></noscript>
+<!-- ═══ The immersive walkthrough ═══ -->
+<main id="walk" class="sr-walk">
+  <section id="stage" aria-label="The Showroom walkthrough">
+    <video id="walkVideo" preload="auto" muted playsinline
+           poster="Jewelry/showroom/frames/f0001.jpg" src="Jewelry/showroom/showroom-v8.4-final-33s-1080p-web.mp4"></video>
+    <div class="grade"></div>
+
+    <!-- v3: no arch — the walk video is the whole presentation (see BUILD-NOTE.md). -->
+
+    <!-- Loading veil: hero poster + buffered %, lifts once the video is seekable -->
+    <div class="veil" id="veil">
+      <img src="Jewelry/showroom/logo-monogram.png" alt="Rarity X monogram">
+      <p>Entering the showroom</p>
+      <div class="bar"><i id="veilBar"></i></div>
+      <p id="veilPct" style="color:var(--sr-muted);letter-spacing:.2em">0%</p>
+    </div>
+  </section>
+
+  <div id="track" aria-hidden="true"></div>
+
+  <div id="overlays" aria-live="off">
+    <!-- 00 · Entrance — matches the Bayline hero -->
+    <section class="stop center" data-stop="0" aria-label="The Showroom">
+      <p class="kicker">Rarity X &middot; The Showroom</p>
+      <h1 class="hero-title">The Showroom</h1>
+      <p class="hero-line">Six pieces. One of one. Never repeated.</p>
+      <p class="scroll-cue">Enter the showroom <span>&darr;</span></p>
+    </section>
+
+    <!-- 01 · Blush -->
+    <section class="stop left" data-stop="1" aria-label="Blush">
+      <p class="kicker">01 &middot; The Showroom</p>
+      <h2 class="name">Blush</h2>
+      <p class="vow">Worn every day. Seen only by the ones who look twice.</p>
+      <p class="facts">Pear white diamond &middot; hidden pink-diamond halo<br>pear-eternity band &middot; white metal</p>
+      <p class="piece-line">The pink hides under the girdle — visible only from the side.</p>
+      <a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a>
+    </section>
+
+    <!-- 02 · Aurum -->
+    <section class="stop right" data-stop="2" aria-label="Aurum">
+      <p class="kicker">02 &middot; The Showroom</p>
+      <h2 class="name">Aurum</h2>
+      <p class="vow">Gold that catches the light before you do.</p>
+      <p class="facts">Hexagonal-cut centre stone &middot; double halo<br>yellow gold</p>
+      <p class="piece-line">A double halo, set twice around one stone.</p>
+      <a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a>
+    </section>
+
+    <!-- 03 · Myrtle -->
+    <section class="stop left" data-stop="3" aria-label="Myrtle">
+      <p class="kicker">03 &middot; The Showroom</p>
+      <h2 class="name">Myrtle</h2>
+      <p class="vow">For a love that keeps growing.</p>
+      <p class="facts">Marquise white diamond &middot; leaf-wrapped<br>vine shank &middot; yellow gold</p>
+      <p class="piece-line">The stone is held by leaves, not claws.</p>
+      <a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a>
+    </section>
+
+    <!-- 04 · Sunburst -->
+    <section class="stop right" data-stop="4" aria-label="Sunburst">
+      <p class="kicker">04 &middot; The Showroom</p>
+      <h2 class="name">Sunburst</h2>
+      <p class="vow">The first light of the day, kept.</p>
+      <p class="facts">Marquise sunburst &middot; white metal</p>
+      <p class="piece-line">Twelve marquise rays around one centre.</p>
+      <a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a>
+    </section>
+
+    <!-- 05 · Pendant — name token __PENDANT_NAME__, his call before go-live -->
+    <section class="stop left" data-stop="5" aria-label="__PENDANT_NAME__">
+      <p class="kicker">05 &middot; The Showroom</p>
+      <h2 class="name">__PENDANT_NAME__</h2>
+      <p class="vow">One circle. One stone. No beginning, no end.</p>
+      <p class="facts">Round brilliant &middot; gold circle<br>yellow gold</p>
+      <p class="piece-line">One stone, held inside one unbroken circle.</p>
+      <a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a>
+    </section>
+
+    <!-- 06 · Dawn -->
+    <section class="stop right" data-stop="6" aria-label="Dawn">
+      <p class="kicker">06 &middot; The Showroom</p>
+      <h2 class="name">Dawn</h2>
+      <p class="vow">The hour the light turns gold.</p>
+      <p class="facts">Marquise + round drops &middot; rose gold<br>two tiers</p>
+      <p class="piece-line">Two tiers of drops, catching the first light.</p>
+      <a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a>
+    </section>
+
+    <!-- 07 · Bench (walk bridge — full story follows below) -->
+    <section class="stop left" data-stop="7" aria-label="The Bench">
+      <p class="kicker">The Bench</p>
+      <h2 class="bench-title">Every piece is made once.<br>By hand. In that order.</h2>
+      <p class="bench-sub">Sketch to wax to bench to finished. No two pieces take the same path — and no design is ever repeated.</p>
+      <a class="cta" href="#bench-story" id="benchMore">See how it&rsquo;s made</a>
+    </section>
+
+    <!-- 08 · Close -->
+    <section class="stop center close" data-stop="8" aria-label="Made once, then retired">
+      <img class="logo" src="Jewelry/showroom/logo-monogram.png" alt="Rarity X monogram">
+      <p class="close-line">Made once, then retired.</p>
+      <p class="close-note">45 minutes &middot; Jeweller&rsquo;s Row, Chicago &middot; By appointment</p>
+      <a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a>
+      <p class="credit">Rendered in Blender &mdash; Cycles</p>
+    </section>
+  </div>
+
+  <nav id="walknav" aria-label="Walkthrough">
+    <button id="prevBtn" type="button">&larr; Prev</button>
+    <div id="index" role="group" aria-label="Pieces">
+      <button type="button" data-goto="0" aria-label="Intro">00</button>
+      <button type="button" data-goto="1" aria-label="Blush">01</button>
+      <button type="button" data-goto="2" aria-label="Aurum">02</button>
+      <button type="button" data-goto="3" aria-label="Myrtle">03</button>
+      <button type="button" data-goto="4" aria-label="Sunburst">04</button>
+      <button type="button" data-goto="5" aria-label="__PENDANT_NAME__">05</button>
+      <button type="button" data-goto="6" aria-label="Dawn">06</button>
+      <button type="button" data-goto="7" aria-label="The Bench">Bench</button>
+      <button type="button" data-goto="8" aria-label="Close">Close</button>
+    </div>
+    <button id="nextBtn" type="button">Next &rarr;</button>
+  </nav>
+  <div id="progress" aria-hidden="true"></div>
+</main>
+
+<!-- ═══ The bench story ═══ -->
+<section class="section" id="bench-story" aria-label="The bench">
+  <div class="wrap">
+    <p class="kicker">The Bench</p>
+    <h2>Every piece is made once. By hand. In that order.</h2>
+    <p class="sub">Sketch to wax to bench to finished. No two pieces take the same path — and no design is ever repeated. Two thousand stones set by hand, prong by prong.</p>
+    <div class="beats-grid">
+      <figure class="beat">
+        <div class="media"><img src="Jewelry/showroom/bench-sketch.jpg" alt="Hand-drawn sketch of a ring, the first step of the bench process" loading="lazy"></div>
+        <span class="step">01 &middot; Sketch</span>
+        <p>It starts on paper — one line, one stone.</p>
+      </figure>
+      <figure class="beat">
+        <div class="media"><video src="Jewelry/showroom/bench-wax.mp4" poster="Jewelry/showroom/bench-wax-poster.jpg" muted loop playsinline preload="none"></video></div>
+        <span class="step">02 &middot; Wax</span>
+        <p>Carved in wax, filed by hand.</p>
+      </figure>
+      <figure class="beat">
+        <div class="media"><video src="Jewelry/showroom/bench-setting.mp4" poster="Jewelry/showroom/bench-setting-poster.jpg" muted loop playsinline preload="none"></video></div>
+        <span class="step">03 &middot; Bench</span>
+        <p>Set by hand, prong by prong.</p>
+      </figure>
+      <figure class="beat">
+        <div class="media"><video src="Jewelry/showroom/bench-finished.mp4" poster="Jewelry/showroom/bench-finished-poster.jpg" muted loop playsinline preload="none"></video></div>
+        <span class="step">04 &middot; Finished</span>
+        <p>Polished until it holds the light still.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Consult close ═══ -->
+<section class="section" id="consult" aria-label="Book your consult">
+  <div class="in">
+    <img class="logo" src="Jewelry/showroom/logo-monogram.png" alt="Rarity X monogram">
+    <p class="kicker">Rarity X &middot; Consult</p>
+    <p class="close-line">Made once, then retired.</p>
+    <p class="note">45 minutes &middot; Jeweller&rsquo;s Row, Chicago &middot; By appointment</p>
+    <a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a>
+    <p class="credit">Rendered in Blender &mdash; Cycles</p>
+  </div>
+</section>
+
+
+
+<!-- ═══ Fallback: pure-stills vertical page. Reached only if the walk
+     video fails to load, errors, or a seek stalls > ~3s (stall detector). ═══ -->
+<div id="fallback" aria-label="The Showroom — stills edition">
+  <div class="fb-hero">
+    <img class="bg" src="Jewelry/showroom/frames/f0001.jpg" alt="">
+    <div class="in">
+      <p class="kicker">Rarity X &middot; The Showroom</p>
+      <h1 class="hero-title">The Showroom</h1>
+      <p class="hero-line">Six pieces. One of one. Never repeated.</p>
+      <p class="scroll-cue">Scroll to walk the collection <span>&darr;</span></p>
+    </div>
+  </div>
+  <div id="fbPieces"><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/blush-poster.jpg" alt="Blush" loading="lazy"></div><div class="fb-spec"><p class="kicker">01 &middot; The Showroom</p><h2 class="name">Blush</h2><p class="vow">Worn every day. Seen only by the ones who look twice.</p><p class="facts">Pear white diamond · hidden pink-diamond halo<br>pear-eternity band · white metal</p><p class="piece-line">The pink hides under the girdle — visible only from the side.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/aurum-poster.jpg" alt="Aurum" loading="lazy"></div><div class="fb-spec"><p class="kicker">02 &middot; The Showroom</p><h2 class="name">Aurum</h2><p class="vow">Gold that catches the light before you do.</p><p class="facts">Hexagonal-cut centre stone · double halo<br>yellow gold</p><p class="piece-line">A double halo, set twice around one stone.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/myrtle-poster.jpg" alt="Myrtle" loading="lazy"></div><div class="fb-spec"><p class="kicker">03 &middot; The Showroom</p><h2 class="name">Myrtle</h2><p class="vow">For a love that keeps growing.</p><p class="facts">Marquise white diamond · leaf-wrapped<br>vine shank · yellow gold</p><p class="piece-line">The stone is held by leaves, not claws.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/sunburst-poster.jpg" alt="Sunburst" loading="lazy"></div><div class="fb-spec"><p class="kicker">04 &middot; The Showroom</p><h2 class="name">Sunburst</h2><p class="vow">The first light of the day, kept.</p><p class="facts">Marquise sunburst · white metal</p><p class="piece-line">Twelve marquise rays around one centre.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/pendant-poster.jpg" alt="__PENDANT_NAME__" loading="lazy"></div><div class="fb-spec"><p class="kicker">05 &middot; The Showroom</p><h2 class="name">__PENDANT_NAME__</h2><p class="vow">One circle. One stone. No beginning, no end.</p><p class="facts">Round brilliant · gold circle<br>yellow gold</p><p class="piece-line">One stone, held inside one unbroken circle.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/dawn-poster.jpg" alt="Dawn" loading="lazy"></div><div class="fb-spec"><p class="kicker">06 &middot; The Showroom</p><h2 class="name">Dawn</h2><p class="vow">The hour the light turns gold.</p><p class="facts">Marquise + round drops · rose gold<br>two tiers</p><p class="piece-line">Two tiers of drops, catching the first light.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article></div>
+  <div class="fb-bench">
+    <p class="kicker">The Bench</p>
+    <h2 class="bench-title">Every piece is made once.<br>By hand. In that order.</h2>
+    <p class="bench-sub">Sketch to wax to bench to finished. No two pieces take the same path — and no design is ever repeated.</p>
+    <div class="fb-beats">
+      <figure class="fb-beat"><div class="fb-media"><img src="Jewelry/showroom/bench-sketch.jpg" alt="Hand-drawn sketch of a ring"></div><span class="fb-beat-step">01 &middot; Sketch</span><p class="fb-beat-line">It starts on paper — one line, one stone.</p></figure>
+      <figure class="fb-beat"><div class="fb-media"><video src="Jewelry/showroom/bench-wax.mp4" poster="Jewelry/showroom/bench-wax-poster.jpg" muted loop playsinline preload="none"></video></div><span class="fb-beat-step">02 &middot; Wax</span><p class="fb-beat-line">Carved in wax, filed by hand.</p></figure>
+      <figure class="fb-beat"><div class="fb-media"><video src="Jewelry/showroom/bench-setting.mp4" poster="Jewelry/showroom/bench-setting-poster.jpg" muted loop playsinline preload="none"></video></div><span class="fb-beat-step">03 &middot; Bench</span><p class="fb-beat-line">Set by hand, prong by prong.</p></figure>
+      <figure class="fb-beat"><div class="fb-media"><video src="Jewelry/showroom/bench-finished.mp4" poster="Jewelry/showroom/bench-finished-poster.jpg" muted loop playsinline preload="none"></video></div><span class="fb-beat-step">04 &middot; Finished</span><p class="fb-beat-line">Polished until it holds the light still.</p></figure>
+    </div>
+  </div>
+  <div class="fb-close">
+    <div class="in">
+      <img class="logo" src="Jewelry/showroom/logo-monogram.png" alt="Rarity X monogram">
+      <p class="close-line">Made once, then retired.</p>
+      <p class="note">45 minutes &middot; Jeweller&rsquo;s Row, Chicago &middot; By appointment</p>
+      <a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a>
+      <p class="credit">Rendered in Blender &mdash; Cycles</p>
+    </div>
+  </div>
+  <p class="fb-note">You are seeing the stills edition of the showroom.</p>
+</div>
+</section>
+<script>
+
+(function(){
+'use strict';
+var q=new URLSearchParams(location.search);
+var FORCE_FALLBACK=q.get('fallback')==='1';
+var REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DEBUG=q.get('debug')==='1';
+function log(){if(DEBUG){console.log.apply(console,['[sr]'].concat([].slice.call(arguments)))}}
+
+var DUR=33.0;                           /* v8.4 walk duration, s (30 s walk + 3 s end card) */
+var CAL='https://calendly.com/rarityxcollective/new-meeting';
+
+/* ---- Stops: scroll fraction -> video time (dwell-weighted) ---- */
+/* v3: the Aurum dwell (0.27–0.38) carries two interior knots. The
+   master holds the Aurum case dead still from 12.5–13.75 s (frames
+   near-identical, mean abs diff 0.98), so that stretch is compressed
+   to 2% of scroll while the approach (ring swings in) and the
+   departure (ring slides out) take the rest of the dwell — the ring
+   is moving for nearly the whole stop, like the other five. */
+var KNOTS=[[0,0],[0.08,2.2],[0.16,8.708],[0.27,11.708],[0.315,12.5],[0.335,13.75],[0.38,14.708],[0.49,17.708],
+           [0.60,20.708],[0.71,23.708],[0.82,26.708],[0.90,27.958],[1,32.7]];
+/* video-time bounds per stop (midpoint logic) */
+var BOUNDS=[0,6.204,11.708,14.708,17.708,20.708,23.708,26.583,28.829,33.0];
+var PIECE_DATA=[
+ {n:1,name:'Blush',accent:'#d98aa5',poster:'Jewelry/showroom/blush-poster.jpg',
+  vow:'Worn every day. Seen only by the ones who look twice.',
+  facts:'Pear white diamond · hidden pink-diamond halo<br>pear-eternity band · white metal',
+  line:'The pink hides under the girdle — visible only from the side.'},
+ {n:2,name:'Aurum',accent:'#e5d1a3',poster:'Jewelry/showroom/aurum-poster.jpg',
+  vow:'Gold that catches the light before you do.',
+  facts:'Hexagonal-cut centre stone · double halo<br>yellow gold',
+  line:'A double halo, set twice around one stone.'},
+ {n:3,name:'Myrtle',accent:'#b98a2e',poster:'Jewelry/showroom/myrtle-poster.jpg',
+  vow:'For a love that keeps growing.',
+  facts:'Marquise white diamond · leaf-wrapped<br>vine shank · yellow gold',
+  line:'The stone is held by leaves, not claws.'},
+ {n:4,name:'Sunburst',accent:'#efe0b0',poster:'Jewelry/showroom/sunburst-poster.jpg',
+  vow:'The first light of the day, kept.',
+  facts:'Marquise sunburst · white metal',
+  line:'Twelve marquise rays around one centre.'},
+ {n:5,name:'__PENDANT_NAME__',accent:'#c6a15b',poster:'Jewelry/showroom/pendant-poster.jpg',
+  vow:'One circle. One stone. No beginning, no end.',
+  facts:'Round brilliant · gold circle<br>yellow gold',
+  line:'One stone, held inside one unbroken circle.'},
+ {n:6,name:'Dawn',accent:'#d9a08a',poster:'Jewelry/showroom/dawn-poster.jpg',
+  vow:'The hour the light turns gold.',
+  facts:'Marquise + round drops · rose gold<br>two tiers',
+  line:'Two tiers of drops, catching the first light.'}
+];
+var STOP_TIME=[0,10.208,13.208,16.208,19.208,22.208,25.208,27.958,32.7];   /* video s per stop */
+
+var stage=document.getElementById('stage'),
+    video=document.getElementById('walkVideo'),
+    track=document.getElementById('track'),
+    overlays=document.querySelectorAll('#overlays .stop'),
+    veil=document.getElementById('veil'),
+    veilBar=document.getElementById('veilBar'),
+    veilPct=document.getElementById('veilPct'),
+    walknav=document.getElementById('walknav'),
+    prevBtn=document.getElementById('prevBtn'),
+    nextBtn=document.getElementById('nextBtn'),
+    indexBtns=document.querySelectorAll('#index button'),
+    progress=document.getElementById('progress');
+
+/* ---- Fallback stills page (built from the same copy) ---- */
+function buildFallback(){
+  var host=document.getElementById('fbPieces');
+  if(host.children.length)return; /* pieces pre-rendered in markup (no-JS) */
+  var html='';
+  PIECE_DATA.forEach(function(p,i){
+    var side=i%2===0?'':' flip';
+    html+='<article class="fb-piece'+side+'">'
+      +'<div class="fb-media"><img src="'+p.poster+'" alt="'+p.name+'"></div>'
+      +'<div class="fb-spec"><p class="kicker">0'+p.n+' · The Showroom</p>'
+      +'<h2 class="name">'+p.name+'</h2>'
+      +'<p class="vow">'+p.vow+'</p>'
+      +'<p class="facts">'+p.facts+'</p>'
+      +'<p class="piece-line">'+p.line+'</p>'
+      +'<a class="cta" href="'+CAL+'" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article>';
+  });
+  host.innerHTML=html;
+}
+function playInView(scope){
+  var vids=(scope||document).querySelectorAll('video[src]');
+  if(!('IntersectionObserver' in window)){vids.forEach(function(v){v.play().catch(function(){})});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.play().catch(function(){})}else{e.target.pause()}
+  })},{threshold:.3});
+  vids.forEach(function(v){io.observe(v)});
+}
+function enterFallback(reason){
+  if(document.body.classList.contains('fallback'))return;
+  console.warn('[sr] fallback: '+reason);
+  document.body.classList.add('fallback');
+  buildFallback();
+  playInView(document.getElementById('fallback'));
+  window.scrollTo(0,0);
+  log('fallback entered',reason);
+}
+var state={ready:false,fallback:false,currentStop:-1,videoTime:0,targetTime:0,eased:0,seeking:false,lastSeekedAt:0,lastSeekIssuedAt:0,errors:[],seekPendingSince:null,readySince:0};
+window.__showroom=state;
+window.__showroom.goTo=function(i){goToStop(i)};
+window.__showroom.fallback=function(){enterFallback('manual')};
+
+function stopFromTime(t){
+  for(var i=0;i<BOUNDS.length-1;i++){if(t>=BOUNDS[i]&&t<BOUNDS[i+1])return i}
+  return 8;
+}
+function scrollToTime(f){ /* scroll fraction -> video time, dwell-weighted */
+  var p=Math.max(0,Math.min(1,f));
+  for(var i=0;i<KNOTS.length-1;i++){
+    var a=KNOTS[i],b=KNOTS[i+1];
+    if(p>=a[0]&&p<=b[0]){var r=(p-a[0])/Math.max(1e-6,(b[0]-a[0]));return a[1]+r*(b[1]-a[1])}
+  }
+  return DUR;
+}
+function maxScroll(){return Math.max(1,track.offsetTop+track.offsetHeight-innerHeight)}
+function scrollFraction(){return Math.max(0,Math.min(1,scrollY/maxScroll()))}
+function goToStop(i){
+  if(document.body.classList.contains('fallback'))return;
+  i=Math.max(0,Math.min(8,i));
+  /* invert KNOTS: find scroll fraction whose mapped time == stop time */
+  var t=STOP_TIME[i],f=0;
+  if(t<=KNOTS[0][1])f=0;
+  else{
+    for(var k=0;k<KNOTS.length-1;k++){
+      var a=KNOTS[k],b=KNOTS[k+1];
+      if(t>=a[1]&&t<=b[1]){f=a[0]+(t-a[1])/Math.max(1e-6,(b[1]-a[1]))*(b[0]-a[0]);break}
+    }
+    if(t>KNOTS[KNOTS.length-1][1])f=1;
+  }
+  /* aim at the centre of the stop's dwell */
+  var target=f*maxScroll();
+  log('goToStop',i,'-> scrollY',Math.round(target));
+  if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(target,{duration:1.2})}else{scrollTo({top:target,behavior:'smooth'})};
+}
+function applyStop(idx){
+  if(idx===state.currentStop)return;
+  state.currentStop=idx;
+  overlays.forEach(function(s){s.classList.toggle('active',+s.dataset.stop===idx)});
+  indexBtns.forEach(function(b){var on=+b.dataset.goto===idx;
+    if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+  prevBtn.disabled=idx<=0; nextBtn.disabled=idx>=8;
+  if(idx>=1&&idx<=6){
+    var p=PIECE_DATA[idx-1];
+    document.documentElement.style.setProperty('--sr-accent',p.accent);
+  }else{
+    if(idx===0)document.documentElement.style.setProperty('--sr-accent','#c6a15b');
+  }
+}
+
+/* ---- Scrub loop (v1-proven: setInterval, NOT rAF / rvfc) ---- */
+var targetTime=0,easedTime=0,seeking=false,seekIssuedAt=0,stallReissued=false;
+var startTime=performance.now(),firstPainted=false;
+function tick(){
+  if(document.body.classList.contains('fallback'))return;
+  var p=scrollFraction();
+  targetTime=scrollToTime(p);
+  /* never seek into the last 0.3 s — Chrome clamps the final seek to
+     ~duration-0.15 and a gap of exactly the 0.10 threshold then never
+     re-issues (probe 2026-12-25: seek to 39.75 landed at 39.65) */
+  targetTime=Math.min(targetTime,DUR-0.3);
+  state.targetTime=targetTime; state.videoTime=video.currentTime;
+  state.eased=easedTime; state.seeking=seeking;
+  /* progress + nav chrome */
+  progress.style.width=(p*100).toFixed(2)+'%';
+  var pastTrack=scrollY>track.offsetTop+track.offsetHeight-innerHeight+8;
+  walknav.classList.toggle('hidden',pastTrack);
+  document.getElementById('section-showroom').classList.toggle('sr-past-track',pastTrack);
+  /* eased video time, seek throttled, re-issued on 'seeked' if lagging */
+  easedTime+=(targetTime-easedTime)*0.22;
+  if(video.readyState>=2){
+    var gap=Math.abs(easedTime-video.currentTime);
+    if(!seeking&&gap>0.10){
+      seeking=true;seekIssuedAt=performance.now(); state.lastSeekIssuedAt=performance.now();
+      if(!state.seekPendingSince)state.seekPendingSince=performance.now();
+      try{video.currentTime=easedTime}catch(e){state.errors.push('seek:'+e.message);seeking=false}
+    }else if(!seeking&&gap<=0.02&&state.seekPendingSince){
+      state.seekPendingSince=null;
+    }
+    if(state.ready&&Math.abs(video.currentTime-targetTime)<0.35)firstPainted=true;
+  }
+  applyStop(stopFromTime(targetTime));
+  /* v3: no arch, no Aurum clip — the walk video carries all six pieces. */
+}
+video.addEventListener('seeked',function(){
+  seeking=false;
+  state.lastSeekedAt=performance.now(); state.seekPendingSince=null;
+  if(Math.abs(easedTime-video.currentTime)>0.10){
+    /* dropped final seek — re-issue (v1 lesson) */
+    seeking=true;seekIssuedAt=performance.now(); state.lastSeekIssuedAt=performance.now();
+    if(!state.seekPendingSince)state.seekPendingSince=performance.now();
+    try{video.currentTime=easedTime}catch(e){state.errors.push('reseek:'+e.message);seeking=false}
+  }else if(!state.seekPendingSince){/* settled */}
+});
+video.addEventListener('error',function(){
+  state.errors.push('video error '+(video.error&&video.error.code));
+  enterFallback('video error code '+(video.error&&video.error.code));
+});
+video.addEventListener('progress',function(){
+  try{
+    var b=video.buffered,frac=0;
+    if(b.length){frac=b.end(b.length-1)/Math.max(DUR,video.duration||DUR)}
+    veilBar.style.width=Math.round(frac*100)+'%';
+    veilPct.textContent=Math.round(frac*100)+'%';
+  }catch(e){}
+});
+function markReady(){
+  if(state.ready)return;
+  state.ready=true;state.readySince=performance.now();
+  stage.classList.add('ready');
+  veilBar.style.width='100%';veilPct.textContent='100%';
+  log('video ready, readyState',video.readyState,'buffered',video.buffered.length?video.buffered.end(0):0);
+}
+video.addEventListener('canplay',markReady);
+video.addEventListener('loadedmetadata',function(){
+  /* initial seek to entrance — proves seekability before the veil lifts */
+  try{video.currentTime=0}catch(e){state.errors.push('init-seek:'+e.message)}
+});
+video.addEventListener('seeked',function(){if(video.readyState>=3)markReady()});
+
+/* ---- Stall detector (watchdog, 500 ms) ----
+   If a seek is pending > 3 s, or the video never becomes seekable
+   within 12 s, or it errors — switch to the stills page. Never a
+   gray canvas: the poster + veil hold until then. */
+setInterval(function(){
+  if(document.body.classList.contains('fallback')||document.hidden)return;
+  if(state.ready&&state.seekPendingSince){
+    /* stall = no seek has LANDED for >3s while one is still pending
+       (a slow-but-progressing seek never triggers it) */
+    var sinceLanding=performance.now()-(state.lastSeekedAt||state.readySince);
+    if(sinceLanding>3000&&Math.abs(video.currentTime-targetTime)>0.5){
+      if(!stallReissued){
+        /* first stall: the seek itself may be stuck in the decoder —
+           release it and let tick() re-issue to the current target */
+        stallReissued=true; seeking=false; state.seekPendingSince=null;
+        state.lastSeekedAt=performance.now();
+        console.warn('[sr] seek stall >3s at target '+targetTime.toFixed(2)+'s — re-issuing seek');
+      }else{
+        enterFallback('seek stall >6s at target '+targetTime.toFixed(2)+'s (video '+video.currentTime.toFixed(2)+'s, last seek landed '+Math.round(sinceLanding)+'ms ago)');
+      }
+    }
+  }else if(!state.seekPendingSince){stallReissued=false}
+  if(!state.ready&&performance.now()-startTime>12000){
+    enterFallback('video not seekable within 12s (readyState '+video.readyState+')');
+  }
+},500);
+
+/* ---- Wiring ---- */
+indexBtns.forEach(function(b){b.addEventListener('click',function(){goToStop(+b.dataset.goto)})});
+prevBtn.addEventListener('click',function(){goToStop(state.currentStop-1)});
+nextBtn.addEventListener('click',function(){goToStop(state.currentStop+1)});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'||e.key==='ArrowRight'){goToStop(state.currentStop+1)}
+  if(e.key==='ArrowUp'||e.key==='ArrowLeft'){goToStop(state.currentStop-1)}
+});
+document.getElementById('benchMore').addEventListener('click',function(e){e.preventDefault();
+  document.getElementById('bench-story').scrollIntoView({behavior:'smooth'})});
+addEventListener('scroll',function(){tick()},{passive:true});
+addEventListener('resize',function(){tick()},{passive:true});
+
+/* ---- Boot ---- */
+if(FORCE_FALLBACK||REDUCED){
+  enterFallback(FORCE_FALLBACK?'?fallback=1':'reduced motion');
+}else{
+  /* test hooks: ?p=0..1 scroll fraction, ?stop=0..8 */
+  if(q.has('p')||q.has('stop')){
+    var boot=function(){
+      if(q.has('stop')){goToStop(+q.get('stop'))}
+      else{var f=Math.max(0,Math.min(1,parseFloat(q.get('p'))));scrollTo({top:f*maxScroll(),behavior:'auto'})}
+    };
+    addEventListener('load',function(){setTimeout(boot,400)});
+  }
+  playInView(document.getElementById('bench-story'));
+  playInView(document.getElementById('consult'));
+  setInterval(tick,33);
+  tick();
+}
+})();
+
+</script>
 
 <!-- IMAGE SEQUENCE - HERO (landing hero, ring — every curve considered) -->
 <section id="section-vseq-hero" class="imgseq-section imgseq-section--hero" aria-label="The Ring — every curve considered" tabindex="-1">
