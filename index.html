@@ -1176,7 +1176,7 @@ body.mob-open{overflow:hidden;}
 #section-showroom #stage{position:fixed;inset:0;z-index:0;background:#1c0510}
 #section-showroom #stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1c0510}
 #section-showroom #stage .veil{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  background:#1c0510 url(assets/hero-v2.jpg) center/cover no-repeat;transition:opacity .7s ease}
+  background:#1c0510 url(Jewelry/showroom/frames/f0001.jpg) center/cover no-repeat;transition:opacity .7s ease}
 #section-showroom #stage.ready .veil{opacity:0;pointer-events:none}
 #section-showroom #stage .veil img{width:54px;height:auto;opacity:.95;filter:drop-shadow(0 2px 10px rgba(0,0,0,.85))}
 #section-showroom #stage .veil p{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0;text-shadow:0 1px 12px rgba(0,0,0,.9)}
@@ -1307,8 +1307,12 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 }
 /* ── Transplant additions ── */
 #section-showroom.sr-past-track #stage,#section-showroom.sr-past-track #overlays,#section-showroom.sr-past-track #walknav,#section-showroom.sr-past-track #progress{display:none}
-#section-showroom .stop.close{background:transparent;justify-content:flex-end;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+#section-showroom .stop.close{background:transparent;justify-content:flex-end;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 #section-showroom .stop.close .logo{display:none}
+#section-showroom .stop.close .close-line{font-size:clamp(24px,3.2vw,40px);margin-bottom:8px}
+#section-showroom .stop.close .close-note{margin-bottom:14px}
+#section-showroom .stop.close .credit{margin-top:14px}
+@media (max-width:520px){#section-showroom .stop.close .credit{display:none}}
 
 </style>
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
@@ -1484,10 +1488,10 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
       <a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a>
     </section>
 
-    <!-- 05 · Pendant — name token __PENDANT_NAME__, his call before go-live -->
-    <section class="stop left" data-stop="5" aria-label="__PENDANT_NAME__">
+    <!-- 05 · Gyre -->
+    <section class="stop left" data-stop="5" aria-label="The Gyre">
       <p class="kicker">05 &middot; The Showroom</p>
-      <h2 class="name">__PENDANT_NAME__</h2>
+      <h2 class="name">Gyre</h2>
       <p class="vow">One circle. One stone. No beginning, no end.</p>
       <p class="facts">Round brilliant &middot; gold circle<br>yellow gold</p>
       <p class="piece-line">One stone, held inside one unbroken circle.</p>
@@ -1530,7 +1534,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
       <button type="button" data-goto="2" aria-label="Aurum">02</button>
       <button type="button" data-goto="3" aria-label="Myrtle">03</button>
       <button type="button" data-goto="4" aria-label="Sunburst">04</button>
-      <button type="button" data-goto="5" aria-label="__PENDANT_NAME__">05</button>
+      <button type="button" data-goto="5" aria-label="The Gyre">05</button>
       <button type="button" data-goto="6" aria-label="Dawn">06</button>
       <button type="button" data-goto="7" aria-label="The Bench">Bench</button>
       <button type="button" data-goto="8" aria-label="Close">Close</button>
@@ -1597,7 +1601,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
       <p class="scroll-cue">Scroll to walk the collection <span>&darr;</span></p>
     </div>
   </div>
-  <div id="fbPieces"><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/blush-poster.jpg" alt="Blush" loading="lazy"></div><div class="fb-spec"><p class="kicker">01 &middot; The Showroom</p><h2 class="name">Blush</h2><p class="vow">Worn every day. Seen only by the ones who look twice.</p><p class="facts">Pear white diamond · hidden pink-diamond halo<br>pear-eternity band · white metal</p><p class="piece-line">The pink hides under the girdle — visible only from the side.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/aurum-poster.jpg" alt="Aurum" loading="lazy"></div><div class="fb-spec"><p class="kicker">02 &middot; The Showroom</p><h2 class="name">Aurum</h2><p class="vow">Gold that catches the light before you do.</p><p class="facts">Hexagonal-cut centre stone · double halo<br>yellow gold</p><p class="piece-line">A double halo, set twice around one stone.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/myrtle-poster.jpg" alt="Myrtle" loading="lazy"></div><div class="fb-spec"><p class="kicker">03 &middot; The Showroom</p><h2 class="name">Myrtle</h2><p class="vow">For a love that keeps growing.</p><p class="facts">Marquise white diamond · leaf-wrapped<br>vine shank · yellow gold</p><p class="piece-line">The stone is held by leaves, not claws.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/sunburst-poster.jpg" alt="Sunburst" loading="lazy"></div><div class="fb-spec"><p class="kicker">04 &middot; The Showroom</p><h2 class="name">Sunburst</h2><p class="vow">The first light of the day, kept.</p><p class="facts">Marquise sunburst · white metal</p><p class="piece-line">Twelve marquise rays around one centre.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/pendant-poster.jpg" alt="__PENDANT_NAME__" loading="lazy"></div><div class="fb-spec"><p class="kicker">05 &middot; The Showroom</p><h2 class="name">__PENDANT_NAME__</h2><p class="vow">One circle. One stone. No beginning, no end.</p><p class="facts">Round brilliant · gold circle<br>yellow gold</p><p class="piece-line">One stone, held inside one unbroken circle.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/dawn-poster.jpg" alt="Dawn" loading="lazy"></div><div class="fb-spec"><p class="kicker">06 &middot; The Showroom</p><h2 class="name">Dawn</h2><p class="vow">The hour the light turns gold.</p><p class="facts">Marquise + round drops · rose gold<br>two tiers</p><p class="piece-line">Two tiers of drops, catching the first light.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article></div>
+  <div id="fbPieces"><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/blush-poster.jpg" alt="Blush" loading="lazy"></div><div class="fb-spec"><p class="kicker">01 &middot; The Showroom</p><h2 class="name">Blush</h2><p class="vow">Worn every day. Seen only by the ones who look twice.</p><p class="facts">Pear white diamond · hidden pink-diamond halo<br>pear-eternity band · white metal</p><p class="piece-line">The pink hides under the girdle — visible only from the side.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/aurum-poster.jpg" alt="Aurum" loading="lazy"></div><div class="fb-spec"><p class="kicker">02 &middot; The Showroom</p><h2 class="name">Aurum</h2><p class="vow">Gold that catches the light before you do.</p><p class="facts">Hexagonal-cut centre stone · double halo<br>yellow gold</p><p class="piece-line">A double halo, set twice around one stone.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/myrtle-poster.jpg" alt="Myrtle" loading="lazy"></div><div class="fb-spec"><p class="kicker">03 &middot; The Showroom</p><h2 class="name">Myrtle</h2><p class="vow">For a love that keeps growing.</p><p class="facts">Marquise white diamond · leaf-wrapped<br>vine shank · yellow gold</p><p class="piece-line">The stone is held by leaves, not claws.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/sunburst-poster.jpg" alt="Sunburst" loading="lazy"></div><div class="fb-spec"><p class="kicker">04 &middot; The Showroom</p><h2 class="name">Sunburst</h2><p class="vow">The first light of the day, kept.</p><p class="facts">Marquise sunburst · white metal</p><p class="piece-line">Twelve marquise rays around one centre.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/gyre-poster.jpg" alt="Gyre" loading="lazy"></div><div class="fb-spec"><p class="kicker">05 &middot; The Showroom</p><h2 class="name">Gyre</h2><p class="vow">One circle. One stone. No beginning, no end.</p><p class="facts">Round brilliant · gold circle<br>yellow gold</p><p class="piece-line">One stone, held inside one unbroken circle.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/dawn-poster.jpg" alt="Dawn" loading="lazy"></div><div class="fb-spec"><p class="kicker">06 &middot; The Showroom</p><h2 class="name">Dawn</h2><p class="vow">The hour the light turns gold.</p><p class="facts">Marquise + round drops · rose gold<br>two tiers</p><p class="piece-line">Two tiers of drops, catching the first light.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article></div>
   <div class="fb-bench">
     <p class="kicker">The Bench</p>
     <h2 class="bench-title">Every piece is made once.<br>By hand. In that order.</h2>
@@ -1662,7 +1666,7 @@ var PIECE_DATA=[
   vow:'The first light of the day, kept.',
   facts:'Marquise sunburst · white metal',
   line:'Twelve marquise rays around one centre.'},
- {n:5,name:'__PENDANT_NAME__',accent:'#c6a15b',poster:'Jewelry/showroom/pendant-poster.jpg',
+ {n:5,name:'Gyre',accent:'#c6a15b',poster:'Jewelry/showroom/gyre-poster.jpg',
   vow:'One circle. One stone. No beginning, no end.',
   facts:'Round brilliant · gold circle<br>yellow gold',
   line:'One stone, held inside one unbroken circle.'},
