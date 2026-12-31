@@ -1246,12 +1246,22 @@ body.mob-open{overflow:hidden;}
    1920x959 landscape viewport shows only ~28% of a portrait video's
    height, so the piece drifts out of the visible slice and no static
    object-position can track it; no crop window can contain the piece.
-   The fix is to show the ENTIRE video frame: on wide viewports the video
-   is a full-height portrait panel at its own 9:16 aspect (height =
-   viewport minus the walk nav, width follows), centred, so the piece is
-   fully visible and stays in frame through the whole loop. The paused
-   walkthrough corridor (burgundy, gold arch) shows through on the sides,
-   so the panel reads as the pedestal in the hall. The panel sits above
+   The fix is to show the ENTIRE video frame: the video is contained
+   (object-fit:contain) so the whole piece stays visible through the
+   whole loop — never cropped.
+   CONTAINER WIDTH (Dec 31, owner's call): the pedestal gap in the walk
+   video — the display area between the corridor pillars, measured off
+   the hold frames — spans ~700-800px in the 1920-wide frame (~41.7vw;
+   Sunburst/Dawn ~700px, Blush/Myrtle ~795px). A 9:16 video at full
+   height is only ~503px wide, so a panel sized to the video leaves
+   ~150px of corridor showing on each side, which reads as a weird
+   border. The panel is therefore sized to the PEDESTAL GAP (41.67vw)
+   with the video contained inside it; the panel background is a deep
+   burgundy gradient sampled from the pedestal itself, so the letterbox
+   on each side of the video reads as the pedestal, not a dark border.
+   The video is never stretched or cropped to fill the width — a 9:16
+   video cannot fill a ~800px gap at full height without cropping, and
+   the piece spans the full frame for Aurum/Dawn. The panel sits above
    the text scrim (z-index 2) so the piece is never dimmed; the text keeps
    its text-shadow and sits above the video in DOM order. On narrow/
    portrait screens the video stays full-bleed cover, where the viewport
@@ -1260,11 +1270,13 @@ body.mob-open{overflow:hidden;}
   object-fit:cover;object-position:center;background:#1c0510;pointer-events:none;z-index:0}
 @media (min-aspect-ratio: 9/16){
   #section-showroom .stop .sr-piece{inset:auto;top:0;left:50%;transform:translateX(-50%);
-    width:auto;height:calc(100% - 64px);aspect-ratio:9/16;
-    object-fit:contain;z-index:2;background:transparent}
-  /* 2026-12-31 (QA, container rule): the panel background is transparent so
-     the Dawn/Gyre scale gaps read as the burgundy corridor — the container
-     stays the pedestal, never a dark box sitting inside it. */
+    width:41.67vw;height:calc(100% - 64px);
+    object-fit:contain;z-index:2;
+    background:linear-gradient(180deg,#33151f 0%,#241019 55%,#1c0510 100%)}
+  /* 2026-12-31 (container rule): the panel background is a deep burgundy
+     gradient (pedestal tones), NOT transparent — the panel IS the pedestal
+     gap, so the letterbox on each side of the contained video reads as the
+     pedestal, never a dark box or a corridor strip sitting inside it. */
   /* Gyre reframe (Dec 31): the old Gyre video's chain is cut at the top in
      every frame. A slight scale pulls the video inside the panel so the cut
      reads as the video's own close-up framing, with the burgundy corridor
@@ -1382,9 +1394,17 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
    the pedestal (full phone width, fills the pedestal area edge to edge),
    instead of the desktop three-column layout that squeezed the video into
    a ~100px slit and cropped every piece to a centre slice. The video uses
-   object-fit:contain so the WHOLE piece is visible (no cropping); the
-   container keeps the dark pedestal background, so the video reads as the
-   pedestal, not a box inside it. Desktop is untouched (this query only).
+   object-fit:contain so the WHOLE piece is visible (no cropping).
+   CONTAINER WIDTH (Dec 31, owner's call): a 9:16 video in a full-width
+   container is height-limited — the container's height sets the video's
+   width, and the leftover sides read as borders. So the text and padding
+   are compacted (bottom padding 128px → 84px, which still clears the
+   ~64px walk nav; tighter name/vow/piece-line margins; the numbered
+   kicker tags are gone, freeing a line) to give the video as much height
+   as the viewport allows, and the container background is the same deep
+   burgundy pedestal gradient as desktop, so any remaining letterbox reads
+   as the pedestal, not a dark border. The video is never stretched or
+   cropped to fill the width. Desktop is untouched (this query only).
    Dawn/Gyre scale does not apply here (it lives in the min-aspect-ratio
    query, which a portrait phone does not match) — but their source videos
    still truncate the piece at the frame edges; the v2 wider-framing videos
@@ -1399,7 +1419,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
   #section-showroom .stop[data-stop="5"],
   #section-showroom .stop[data-stop="6"]{
     justify-content:flex-start;align-items:stretch;text-align:left;
-    padding:16px 20px calc(128px + env(safe-area-inset-bottom,0px))}
+    padding:16px 20px calc(84px + env(safe-area-inset-bottom,0px))}
   /* The video is FIRST in the DOM but goes LAST on mobile (text above,
      video below) and becomes an in-flow flex item that fills the
      remaining viewport space — full phone width, as tall as the space
@@ -1408,7 +1428,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
     position:relative;inset:auto;top:auto;left:auto;transform:none;
     order:99;flex:1 1 auto;min-height:0;width:100%;height:auto;
     aspect-ratio:auto;object-fit:contain;z-index:1;
-    background:var(--sr-deep);margin-top:18px}
+    background:linear-gradient(180deg,#33151f 0%,#241019 55%,#1c0510 100%);margin-top:12px}
   /* No scrim over the piece on mobile: the text is stacked above the
      video, not overlaid on it, so the scrim would only dim the piece. */
   #section-showroom .stop[data-stop="1"]::before,
@@ -1419,10 +1439,10 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
   #section-showroom .stop[data-stop="6"]::before{display:none}
   /* Compact text so the video gets the maximum remaining height. */
   #section-showroom .stop .kicker{margin-bottom:8px}
-  #section-showroom .stop .name{font-size:clamp(40px,12vw,56px);line-height:.98;margin-bottom:8px}
-  #section-showroom .stop .vow{font-size:clamp(15px,4.2vw,18px);margin-bottom:10px}
+  #section-showroom .stop .name{font-size:clamp(40px,12vw,56px);line-height:.98;margin-bottom:6px}
+  #section-showroom .stop .vow{font-size:clamp(15px,4.2vw,18px);margin-bottom:8px}
   #section-showroom .stop .facts{margin-bottom:8px}
-  #section-showroom .stop .piece-line{margin-bottom:14px}
+  #section-showroom .stop .piece-line{margin-bottom:10px}
   #section-showroom .stop .cta{margin-top:0}
 }
 @media (max-width:520px){
@@ -1589,7 +1609,6 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
     <!-- 01 · Blush -->
     <section class="stop left" data-stop="1" aria-label="Blush">
       <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/blush-poster.jpg" src="Jewelry/showroom/blush.mp4" aria-hidden="true"></video>
-      <p class="kicker">01 &middot; The Showroom</p>
       <h2 class="name">Blush</h2>
       <p class="vow">Worn every day. Seen only by the ones who look twice.</p>
       <p class="facts">Pear white diamond &middot; hidden pink-diamond halo<br>pear-eternity band &middot; white metal</p>
@@ -1600,7 +1619,6 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
     <!-- 02 · Aurum -->
     <section class="stop right" data-stop="2" aria-label="Aurum">
       <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/aurum-poster.jpg" src="Jewelry/showroom/aurum.mp4" aria-hidden="true"></video>
-      <p class="kicker">02 &middot; The Showroom</p>
       <h2 class="name">Aurum</h2>
       <p class="vow">Gold that catches the light before you do.</p>
       <p class="facts">Hexagonal-cut centre stone &middot; double halo<br>yellow gold</p>
@@ -1611,7 +1629,6 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
     <!-- 03 · Myrtle -->
     <section class="stop left" data-stop="3" aria-label="Myrtle">
       <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/myrtle-poster.jpg" src="Jewelry/showroom/myrtle.mp4" aria-hidden="true"></video>
-      <p class="kicker">03 &middot; The Showroom</p>
       <h2 class="name">Myrtle</h2>
       <p class="vow">For a love that keeps growing.</p>
       <p class="facts">Marquise white diamond &middot; leaf-wrapped<br>vine shank &middot; yellow gold</p>
@@ -1622,7 +1639,6 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
     <!-- 04 · Sunburst -->
     <section class="stop right" data-stop="4" aria-label="Sunburst">
       <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/sunburst-poster.jpg" src="Jewelry/showroom/sunburst.mp4" aria-hidden="true"></video>
-      <p class="kicker">04 &middot; The Showroom</p>
       <h2 class="name">Sunburst</h2>
       <p class="vow">The first light of the day, kept.</p>
       <p class="facts">Marquise sunburst &middot; white metal</p>
@@ -1633,7 +1649,6 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
     <!-- 05 · Gyre -->
     <section class="stop left" data-stop="5" aria-label="The Gyre">
       <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/gyre-poster.jpg" src="Jewelry/showroom/gyre.mp4" aria-hidden="true"></video>
-      <p class="kicker">05 &middot; The Showroom</p>
       <h2 class="name">Gyre</h2>
       <p class="vow">One circle. One stone. No beginning, no end.</p>
       <p class="facts">Round brilliant &middot; gold circle<br>yellow gold</p>
@@ -1644,7 +1659,6 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
     <!-- 06 · Dawn -->
     <section class="stop right" data-stop="6" aria-label="Dawn">
       <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/dawn-poster.jpg" src="Jewelry/showroom/dawn.mp4" aria-hidden="true"></video>
-      <p class="kicker">06 &middot; The Showroom</p>
       <h2 class="name">Dawn</h2>
       <p class="vow">The hour the light turns gold.</p>
       <p class="facts">Marquise + round drops &middot; rose gold<br>two tiers</p>
@@ -1746,7 +1760,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
       <p class="scroll-cue">Scroll to walk the collection <span>&darr;</span></p>
     </div>
   </div>
-  <div id="fbPieces"><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/blush-poster.jpg" alt="Blush" loading="lazy"></div><div class="fb-spec"><p class="kicker">01 &middot; The Showroom</p><h2 class="name">Blush</h2><p class="vow">Worn every day. Seen only by the ones who look twice.</p><p class="facts">Pear white diamond · hidden pink-diamond halo<br>pear-eternity band · white metal</p><p class="piece-line">The pink hides under the girdle — visible only from the side.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/aurum-poster.jpg" alt="Aurum" loading="lazy"></div><div class="fb-spec"><p class="kicker">02 &middot; The Showroom</p><h2 class="name">Aurum</h2><p class="vow">Gold that catches the light before you do.</p><p class="facts">Hexagonal-cut centre stone · double halo<br>yellow gold</p><p class="piece-line">A double halo, set twice around one stone.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/myrtle-poster.jpg" alt="Myrtle" loading="lazy"></div><div class="fb-spec"><p class="kicker">03 &middot; The Showroom</p><h2 class="name">Myrtle</h2><p class="vow">For a love that keeps growing.</p><p class="facts">Marquise white diamond · leaf-wrapped<br>vine shank · yellow gold</p><p class="piece-line">The stone is held by leaves, not claws.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/sunburst-poster.jpg" alt="Sunburst" loading="lazy"></div><div class="fb-spec"><p class="kicker">04 &middot; The Showroom</p><h2 class="name">Sunburst</h2><p class="vow">The first light of the day, kept.</p><p class="facts">Marquise sunburst · white metal</p><p class="piece-line">Twelve marquise rays around one centre.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/gyre-poster.jpg" alt="Gyre" loading="lazy"></div><div class="fb-spec"><p class="kicker">05 &middot; The Showroom</p><h2 class="name">Gyre</h2><p class="vow">One circle. One stone. No beginning, no end.</p><p class="facts">Round brilliant · gold circle<br>yellow gold</p><p class="piece-line">One stone, held inside one unbroken circle.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/dawn-poster.jpg" alt="Dawn" loading="lazy"></div><div class="fb-spec"><p class="kicker">06 &middot; The Showroom</p><h2 class="name">Dawn</h2><p class="vow">The hour the light turns gold.</p><p class="facts">Marquise + round drops · rose gold<br>two tiers</p><p class="piece-line">Two tiers of drops, catching the first light.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article></div>
+  <div id="fbPieces"><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/blush-poster.jpg" alt="Blush" loading="lazy"></div><div class="fb-spec"><h2 class="name">Blush</h2><p class="vow">Worn every day. Seen only by the ones who look twice.</p><p class="facts">Pear white diamond · hidden pink-diamond halo<br>pear-eternity band · white metal</p><p class="piece-line">The pink hides under the girdle — visible only from the side.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/aurum-poster.jpg" alt="Aurum" loading="lazy"></div><div class="fb-spec"><h2 class="name">Aurum</h2><p class="vow">Gold that catches the light before you do.</p><p class="facts">Hexagonal-cut centre stone · double halo<br>yellow gold</p><p class="piece-line">A double halo, set twice around one stone.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/myrtle-poster.jpg" alt="Myrtle" loading="lazy"></div><div class="fb-spec"><h2 class="name">Myrtle</h2><p class="vow">For a love that keeps growing.</p><p class="facts">Marquise white diamond · leaf-wrapped<br>vine shank · yellow gold</p><p class="piece-line">The stone is held by leaves, not claws.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/sunburst-poster.jpg" alt="Sunburst" loading="lazy"></div><div class="fb-spec"><h2 class="name">Sunburst</h2><p class="vow">The first light of the day, kept.</p><p class="facts">Marquise sunburst · white metal</p><p class="piece-line">Twelve marquise rays around one centre.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece"><div class="fb-media"><img src="Jewelry/showroom/gyre-poster.jpg" alt="Gyre" loading="lazy"></div><div class="fb-spec"><h2 class="name">Gyre</h2><p class="vow">One circle. One stone. No beginning, no end.</p><p class="facts">Round brilliant · gold circle<br>yellow gold</p><p class="piece-line">One stone, held inside one unbroken circle.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article><article class="fb-piece flip"><div class="fb-media"><img src="Jewelry/showroom/dawn-poster.jpg" alt="Dawn" loading="lazy"></div><div class="fb-spec"><h2 class="name">Dawn</h2><p class="vow">The hour the light turns gold.</p><p class="facts">Marquise + round drops · rose gold<br>two tiers</p><p class="piece-line">Two tiers of drops, catching the first light.</p><a class="cta" href="https://calendly.com/rarityxcollective/new-meeting" target="_blank" rel="noopener" onclick="if(window.Calendly){event.preventDefault();Calendly.initPopupWidget({url:this.href});}">Book your consult</a></div></article></div>
   <div class="fb-bench">
     <p class="kicker">The Bench</p>
     <h2 class="bench-title">Every piece is made once.<br>By hand. In that order.</h2>
@@ -1845,7 +1859,7 @@ function buildFallback(){
     var side=i%2===0?'':' flip';
     html+='<article class="fb-piece'+side+'">'
       +'<div class="fb-media"><img src="'+p.poster+'" alt="'+p.name+'"></div>'
-      +'<div class="fb-spec"><p class="kicker">0'+p.n+' · The Showroom</p>'
+      +'<div class="fb-spec">'
       +'<h2 class="name">'+p.name+'</h2>'
       +'<p class="vow">'+p.vow+'</p>'
       +'<p class="facts">'+p.facts+'</p>'
