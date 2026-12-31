@@ -64,6 +64,7 @@
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="dns-prefetch" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://calendly.com">
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;1,6..96,300;1,6..96,400&family=Outfit:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" as="style" onload="this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;1,6..96,300;1,6..96,400&family=Outfit:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"></noscript>
 
@@ -1180,6 +1181,12 @@ body.mob-open{overflow:hidden;}
 #section-showroom #stage.ready .veil{opacity:0;pointer-events:none}
 #section-showroom #stage .veil img{width:54px;height:auto;opacity:.95;filter:drop-shadow(0 2px 10px rgba(0,0,0,.85))}
 #section-showroom #stage .veil p{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+#section-showroom #loopVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1c0510;
+  opacity:0;pointer-events:none;transition:opacity .45s ease}
+#section-showroom #loopVideo.on{opacity:1}
+#section-showroom #stage .edge-shade{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:linear-gradient(90deg,rgba(28,5,16,.88) 0%,rgba(28,5,16,.5) 12%,rgba(28,5,16,0) 26%)}
+#section-showroom.sr-dawn #stage .edge-shade{opacity:1}
 #section-showroom #stage .veil .bar{width:180px;height:2px;background:rgba(198,161,91,.3)}
 #section-showroom #stage .veil .bar i{display:block;height:100%;width:0%;background:var(--sr-gold);transition:width .3s ease}
 #section-showroom #stage .grade{position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -1228,7 +1235,7 @@ body.mob-open{overflow:hidden;}
 #section-showroom #walknav{position:fixed;left:0;right:0;bottom:0;z-index:4;
   display:flex;align-items:center;gap:8px;
   padding:10px clamp(12px,3vw,28px) calc(10px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(180deg,rgba(28,5,16,0),rgba(28,5,16,.82) 45%);
+  background:linear-gradient(180deg,rgba(28,5,16,.88) 0%,rgba(28,5,16,.96) 100%);
   transition:opacity .4s ease,visibility 0s linear .4s}
 #section-showroom #walknav.hidden{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility 0s linear .4s}
 #section-showroom #walknav button{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
@@ -1237,9 +1244,13 @@ body.mob-open{overflow:hidden;}
 #section-showroom #walknav button:hover:not(:disabled){border-color:var(--sr-gold)}
 #section-showroom #walknav button:disabled{opacity:.35;cursor:default}
 #section-showroom #walknav button[aria-current="true"]{background:var(--sr-gold);color:var(--sr-bg);border-color:var(--sr-gold)}
-#section-showroom #index{display:flex;gap:6px;flex:1;justify-content:center;min-width:0;overflow-x:auto;scrollbar-width:none}
+#section-showroom #index{display:flex;gap:8px;flex:1;justify-content:center;align-items:center;min-width:0;overflow-x:auto;scrollbar-width:none}
 #section-showroom #index::-webkit-scrollbar{display:none}
-#section-showroom #index button{padding:0 10px}
+#section-showroom #walknav #index button{flex:0 0 auto;width:9px;height:9px;min-height:0;padding:0;border-radius:50%;
+  border:1px solid var(--sr-champagne);background:transparent;cursor:pointer;
+  transition:width .35s ease,background-color .35s ease,border-color .35s ease,transform .35s ease}
+#section-showroom #walknav #index button[aria-current="true"]{width:26px;border-radius:999px;
+  background:var(--sr-gold);border-color:var(--sr-gold)}
 #section-showroom #progress{position:fixed;left:0;top:0;height:3px;width:0%;z-index:11;background:var(--sr-gold)}
 #section-showroom .section{position:relative;z-index:5;background:var(--sr-bg)}
 #section-showroom .section .wrap{max-width:1240px;margin:0 auto;padding:clamp(72px,11vh,128px) clamp(20px,6vw,88px)}
@@ -1291,7 +1302,6 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 #section-showroom .stop.right{align-items:flex-start;text-align:left}
 #section-showroom .beats li span{max-width:12em}
 #section-showroom #walknav button{padding:0 10px}
-#section-showroom #index button{padding:0 8px}
 }
 @media (max-width:520px){
 #section-showroom .fb-beats{grid-template-columns:minmax(0,1fr)}
@@ -1307,7 +1317,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 }
 /* ── Transplant additions ── */
 #section-showroom.sr-past-track #stage,#section-showroom.sr-past-track #overlays,#section-showroom.sr-past-track #walknav,#section-showroom.sr-past-track #progress{display:none}
-#section-showroom .stop.close{background:transparent;justify-content:flex-end;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+#section-showroom .stop.close{background:transparent;justify-content:flex-end;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 #section-showroom .stop.close .logo{display:none}
 #section-showroom .stop.close .close-line{font-size:clamp(24px,3.2vw,40px);margin-bottom:8px}
 #section-showroom .stop.close .close-note{margin-bottom:14px}
@@ -1424,7 +1434,9 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
   <section id="stage" aria-label="The Showroom walkthrough">
     <video id="walkVideo" preload="auto" muted playsinline
            poster="Jewelry/showroom/frames/f0001.jpg" src="Jewelry/showroom/showroom-v8.4-final-33s-1080p-web.mp4"></video>
+    <video id="loopVideo" preload="auto" muted playsinline aria-hidden="true"></video>
     <div class="grade"></div>
+    <div class="edge-shade" aria-hidden="true"></div>
 
     <!-- v3: no arch — the walk video is the whole presentation (see BUILD-NOTE.md). -->
 
@@ -1529,15 +1541,15 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
   <nav id="walknav" aria-label="Walkthrough">
     <button id="prevBtn" type="button">&larr; Prev</button>
     <div id="index" role="group" aria-label="Pieces">
-      <button type="button" data-goto="0" aria-label="Intro">00</button>
-      <button type="button" data-goto="1" aria-label="Blush">01</button>
-      <button type="button" data-goto="2" aria-label="Aurum">02</button>
-      <button type="button" data-goto="3" aria-label="Myrtle">03</button>
-      <button type="button" data-goto="4" aria-label="Sunburst">04</button>
-      <button type="button" data-goto="5" aria-label="The Gyre">05</button>
-      <button type="button" data-goto="6" aria-label="Dawn">06</button>
-      <button type="button" data-goto="7" aria-label="The Bench">Bench</button>
-      <button type="button" data-goto="8" aria-label="Close">Close</button>
+      <button type="button" data-goto="0" aria-label="Intro"></button>
+      <button type="button" data-goto="1" aria-label="Blush"></button>
+      <button type="button" data-goto="2" aria-label="Aurum"></button>
+      <button type="button" data-goto="3" aria-label="Myrtle"></button>
+      <button type="button" data-goto="4" aria-label="Sunburst"></button>
+      <button type="button" data-goto="5" aria-label="The Gyre"></button>
+      <button type="button" data-goto="6" aria-label="Dawn"></button>
+      <button type="button" data-goto="7" aria-label="The Bench"></button>
+      <button type="button" data-goto="8" aria-label="Close"></button>
     </div>
     <button id="nextBtn" type="button">Next &rarr;</button>
   </nav>
@@ -1730,6 +1742,27 @@ window.__showroom=state;
 window.__showroom.goTo=function(i){goToStop(i)};
 window.__showroom.fallback=function(){enterFallback('manual')};
 
+/* ---- Video modes + scroll snap (Dec 31: dots/snap/video pass) ----
+   VIDEO_MODE 'scrub' (primary): scroll scrubs the walk video; when the
+   user settles on a stop, the video keeps playing inside that stop's
+   hold window, so the piece is visibly moving at a fixed scroll
+   position. 'loop' (backup): while settled on a piece stop, a second
+   video element loops that piece's window over the walk video.
+   Switch at runtime via window.__showroom.setVideoMode('scrub'|'loop'). */
+var VIDEO_MODE='scrub';
+var DWELL_MS=450, DWELL_HALF=0.9, LOOP_HALF=1.5, SNAP_LOCK_MS=1350;
+var dwell=false, dwellWin=[0,0], loopWin=[-1,-1], lastScrollY=-1, lastScrollAt=0, snapLockUntil=0;
+var loopVideo=null;
+function loopWindow(i){var t=STOP_TIME[i];return [Math.max(0,t-LOOP_HALF),Math.min(DUR-0.3,t+LOOP_HALF)]}
+window.__showroom.setVideoMode=function(m){
+  if(m!=='scrub'&&m!=='loop')return;
+  VIDEO_MODE=m; dwell=false; loopWin=[-1,-1]; state.seekPendingSince=null;
+  try{video.pause()}catch(e){}
+  if(loopVideo){try{loopVideo.pause()}catch(e){} loopVideo.classList.remove('on')}
+  state.videoMode=m; log('video mode',m);
+};
+window.__showroom.getVideoMode=function(){return VIDEO_MODE};
+
 function stopFromTime(t){
   for(var i=0;i<BOUNDS.length-1;i++){if(t>=BOUNDS[i]&&t<BOUNDS[i+1])return i}
   return 8;
@@ -1775,6 +1808,9 @@ function applyStop(idx){
   }else{
     if(idx===0)document.documentElement.style.setProperty('--sr-accent','#c6a15b');
   }
+  /* Dawn stop: dim the corridor's left edge, where a bench-picture
+     slides half out of frame at the window edges. */
+  document.getElementById('section-showroom').classList.toggle('sr-dawn',idx===6);
 }
 
 /* ---- Scrub loop (v1-proven: setInterval, NOT rAF / rvfc) ---- */
@@ -1782,6 +1818,9 @@ var targetTime=0,easedTime=0,seeking=false,seekIssuedAt=0,stallReissued=false;
 var startTime=performance.now(),firstPainted=false;
 function tick(){
   if(document.body.classList.contains('fallback'))return;
+  var now=performance.now();
+  if(scrollY!==lastScrollY){lastScrollY=scrollY;lastScrollAt=now}
+  var settled=(now-lastScrollAt>DWELL_MS);
   var p=scrollFraction();
   targetTime=scrollToTime(p);
   /* never seek into the last 0.3 s — Chrome clamps the final seek to
@@ -1789,15 +1828,59 @@ function tick(){
      re-issues (probe 2026-12-25: seek to 39.75 landed at 39.65) */
   targetTime=Math.min(targetTime,DUR-0.3);
   state.targetTime=targetTime; state.videoTime=video.currentTime;
-  state.eased=easedTime; state.seeking=seeking;
+  state.eased=easedTime; state.seeking=seeking; state.settled=settled; state.videoMode=VIDEO_MODE;
   /* progress + nav chrome */
   progress.style.width=(p*100).toFixed(2)+'%';
   var pastTrack=scrollY>track.offsetTop+track.offsetHeight-innerHeight+8;
   walknav.classList.toggle('hidden',pastTrack);
   document.getElementById('section-showroom').classList.toggle('sr-past-track',pastTrack);
-  /* eased video time, seek throttled, re-issued on 'seeked' if lagging */
+  var idx=stopFromTime(targetTime);
+  /* ---- dwell-play (primary 'scrub' mode): settled on a stop -> the
+     walk video keeps playing inside the stop's hold window, so the
+     piece is visibly moving at a fixed scroll position. Scrolling
+     pauses it and the scrub takes over again. */
+  if(VIDEO_MODE==='scrub'&&settled&&!pastTrack&&video.readyState>=2){
+    if(!dwell){
+      dwell=true; state.seekPendingSince=null;
+      var t=STOP_TIME[idx];
+      dwellWin=[Math.max(0,t-DWELL_HALF),Math.min(DUR-0.3,t+DWELL_HALF)];
+      if(video.currentTime<dwellWin[0]||video.currentTime>dwellWin[1]){
+        seeking=true;seekIssuedAt=now;state.lastSeekIssuedAt=now;
+        try{video.currentTime=dwellWin[0]}catch(e){state.errors.push('dwell-seek:'+e.message);seeking=false}
+      }
+      var pr=video.play(); if(pr&&pr.catch)pr.catch(function(){});
+    }else if(video.currentTime>=dwellWin[1]){
+      try{video.currentTime=dwellWin[0]}catch(e){}
+    }
+  }else if(dwell){
+    dwell=false;
+    try{video.pause()}catch(e){}
+  }
+  /* ---- loop mode (backup): settled on a piece stop -> loopVideo
+     crossfades in over the walk video, looping that piece's window
+     (same file, JS window — no new assets, no re-encode). Scrolling
+     fades it out and the walk video scrubs as normal. */
+  if(VIDEO_MODE==='loop'){
+    if(!loopVideo){loopVideo=document.getElementById('loopVideo');if(loopVideo&&!loopVideo.src)loopVideo.src=video.currentSrc||video.src}
+    if(settled&&!pastTrack&&idx>=1&&idx<=6&&loopVideo){
+      var w=loopWindow(idx);
+      if(loopWin[0]!==w[0]||loopWin[1]!==w[1]||!loopVideo.classList.contains('on')){
+        loopWin=w;
+        if(loopVideo.currentTime<w[0]||loopVideo.currentTime>w[1]){try{loopVideo.currentTime=w[0]}catch(e){}}
+        loopVideo.classList.add('on');
+        var pr2=loopVideo.play(); if(pr2&&pr2.catch)pr2.catch(function(){});
+      }else if(loopVideo.currentTime>=w[1]){
+        try{loopVideo.currentTime=w[0]}catch(e){}
+      }
+    }else if(loopVideo&&loopVideo.classList.contains('on')){
+      loopWin=[-1,-1]; loopVideo.classList.remove('on');
+      try{loopVideo.pause()}catch(e){}
+    }
+  }
+  /* eased video time, seek throttled, re-issued on 'seeked' if lagging.
+     Skipped while dwelling: the video is playing, not scrubbing. */
   easedTime+=(targetTime-easedTime)*0.22;
-  if(video.readyState>=2){
+  if(!dwell&&video.readyState>=2){
     var gap=Math.abs(easedTime-video.currentTime);
     if(!seeking&&gap>0.10){
       seeking=true;seekIssuedAt=performance.now(); state.lastSeekIssuedAt=performance.now();
@@ -1808,12 +1891,13 @@ function tick(){
     }
     if(state.ready&&Math.abs(video.currentTime-targetTime)<0.35)firstPainted=true;
   }
-  applyStop(stopFromTime(targetTime));
+  applyStop(idx);
   /* v3: no arch, no Aurum clip — the walk video carries all six pieces. */
 }
 video.addEventListener('seeked',function(){
   seeking=false;
   state.lastSeekedAt=performance.now(); state.seekPendingSince=null;
+  if(dwell)return; /* dwell-play owns the playhead while settled */
   if(Math.abs(easedTime-video.currentTime)>0.10){
     /* dropped final seek — re-issue (v1 lesson) */
     seeking=true;seekIssuedAt=performance.now(); state.lastSeekIssuedAt=performance.now();
@@ -1882,6 +1966,35 @@ document.addEventListener('keydown',function(e){
   if(e.key==='ArrowDown'||e.key==='ArrowRight'){goToStop(state.currentStop+1)}
   if(e.key==='ArrowUp'||e.key==='ArrowLeft'){goToStop(state.currentStop-1)}
 });
+/* ---- Scroll snap (Dec 31): one wheel gesture = one stop, every time.
+   Lenis smooth-scrolls the 1200vh track, so a wheel notch otherwise
+   moves a fraction of a stop and a fast flick can skip one entirely.
+   Capture-phase: runs before Lenis's wheel handler; preventDefault +
+   stopImmediatePropagation keep Lenis from adding its own scroll on
+   top of the snap. While a snap is animating (1.35s lock) extra wheel
+   input is swallowed, never queued. At the ends (stop 0 up / stop 8
+   down) the event passes through natively so the user can leave the
+   walkthrough for the bench story / consult. */
+function trackActive(){
+  if(document.body.classList.contains('fallback'))return false;
+  if(document.getElementById('section-showroom').classList.contains('sr-past-track'))return false;
+  return scrollY<=maxScroll()+2;
+}
+window.addEventListener('wheel',function(e){
+  if(!trackActive())return;
+  var d=e.deltaY;
+  if(Math.abs(d)<5)return; /* trackpad jitter */
+  var now=performance.now();
+  if(now<snapLockUntil){e.preventDefault();if(e.stopImmediatePropagation)e.stopImmediatePropagation();return}
+  var cur=state.currentStop;
+  if(cur<0)cur=stopFromTime(scrollToTime(scrollFraction()));
+  var next=cur+(d>0?1:-1);
+  if(next<0||next>8)return; /* boundary: let native scroll carry past the track */
+  e.preventDefault();
+  if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+  snapLockUntil=now+SNAP_LOCK_MS;
+  goToStop(next);
+},{capture:true,passive:false});
 document.getElementById('benchMore').addEventListener('click',function(e){e.preventDefault();
   document.getElementById('bench-story').scrollIntoView({behavior:'smooth'})});
 addEventListener('scroll',function(){tick()},{passive:true});
@@ -3108,6 +3221,10 @@ if(FORCE_FALLBACK||REDUCED){
       requestAnimationFrame(driveLenis);
     }
   } catch(e) { /* Lenis CDN may not be available */ lenis = undefined; }
+  /* Showroom goToStop drives its jumps through window.lenis — expose it
+     (was a local only, so goToStop fell back to native smooth scroll and
+     Lenis fought it: NEXT clicks sometimes never landed). */
+  if (lenis) window.lenis = lenis;
 
   // ── 2. GRID INTRO REVEAL ────────────────────────────────
   var cells = Array.from(document.querySelectorAll('.grid-cell'));
