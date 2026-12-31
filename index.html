@@ -1743,12 +1743,14 @@ window.__showroom.goTo=function(i){goToStop(i)};
 window.__showroom.fallback=function(){enterFallback('manual')};
 
 /* ---- Video modes + scroll snap (Dec 31: dots/snap/video pass) ----
-   VIDEO_MODE 'scrub' (primary): scroll scrubs the walk video; when the
-   user settles on a stop, the video keeps playing inside that stop's
-   hold window, so the piece is visibly moving at a fixed scroll
-   position. 'loop' (backup): while settled on a piece stop, a second
-   video element loops that piece's window over the walk video.
-   Switch at runtime via window.__showroom.setVideoMode('scrub'|'loop'). */
+   REST (Dec 31 fix): at a fixed scroll position the video is PAUSED
+   at the exact hold frame — the scene and the piece are both still.
+   The dwell-play and the loop backup were REMOVED because the piece
+   has no motion of its own in the walk video (measured: the whole
+   frame drifts together; any loop moves the camera and jumps at the
+   seam). Scrolling still scrubs the walkthrough. The mode switch
+   (?video=loop / setVideoMode) still exists but both modes rest
+   still. See the rest block in tick() for the measurement. */
 var VIDEO_MODE='scrub';
 var DWELL_MS=450, DWELL_HALF=0.9, LOOP_HALF=1.5, SNAP_LOCK_MS=1350;
 var dwell=false, dwellWin=[0,0], loopWin=[-1,-1], lastScrollY=-1, lastScrollAt=0, snapLockUntil=0;
@@ -1841,50 +1843,42 @@ function tick(){
   walknav.classList.toggle('hidden',pastTrack);
   document.getElementById('section-showroom').classList.toggle('sr-past-track',pastTrack);
   var idx=stopFromTime(targetTime);
-  /* ---- dwell-play (primary 'scrub' mode): settled on a stop -> the
-     walk video keeps playing inside the stop's hold window, so the
-     piece is visibly moving at a fixed scroll position. Scrolling
-     pauses it and the scrub takes over again. */
-  if(VIDEO_MODE==='scrub'&&settled&&!pastTrack&&video.readyState>=2){
+  /* ---- rest (Dec 31 fix): settled on a stop -> the video is PAUSED
+     at the exact hold frame. Nothing moves at rest.
+     WHY the dwell-play / loop are gone: measured Dec 31, the piece
+     has NO motion of its own in the walk video. It is a static
+     render; the only motion is the camera drifting through the
+     corridor (hold-centre frame diff, 0.1s steps: piece ~4-11,
+     scene ~9-14 — the whole frame drifts together). A crop-loop of
+     the piece region was measured too: seam 18-44 and the piece
+     centroid travels up to 30px (half-res) inside a 1s window, so
+     ANY loop of this footage moves the camera and jumps at the seam
+     — the "jumping and bouncing" seen live. There is no separable
+     "inside video" to loop. The honest rest is a still hold frame.
+     A looping piece needs a re-render with the camera locked and
+     the piece itself animated, or separate per-piece videos.
+     Scrolling still scrubs the walkthrough. */
+  if(settled&&!pastTrack&&video.readyState>=2){
     if(!dwell){
       dwell=true; state.seekPendingSince=null;
       var t=STOP_TIME[idx];
-      dwellWin=[Math.max(0,t-DWELL_HALF),Math.min(DUR-0.3,t+DWELL_HALF)];
-      if(video.currentTime<dwellWin[0]||video.currentTime>dwellWin[1]){
+      if(Math.abs(video.currentTime-t)>0.05){
         seeking=true;seekIssuedAt=now;state.lastSeekIssuedAt=now;
-        try{video.currentTime=dwellWin[0]}catch(e){state.errors.push('dwell-seek:'+e.message);seeking=false}
+        try{video.currentTime=t}catch(e){state.errors.push('rest-seek:'+e.message);seeking=false}
       }
-      var pr=video.play(); if(pr&&pr.catch)pr.catch(function(){});
-    }else if(video.currentTime>=dwellWin[1]){
-      try{video.currentTime=dwellWin[0]}catch(e){}
     }
+    if(!video.paused){try{video.pause()}catch(e){}}
   }else if(dwell){
     dwell=false;
-    try{video.pause()}catch(e){}
   }
-  /* ---- loop mode (backup): settled on a piece stop -> loopVideo
-     crossfades in over the walk video, looping that piece's window
-     (same file, JS window — no new assets, no re-encode). Scrolling
-     fades it out and the walk video scrubs as normal. */
-  if(VIDEO_MODE==='loop'){
-    if(!loopVideo){loopVideo=document.getElementById('loopVideo');if(loopVideo&&!loopVideo.src)loopVideo.src=video.currentSrc||video.src}
-    if(settled&&!pastTrack&&idx>=1&&idx<=6&&loopVideo){
-      var w=loopWindow(idx);
-      if(loopWin[0]!==w[0]||loopWin[1]!==w[1]||!loopVideo.classList.contains('on')){
-        loopWin=w;
-        if(loopVideo.currentTime<w[0]||loopVideo.currentTime>w[1]){try{loopVideo.currentTime=w[0]}catch(e){}}
-        loopVideo.classList.add('on');
-        var pr2=loopVideo.play(); if(pr2&&pr2.catch)pr2.catch(function(){});
-      }else if(loopVideo.currentTime>=w[1]){
-        try{loopVideo.currentTime=w[0]}catch(e){}
-      }
-    }else if(loopVideo&&loopVideo.classList.contains('on')){
-      loopWin=[-1,-1]; loopVideo.classList.remove('on');
-      try{loopVideo.pause()}catch(e){}
-    }
-  }
+  /* ---- loop mode (backup): retired Dec 31 — same still rest as
+     scrub. loopVideo is never played: it loops the same walk
+     footage, so it moves the whole scene and jumps at the seam,
+     exactly the defect above. The mode switch (?video=loop, console
+     setVideoMode) still exists and still sets VIDEO_MODE, but the
+     rest behaviour is a still hold frame in both modes. */
   /* eased video time, seek throttled, re-issued on 'seeked' if lagging.
-     Skipped while dwelling: the video is playing, not scrubbing. */
+     Skipped while resting: the video is paused at the hold frame. */
   easedTime+=(targetTime-easedTime)*0.22;
   if(!dwell&&video.readyState>=2){
     var gap=Math.abs(easedTime-video.currentTime);
@@ -1903,7 +1897,7 @@ function tick(){
 video.addEventListener('seeked',function(){
   seeking=false;
   state.lastSeekedAt=performance.now(); state.seekPendingSince=null;
-  if(dwell)return; /* dwell-play owns the playhead while settled */
+  if(dwell)return; /* resting at the hold frame; the rest block owns the playhead while settled */
   if(Math.abs(easedTime-video.currentTime)>0.10){
     /* dropped final seek — re-issue (v1 lesson) */
     seeking=true;seekIssuedAt=performance.now(); state.lastSeekIssuedAt=performance.now();
