@@ -1198,26 +1198,40 @@ body.mob-open{overflow:hidden;}
   opacity:0;visibility:hidden;transform:translateY(18px);
   transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 #section-showroom .stop.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
-#section-showroom .stop.left{align-items:flex-start;text-align:left;
-  background:linear-gradient(90deg,rgba(28,5,16,.72) 0%,rgba(28,5,16,.45) 42%,transparent 62%)}
-#section-showroom .stop.right{align-items:flex-end;text-align:right;
-  background:linear-gradient(270deg,rgba(28,5,16,.72) 0%,rgba(28,5,16,.45) 42%,transparent 62%)}
-#section-showroom .stop.center{align-items:center;text-align:center;justify-content:center;padding-bottom:calc(140px + env(safe-area-inset-bottom,0px));
-  background:radial-gradient(62% 58% at 50% 52%,rgba(28,5,16,.72) 0%,rgba(28,5,16,.30) 60%,transparent 78%)}
-/* Pedestal video (Dec 31): each piece's own isolated looping video inside its
-   arch. The walkthrough scene stays still at rest (08e62de rest-seek/pause);
-   the pedestal video loops constantly (muted/loop/autoplay) and is independent
-   of scroll — it is the piece's own video, not the walkthrough. Text stays
-   above the video so it remains readable where they overlap. */
-#section-showroom .stop .sr-piece{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
-  height:min(52vh,560px);aspect-ratio:9/16;width:auto;max-width:86vw;
-  object-fit:cover;border:1px solid rgba(198,161,91,.7);border-radius:6px;
-  box-shadow:0 24px 80px rgba(0,0,0,.65);background:#1c0510;pointer-events:none;z-index:1}
-#section-showroom .stop .kicker,#section-showroom .stop .name,#section-showroom .stop .vow,
-#section-showroom .stop .facts,#section-showroom .stop .piece-line,#section-showroom .stop .cta{position:relative;z-index:2}
-@media (max-width:768px){
-  #section-showroom .stop .sr-piece{top:38%;height:min(38vh,340px)}
-}
+#section-showroom .stop.left{align-items:flex-start;text-align:left}
+#section-showroom .stop.right{align-items:flex-end;text-align:right}
+#section-showroom .stop.center{align-items:center;text-align:center;justify-content:center;padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+/* Scrim (Dec 31): the directional gradients moved off the .stop background
+   onto a ::before layer ABOVE the full-bleed pedestal video (z-index 1) and
+   BELOW the text (z-index 2), so the text stays legible over the video.
+   A bottom gradient darkens the text zone on left/right stops. */
+#section-showroom .stop::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+#section-showroom .stop.left::before{background:
+  linear-gradient(0deg,rgba(28,5,16,.75) 0%,rgba(28,5,16,.40) 30%,transparent 52%),
+  linear-gradient(90deg,rgba(28,5,16,.72) 0%,rgba(28,5,16,.45) 42%,transparent 62%)}
+#section-showroom .stop.right::before{background:
+  linear-gradient(0deg,rgba(28,5,16,.75) 0%,rgba(28,5,16,.40) 30%,transparent 52%),
+  linear-gradient(270deg,rgba(28,5,16,.72) 0%,rgba(28,5,16,.45) 42%,transparent 62%)}
+#section-showroom .stop.center::before{background:radial-gradient(62% 58% at 50% 52%,rgba(28,5,16,.72) 0%,rgba(28,5,16,.30) 60%,transparent 78%)}
+/* Pedestal video (Dec 31): each piece's own isolated looping video IS the
+   pedestal — full-bleed, edge to edge, filling the whole stop. The
+   walkthrough scene stays still at rest (08e62de rest-seek/pause); the
+   pedestal video loops constantly (muted/loop/autoplay) and is independent
+   of scroll. object-fit:cover fills without distorting the piece (crops
+   overflow, never squashes). Per-video object-position keeps each piece
+   visible above the text on wide screens — the pieces sit at different
+   heights in their own footage (Blush/Aurum/Myrtle upper third,
+   Sunburst/Gyre/Dawn lower two-thirds). The video frame never moves; only
+   the video content plays inside it. */
+#section-showroom .stop .sr-piece{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;background:#1c0510;pointer-events:none;z-index:0}
+#section-showroom .stop .sr-piece[src$="blush.mp4"]{object-position:50% 30%}
+#section-showroom .stop .sr-piece[src$="aurum.mp4"]{object-position:50% 37%}
+#section-showroom .stop .sr-piece[src$="myrtle.mp4"]{object-position:50% 37%}
+#section-showroom .stop .sr-piece[src$="sunburst.mp4"]{object-position:50% 85%}
+#section-showroom .stop .sr-piece[src$="gyre.mp4"]{object-position:50% 85%}
+#section-showroom .stop .sr-piece[src$="dawn.mp4"]{object-position:50% 95%}
+#section-showroom .stop>*{position:relative;z-index:2}
 #section-showroom .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0 0 14px;text-shadow:0 1px 12px rgba(0,0,0,.75)}
 #section-showroom .stop.center .kicker, #section-showroom .stop.center .hero-line, #section-showroom .stop.center .scroll-cue, #section-showroom .stop.center .credit, #section-showroom .stop.center .close-note{text-shadow:0 1px 12px rgba(0,0,0,.8)}
 #section-showroom .name{font-family:var(--serif);font-weight:400;font-size:clamp(56px,10vw,148px);line-height:.95;
