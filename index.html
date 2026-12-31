@@ -1290,6 +1290,28 @@ body.mob-open{overflow:hidden;}
      showing around it — not the panel cropping the piece. Dawn's v2 video
      fits fully, so Dawn needs no scale. Rings untouched. */
   #section-showroom .stop .sr-piece[src*="gyre.mp4"]{transform:translateX(-50%) scale(.92)}
+  /* Aurum reframe (Dec 31, QA 14:55): the Aurum video is a continuous
+     push-in, not just a rotation. Re-measured dense (all 240 frames, white-
+     diamond mask + low-threshold check): TRUE union top 286, bottom 1103,
+     left 0, right 719 — the ring spans the FULL 720px frame width from
+     ~f114 (4.75s) to the end of the loop, its halo sliced at BOTH side
+     edges of the source frame. The earlier "288-1103" vertical figure is
+     confirmed (top 286-288, bottom 1103); what it missed was the
+     horizontal: the ring is wider than the frame. Vertical FITS the cover
+     window 252-1173 (34px top, 70px bottom) — the QA's "top cut at 0-5px"
+     is not in the frames at 1920x959; the min top margin is 34px. The
+     horizontal cut is IN THE SOURCE (the zoom pushes the ring past the
+     frame edges), so no CSS can reveal the ring's sides — they are not in
+     the video. A transform scale cannot change the cover crop (it only
+     shrinks the rendered video), so it cannot restore the sides either;
+     what it does, Gyre-style, is pull the video inside the panel (~102px
+     burgundy each side at .85) so the side cut reads as the video's own
+     close-up framing rather than the panel cropping the piece. .85 (vs
+     Gyre .92) because the cut is bilateral and covers >50% of the loop.
+     HONEST LIMIT: the halo's sides remain cut at the video's edges; the
+     only true fix is a re-framed Aurum video (ring inside the frame),
+     which is not a CSS job. */
+  #section-showroom .stop .sr-piece[src*="aurum.mp4"]{transform:translateX(-50%) scale(.85)}
 }
 #section-showroom .stop>*{position:relative;z-index:2}
 #section-showroom .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0 0 14px;text-shadow:0 1px 12px rgba(0,0,0,.75)}
