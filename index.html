@@ -1241,6 +1241,15 @@ body.mob-open{overflow:hidden;}
   #section-showroom .stop .sr-piece{inset:auto;top:0;left:50%;transform:translateX(-50%);
     width:auto;height:calc(100% - 64px);aspect-ratio:9/16;
     object-fit:contain;z-index:2}
+  /* Dawn + Gyre reframe (Dec 31): the source videos push past the frame —
+     Dawn's outer drops are cut at the sides at max zoom (true width ~784px
+     in a 720px frame; scale .88 verified by frame simulation), Gyre's chain
+     is cut at the top in every frame. A slight scale pulls the video inside
+     the panel so the cut reads as the video's own close-up framing, with the
+     burgundy corridor showing around it — not the panel cropping the piece.
+     Rings untouched. */
+  #section-showroom .stop .sr-piece[src*="dawn.mp4"]{transform:translateX(-50%) scale(.88)}
+  #section-showroom .stop .sr-piece[src*="gyre.mp4"]{transform:translateX(-50%) scale(.92)}
 }
 #section-showroom .stop>*{position:relative;z-index:2}
 #section-showroom .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0 0 14px;text-shadow:0 1px 12px rgba(0,0,0,.75)}
