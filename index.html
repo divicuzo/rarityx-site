@@ -1763,6 +1763,12 @@ window.__showroom.setVideoMode=function(m){
 };
 window.__showroom.getVideoMode=function(){return VIDEO_MODE};
 
+/* URL switch (Dec 31): ?video=loop / ?video=scrub loads that mode on
+   start, so the loop backup is verifiable without a DevTools console.
+   Anything else (or absent) keeps the default 'scrub'. */
+var _vm=q.get('video');
+if(_vm==='loop'||_vm==='scrub')window.__showroom.setVideoMode(_vm);
+
 function stopFromTime(t){
   for(var i=0;i<BOUNDS.length-1;i++){if(t>=BOUNDS[i]&&t<BOUNDS[i+1])return i}
   return 8;
