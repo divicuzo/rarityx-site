@@ -1265,8 +1265,12 @@ body.mob-open{overflow:hidden;}
   /* 2026-12-31 (QA, container rule): the panel background is transparent so
      the Dawn/Gyre scale gaps read as the burgundy corridor — the container
      stays the pedestal, never a dark box sitting inside it. */
-  /* Dawn + Gyre v2 videos (Dec 31) fit fully inside the panel — full necklace
-     with margin at all times — so no scale is needed. Rings untouched. */
+  /* Gyre reframe (Dec 31): the old Gyre video's chain is cut at the top in
+     every frame. A slight scale pulls the video inside the panel so the cut
+     reads as the video's own close-up framing, with the burgundy corridor
+     showing around it — not the panel cropping the piece. Dawn's v2 video
+     fits fully, so Dawn needs no scale. Rings untouched. */
+  #section-showroom .stop .sr-piece[src*="gyre.mp4"]{transform:translateX(-50%) scale(.92)}
 }
 #section-showroom .stop>*{position:relative;z-index:2}
 #section-showroom .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0 0 14px;text-shadow:0 1px 12px rgba(0,0,0,.75)}
