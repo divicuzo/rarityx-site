@@ -1214,23 +1214,34 @@ body.mob-open{overflow:hidden;}
   linear-gradient(270deg,rgba(28,5,16,.72) 0%,rgba(28,5,16,.45) 42%,transparent 62%)}
 #section-showroom .stop.center::before{background:radial-gradient(62% 58% at 50% 52%,rgba(28,5,16,.72) 0%,rgba(28,5,16,.30) 60%,transparent 78%)}
 /* Pedestal video (Dec 31): each piece's own isolated looping video IS the
-   pedestal — full-bleed, edge to edge, filling the whole stop. The
-   walkthrough scene stays still at rest (08e62de rest-seek/pause); the
-   pedestal video loops constantly (muted/loop/autoplay) and is independent
-   of scroll. object-fit:cover fills without distorting the piece (crops
-   overflow, never squashes). Per-video object-position keeps each piece
-   visible above the text on wide screens — the pieces sit at different
-   heights in their own footage (Blush/Aurum/Myrtle upper third,
-   Sunburst/Gyre/Dawn lower two-thirds). The video frame never moves; only
-   the video content plays inside it. */
+   pedestal. The walkthrough scene stays still at rest (08e62de rest-seek/
+   pause); the pedestal video loops constantly (muted/loop/autoplay) and is
+   independent of scroll. The video frame never moves; only the video
+   content plays inside it.
+   FRAMING (measured Dec 31): the videos are 720x1280 portrait (9:16) and
+   the piece's vertical union over its loop spans 61-100% of the frame
+   height (Aurum 99%, Dawn 100%, Myrtle/Gyre 85%, Blush 61%, Sunburst 42%;
+   a single frame's piece alone spans up to 94%). object-fit:cover on a
+   1920x959 landscape viewport shows only ~28% of a portrait video's
+   height, so the piece drifts out of the visible slice and no static
+   object-position can track it; no crop window can contain the piece.
+   The fix is to show the ENTIRE video frame: on wide viewports the video
+   is a full-height portrait panel at its own 9:16 aspect (height =
+   viewport minus the walk nav, width follows), centred, so the piece is
+   fully visible and stays in frame through the whole loop. The paused
+   walkthrough corridor (burgundy, gold arch) shows through on the sides,
+   so the panel reads as the pedestal in the hall. The panel sits above
+   the text scrim (z-index 2) so the piece is never dimmed; the text keeps
+   its text-shadow and sits above the video in DOM order. On narrow/
+   portrait screens the video stays full-bleed cover, where the viewport
+   aspect is close to the video and the full height is visible. */
 #section-showroom .stop .sr-piece{position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:center;background:#1c0510;pointer-events:none;z-index:0}
-#section-showroom .stop .sr-piece[src$="blush.mp4"]{object-position:50% 30%}
-#section-showroom .stop .sr-piece[src$="aurum.mp4"]{object-position:50% 37%}
-#section-showroom .stop .sr-piece[src$="myrtle.mp4"]{object-position:50% 37%}
-#section-showroom .stop .sr-piece[src$="sunburst.mp4"]{object-position:50% 85%}
-#section-showroom .stop .sr-piece[src$="gyre.mp4"]{object-position:50% 85%}
-#section-showroom .stop .sr-piece[src$="dawn.mp4"]{object-position:50% 95%}
+@media (min-aspect-ratio: 9/16){
+  #section-showroom .stop .sr-piece{inset:auto;top:0;left:50%;transform:translateX(-50%);
+    width:auto;height:calc(100% - 64px);aspect-ratio:9/16;
+    object-fit:contain;z-index:2}
+}
 #section-showroom .stop>*{position:relative;z-index:2}
 #section-showroom .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0 0 14px;text-shadow:0 1px 12px rgba(0,0,0,.75)}
 #section-showroom .stop.center .kicker, #section-showroom .stop.center .hero-line, #section-showroom .stop.center .scroll-cue, #section-showroom .stop.center .credit, #section-showroom .stop.center .close-note{text-shadow:0 1px 12px rgba(0,0,0,.8)}
