@@ -1423,86 +1423,104 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 #section-showroom .beats li span{max-width:12em}
 #section-showroom #walknav button{padding:0 10px}
 }
-/* ── Mobile presentation (Dec 31, owner's call — "total layout failure") ──
-   DIAGNOSIS (read from the code): the mobile walkthrough was the desktop
-   mechanism shrunk onto a phone, and it fails on iOS Safari in three
-   independent ways.
-   (1) NO ANIMATION — the "animation" is scroll-scrubbing: tick() (33ms)
-       sets walkVideo.currentTime to an eased scroll target. On iOS the
-       hardware decoder cannot seek a 13.7MB 1080p file at 33ms cadence,
-       so the corridor never moves; at rest the video is a still hold
-       frame BY DESIGN (Dec 31 rest fix). The piece videos rely solely
-       on the `autoplay` attribute — iOS blocks autoplay for videos that
-       are visibility:hidden at load and in Low Power Mode, and nothing
-       ever retries .play(). So on a real iPhone nothing moves.
-   (2) WEIRD TEXTS ALL ABOVE — the mobile rule stacked the text at the
-       TOP (justify-content:flex-start) and pushed the video LAST
-       (order:99) as a flex item with height:auto + flex:1 1 auto, an
-       intrinsic 9:16 sizing iOS Safari's flexbox does not shrink
-       reliably; the text sat over the walk video with NO scrim
-       (::before display:none on mobile), so it was unreadable, and the
-       video could collapse/overflow. The fixed-overlay + 1200vh track
-       + Lenis pattern is a desktop mechanism; on iOS (URL-bar resize,
-       svh/vh churn, fixed-position quirks) it is fragile.
-   (3) The walk video (13.7MB) is pure cost on mobile: it can never
-       scrub on iOS, so it is hidden and never downloaded.
-   FIX — mobile is now a SIMPLE STACKED PRESENTATION (desktop untouched):
-   the walk machinery (#stage, #track, #walknav, #progress) is hidden;
-   #overlays becomes a normal in-flow container and every .stop a normal
-   in-flow section: VIDEO FIRST (full phone width, 9:16, contain — the
-   whole piece visible, never cropped, never stretched), text below it
-   on solid burgundy. The JS (enterMobile) skips the scrub loop + stall
-   watchdog on mobile and plays each piece video via IntersectionObserver
-   when its stop scrolls into view (the iOS-friendly retry the bare
-   autoplay attribute lacks). Desktop walkthrough, Gyre .92 / Aurum .85
-   scales, Bench-gap fix and numbered kickers (still 0) are untouched. */
+/* ── Mobile walkthrough (Dec 31, owner's call — "recreate the scroll
+   animation like the webpage, 1/1") ──
+   The stacked presentation (f0de216, "total layout failure") is
+   REPLACED: mobile now runs the SAME scroll-driven walkthrough as
+   desktop — fixed stage (walk video), 1200vh track, fixed overlays,
+   walk nav, progress bar — 1:1 in structure (same stops, same order,
+   same text, same piece videos). Only the sizing and the iOS
+   technical adaptations differ.
+   WHY IT WORKS NOW (the three failures, fixed):
+   (1) WALK-VIDEO SCRUB — the original 1080p walk video has a ~10.4s
+       GOP (5 keyframes in 33s), so any seek decoded up to 250 frames
+       of 1080p and iOS could not scrub it at 33ms cadence. Mobile
+       now serves a re-encode of the SAME 33s walk (same duration,
+       same fps, same timing — KNOTS/STOP_TIME align exactly):
+       720p, ~1.0 Mbps, ~4.0MB, GOP 12 frames (0.5s, 66 keyframes).
+       Worst-case seek decode drops ~47x (250x1080p frames -> 12x720p
+       frames). Scrub seeks use Safari's fastSeek() (lands on the
+       nearest keyframe) with a 0.30s "close enough" threshold (see
+       SEEK_GAP in the JS); rest seeks use precise currentTime to the
+       exact hold frame. Chosen via <source media> in the HTML, so
+       the browser downloads only the version it needs.
+   (2) PIECE VIDEOS — iOS does not re-trigger autoplay when a hidden
+       video becomes visible, so the active stop's piece video is
+       played explicitly in applyStop() (with a retry + a canplay
+       listener). All six pieces are real <video> elements in the
+       walkthrough and they play as their stop comes into view.
+   (3) LAYOUT — the old mobile rule stacked text at the top with NO
+       scrim (unreadable) and pushed the video last. Here the panel
+       sits at the top (centred, sized by min() so the 9:16 video
+       leaves room for the text below it — no overlap, so the text
+       never hides the piece's bottom), the text sits at the bottom
+       over the walk video WITH the scrim on (a uniform bottom
+       gradient, readable on every stop), and the header is SOLID
+       (the translucent + backdrop-blur header let page text bleed
+       through while scrolling on iOS — seen live Dec 31).
+   Desktop walkthrough, Gyre .92 / Aurum .85 scales, Bench-gap fix
+   and numbered kickers (still 0) are untouched. */
 @media (max-width:768px){
-  /* Walk machinery off: no fixed stage, no 1200vh scroll driver, no
-     walk nav / progress bar. The page scrolls normally. */
-  #section-showroom #stage,
-  #section-showroom #track,
-  #section-showroom #walknav,
-  #section-showroom #progress{display:none}
-  /* Overlays become a normal in-flow container. */
-  #section-showroom #overlays{position:relative;inset:auto;z-index:1;
-    pointer-events:auto}
-  /* Every stop is a normal in-flow section, always visible. The
-     #overlays .stop selector (2 IDs) outranks .stop.center/.stop.close/
-     .stop.right, so one rule overrides all of them. */
-  #section-showroom #overlays .stop{
-    position:relative;inset:auto;display:flex;flex-direction:column;
-    justify-content:flex-start;align-items:stretch;text-align:left;
-    opacity:1 !important;visibility:visible !important;transform:none !important;
-    transition:none;
-    padding:calc(72px + env(safe-area-inset-top,0px)) 20px 48px;
-    background:linear-gradient(180deg,var(--sr-bg),var(--sr-deep));
-    pointer-events:auto}
-  /* No scrim: stops sit on solid burgundy now, not over video. */
-  #section-showroom #overlays .stop::before{display:none}
-  /* The panel is a real block (not display:contents — the most robust
-     box on iOS Safari) holding the video. The video is FIRST in the DOM
-     so it sits on top; text flows below it. */
-  #section-showroom #overlays .stop .sr-panel{display:block;width:100%}
-  #section-showroom #overlays .stop .sr-piece{
+  /* Walk machinery ON (same as desktop): fixed stage, 1200vh track,
+     fixed overlays, walk nav, progress bar. Nothing is hidden. */
+  /* Panel: centred at the top. Width is the smaller of 88vw and the
+     width that leaves 360px of viewport height for the text + the
+     walknav clearance below it (text ~230px compact + 120px bottom
+     padding + margin), so the text never overlaps the video and the
+     piece's bottom is never hidden behind it. The svh line is the
+     real one on iOS (URL-bar churn); the vh line is the fallback. */
+  #section-showroom .stop .sr-panel{
+    position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:88vw;
+    width:min(88vw, calc((100vh - 360px) * 9 / 16));
+    width:min(88vw, calc((100svh - 360px) * 9 / 16));
+    height:auto;z-index:2;display:block;
+    background:linear-gradient(180deg,#33151f 0%,#241019 55%,#1c0510 100%)}
+  /* Video: in-flow inside the panel, 9:16, contain — the whole piece
+     visible, never cropped, never stretched. (Desktop uses cover in a
+     wider panel; on a phone the panel is narrow, so cover would crop
+     the piece's sides — contain is the safe 1:1.) */
+  #section-showroom .stop .sr-piece{
     position:relative;inset:auto;top:auto;left:auto;transform:none;
     width:100%;aspect-ratio:9/16;height:auto;
-    object-fit:contain;z-index:0;display:block;
-    background:linear-gradient(180deg,#33151f 0%,#241019 55%,#1c0510 100%)}
-  /* No "Enter the showroom" cue on mobile: there is no walkthrough to
-     enter; the pieces are right here. */
-  #section-showroom #overlays .stop .scroll-cue{display:none}
-  /* Text sits below the video on solid burgundy: compact, readable. */
-  #section-showroom #overlays .stop .kicker{margin-bottom:8px}
-  #section-showroom #overlays .stop .name{font-size:clamp(44px,13vw,60px);line-height:.98;margin-bottom:6px}
-  #section-showroom #overlays .stop .hero-title{font-size:clamp(48px,13vw,64px)}
-  #section-showroom #overlays .stop .vow{font-size:clamp(15px,4.2vw,18px);margin-bottom:8px}
-  #section-showroom #overlays .stop .facts{margin-bottom:8px}
-  #section-showroom #overlays .stop .piece-line{margin-bottom:12px}
-  #section-showroom #overlays .stop .cta{margin-top:4px;align-self:flex-start}
-  /* Close stop: same stacked treatment (its flex-end / 120px bottom
-     padding came from the desktop overlay). */
-  #section-showroom #overlays .stop.close{justify-content:flex-start}
-  #section-showroom #overlays .stop.close .logo{margin-bottom:14px}
+    object-fit:contain;z-index:0;display:block;background:transparent}
+  /* Gyre / Aurum scales still apply on mobile (same framing issue).
+     The rule above sets transform:none, so re-apply them here — same
+     selectors as desktop, so they win on specificity. */
+  #section-showroom .stop .sr-piece[src*="gyre.mp4"]{transform:scale(.92)}
+  #section-showroom .stop .sr-piece[src*="aurum.mp4"]{transform:scale(.85)}
+  /* Scrim ON (uniform bottom gradient): the text sits over the walk
+     video at the bottom of every stop and must be readable. The
+     desktop left/right/center scrims do not match the mobile
+     left-aligned text, so one rule covers all stops. The scrim is
+     behind the panel/video (z-index 1 vs 2), so it darkens the
+     corridor behind the text without touching the piece. */
+  #section-showroom .stop::before,
+  #section-showroom .stop.left::before,
+  #section-showroom .stop.right::before,
+  #section-showroom .stop.center::before,
+  #section-showroom .stop[data-stop="7"]::before{
+    background:linear-gradient(180deg, rgba(28,5,16,.42) 0%, rgba(28,5,16,.55) 45%, rgba(28,5,16,.88) 100%)}
+  /* Text: compact mobile sizes so it fits below the panel. Stops are
+     left-aligned on mobile (the ≤820px rule); bottom padding clears
+     the two-row walk nav (~100px) + safe area. */
+  #section-showroom .stop{padding-left:20px;padding-right:20px;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+  #section-showroom .stop.right{align-items:flex-start;text-align:left}
+  #section-showroom .stop .kicker{margin-bottom:8px}
+  #section-showroom .stop .name{font-size:clamp(40px,11vw,56px);line-height:.98;margin-bottom:4px}
+  #section-showroom .stop .hero-title{font-size:clamp(44px,12vw,60px)}
+  #section-showroom .stop .vow{font-size:clamp(15px,4vw,17px);margin-bottom:6px}
+  #section-showroom .stop .facts{font-size:11px;margin-bottom:6px}
+  #section-showroom .stop .piece-line{font-size:15px;margin-bottom:8px}
+  #section-showroom .stop .cta{margin-top:4px;align-self:flex-start}
+  /* Dots: slightly larger tap targets on touch. */
+  #section-showroom #walknav #index button{width:12px;height:12px}
+  #section-showroom #walknav #index button[aria-current="true"]{width:26px}
+  /* Header: SOLID on mobile. The translucent + backdrop-blur header
+     lets page text bleed through while scrolling on iOS (seen live
+     Dec 31: "BOOK YOUR CONSULT", "SUNBURST", "GYRE", "DAWN" showing
+     through behind "START A CONVERSATION"). */
+  .site-header{background:#1c0510;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media (max-width:520px){
 #section-showroom .fb-beats{grid-template-columns:minmax(0,1fr)}
@@ -1638,7 +1656,20 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 <main id="walk" class="sr-walk">
   <section id="stage" aria-label="The Showroom walkthrough">
     <video id="walkVideo" preload="auto" muted playsinline
-           poster="Jewelry/showroom/frames/f0001.jpg" src="Jewelry/showroom/showroom-v8.4-final-33s-1080p-web.mp4"></video>
+           poster="Jewelry/showroom/frames/f0001.jpg">
+      <!-- 2026-12-31 (mobile walkthrough, owner's call — "recreate the
+           scroll animation like the webpage, 1/1"): the walk video is
+           chosen by viewport, not by JS. The mobile file is a
+           re-encode of the same 33s walk (same duration, same fps,
+           same timing — KNOTS/STOP_TIME are video-time based, so the
+           stops align exactly): 720p, ~1.0 Mbps, ~4.0MB (vs 13.7MB),
+           GOP 12 frames (0.5s — the original had a ~10.4s GOP, 5
+           keyframes in 33s, so any seek decoded up to 250 frames of
+           1080p and iOS could not scrub it). The browser downloads
+           only the selected source. -->
+      <source src="Jewelry/showroom/showroom-walk-mobile.mp4" type="video/mp4" media="(max-width: 768px)">
+      <source src="Jewelry/showroom/showroom-v8.4-final-33s-1080p-web.mp4" type="video/mp4">
+    </video>
     <video id="loopVideo" preload="auto" muted playsinline aria-hidden="true"></video>
     <div class="grade"></div>
     <div class="edge-shade" aria-hidden="true"></div>
@@ -1850,17 +1881,17 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 var q=new URLSearchParams(location.search);
 var FORCE_FALLBACK=q.get('fallback')==='1';
 var REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* Mobile presentation (Dec 31): a portrait phone (<=768px) gets the
-   simple stacked presentation, not the scroll-driven walkthrough (see
-   the CSS comment + enterMobile). IS_MOBILE is read once at load; a
-   breakpoint crossing reloads the page (listener below) so the mode
-   never goes stale on rotation. */
+/* Mobile walkthrough (Dec 31, owner's call — "recreate the scroll
+   animation like the webpage, 1/1"): a portrait phone (<=768px) runs
+   the SAME scroll-driven walkthrough as desktop (see the CSS comment).
+   IS_MOBILE is read once at load; it selects the mobile seek behaviour
+   (fastSeek + SEEK_GAP, see below) and the mobile walk video (chosen
+   by <source media> in the HTML). A breakpoint crossing reloads the
+   page (listener below) so the mode never goes stale on rotation:
+   the video source is chosen by media query at load, so a rotated
+   phone must reload to pick the right file. */
 var SR_MQ=matchMedia('(max-width:768px)');
 var IS_MOBILE=SR_MQ.matches;
-/* A breakpoint crossing (e.g. rotating a phone) reloads so the
-   presentation mode never goes stale: the CSS switches layout by
-   width, and the JS mode must switch with it — otherwise a rotated
-   phone would get the desktop layout with the walkthrough JS off. */
 if(SR_MQ.addEventListener){SR_MQ.addEventListener('change',function(){location.reload()});}
 else if(SR_MQ.addListener){SR_MQ.addListener(function(){location.reload()});}
 var DEBUG=q.get('debug')==='1';
@@ -1957,7 +1988,11 @@ function playInView(scope){
   vids.forEach(function(v){io.observe(v)});
 }
 function enterFallback(reason){
-  if(IS_MOBILE)return; /* mobile has its own presentation; never swap it out */
+  /* No IS_MOBILE guard: the walkthrough runs on mobile too now, so if
+     the walk video truly cannot work there (not seekable, hard stall),
+     the stills page is the safety net — same as desktop. This is the
+     pre-existing stills fallback, NOT the (removed) stacked
+     presentation. */
   if(document.body.classList.contains('fallback'))return;
   console.warn('[sr] fallback: '+reason);
   document.body.classList.add('fallback');
@@ -1966,34 +2001,28 @@ function enterFallback(reason){
   window.scrollTo(0,0);
   log('fallback entered',reason);
 }
-/* ---- Mobile stacked presentation (Dec 31) ----
-   The scroll-driven walkthrough cannot work on iOS Safari (see the CSS
-   comment): the walk video cannot scrub (slow currentTime seeks on a
-   13.7MB 1080p file; still at rest by design) and the piece videos'
-   bare autoplay is blocked for hidden videos / Low Power Mode. So on
-   a phone the walk machinery is hidden (CSS) and each stop is a normal
-   in-flow section. This only: (a) keeps the walk video from downloading
-   (it can never scrub on iOS — saves ~14MB), (b) plays each piece
-   video via IntersectionObserver when its stop scrolls into view (the
-   iOS-friendly retry the autoplay attribute lacks). The scrub loop and
-   the stall watchdog are skipped on mobile (guarded in tick() and the
-   watchdog). Desktop is untouched. */
-function enterMobile(){
-  if(document.body.classList.contains('sr-mobile'))return;
-  document.body.classList.add('sr-mobile');
-  var wv=document.getElementById('walkVideo');
-  if(wv){try{wv.removeAttribute('src');}catch(e){}}
-  var lv=document.getElementById('loopVideo');
-  if(lv){try{lv.removeAttribute('src');}catch(e){}}
-  playInView(document.getElementById('overlays'));
-  playInView(document.getElementById('bench-story'));
-  playInView(document.getElementById('consult'));
-  log('mobile presentation');
-}
+/* ---- Mobile walkthrough (Dec 31): enterMobile() is GONE. The stacked
+   presentation (f0de216) is replaced by the same scroll-driven
+   walkthrough as desktop (see the CSS comment): the scrub loop, the
+   stall watchdog and the fallback all run on mobile now, and the walk
+   video is the light mobile re-encode (chosen by <source media>).
+   The piece-video autoplay wiring lives below, after `state` is
+   defined (it reads state.currentStop). */
 var state={ready:false,fallback:false,currentStop:-1,videoTime:0,targetTime:0,eased:0,seeking:false,lastSeekedAt:0,lastSeekIssuedAt:0,errors:[],seekPendingSince:null,readySince:0};
 window.__showroom=state;
 window.__showroom.goTo=function(i){goToStop(i)};
 window.__showroom.fallback=function(){enterFallback('manual')};
+
+/* Piece-video canplay (Dec 31, mobile walkthrough): if a piece video
+   becomes ready while its stop is still active (e.g. the stop became
+   active before the video buffered, so the applyStop play() rejected),
+   play it now. Paired with the explicit play in applyStop(). */
+document.querySelectorAll('#overlays .sr-piece').forEach(function(v){
+  v.addEventListener('canplay',function(){
+    var s=v.closest('.stop');
+    if(s&&+s.dataset.stop===state.currentStop){v.play().catch(function(){})}
+  });
+});
 
 /* ---- Video modes + scroll snap (Dec 31: dots/snap/video pass) ----
    REST (Dec 31 fix): at a fixed scroll position the video is PAUSED
@@ -2078,13 +2107,50 @@ function applyStop(idx){
   document.getElementById('section-showroom').classList.toggle('sr-close',idx===8);
   /* 2026-12-31 (QA): the visible piece name tracks the active stop. */
   if(walkName)walkName.textContent=indexBtns[idx]?indexBtns[idx].getAttribute('aria-label')||'':'';
+  /* Piece videos (Dec 31, mobile walkthrough 1:1): iOS Safari does not
+     re-trigger autoplay when a hidden video becomes visible, so the
+     active stop's piece video is played explicitly here (the bare
+     `autoplay` attribute alone is not enough on iOS — five of six
+     pieces were stills on a live iPhone check, Dec 31 16:17). The
+     non-active pieces are paused. play() is retried once after 300ms
+     if it rejects (video not buffered yet); the canplay listener
+     (after `state`, above) covers the case where the video becomes
+     ready while its stop is still active. Desktop benefits too. */
+  overlays.forEach(function(s){
+    var v=s.querySelector('.sr-piece');
+    if(!v)return;
+    if(+s.dataset.stop===idx){
+      var p=null;
+      try{p=v.play()}catch(e){}
+      if(p&&p.catch){p.catch(function(){setTimeout(function(){try{v.play()}catch(e){}},300)})}
+    }else{
+      try{v.pause()}catch(e){}
+    }
+  });
 }
 
 /* ---- Scrub loop (v1-proven: setInterval, NOT rAF / rvfc) ---- */
 var targetTime=0,easedTime=0,seeking=false,seekIssuedAt=0,stallReissued=false;
 var startTime=performance.now(),firstPainted=false;
+/* Mobile scrub (Dec 31, walkthrough 1:1): the mobile walk video is a
+   short-GOP re-encode (0.5s GOP, 66 keyframes), so seeks are fast —
+   but Safari's fastSeek() (lands on the nearest keyframe, up to 0.25s
+   off) is faster still and is the right tool for scrub seeks, where
+   the target is moving anyway. The mobile "close enough" threshold is
+   therefore 0.30s (not the desktop 0.10s): after a fastSeek lands, the
+   gap is at most 0.25s, so a 0.10s threshold would re-issue forever
+   on the same keyframe. Rest seeks (settled, exact hold frame) still
+   use precise currentTime (see the rest block) — fastSeek is only for
+   the eased scrub. On non-Safari browsers fastSeek does not exist and
+   the code falls back to currentTime. */
+var SEEK_GAP=IS_MOBILE?0.30:0.10;
+function seekWalk(t){
+  try{
+    if(IS_MOBILE&&video.fastSeek){video.fastSeek(t)}
+    else{video.currentTime=t}
+  }catch(e){state.errors.push('seek:'+e.message);seeking=false}
+}
 function tick(){
-  if(IS_MOBILE)return; /* mobile presentation: no scrub loop (see enterMobile) */
   if(document.body.classList.contains('fallback'))return;
   var now=performance.now();
   if(scrollY!==lastScrollY){lastScrollY=scrollY;lastScrollAt=now}
@@ -2142,11 +2208,11 @@ function tick(){
   easedTime+=(targetTime-easedTime)*0.22;
   if(!dwell&&video.readyState>=2){
     var gap=Math.abs(easedTime-video.currentTime);
-    if(!seeking&&gap>0.10){
+    if(!seeking&&gap>SEEK_GAP){
       seeking=true;seekIssuedAt=performance.now(); state.lastSeekIssuedAt=performance.now();
       if(!state.seekPendingSince)state.seekPendingSince=performance.now();
-      try{video.currentTime=easedTime}catch(e){state.errors.push('seek:'+e.message);seeking=false}
-    }else if(!seeking&&gap<=0.02&&state.seekPendingSince){
+      seekWalk(easedTime);
+    }else if(!seeking&&gap<=SEEK_GAP&&state.seekPendingSince){
       state.seekPendingSince=null;
     }
     if(state.ready&&Math.abs(video.currentTime-targetTime)<0.35)firstPainted=true;
@@ -2158,11 +2224,11 @@ video.addEventListener('seeked',function(){
   seeking=false;
   state.lastSeekedAt=performance.now(); state.seekPendingSince=null;
   if(dwell)return; /* resting at the hold frame; the rest block owns the playhead while settled */
-  if(Math.abs(easedTime-video.currentTime)>0.10){
+  if(Math.abs(easedTime-video.currentTime)>SEEK_GAP){
     /* dropped final seek — re-issue (v1 lesson) */
     seeking=true;seekIssuedAt=performance.now(); state.lastSeekIssuedAt=performance.now();
     if(!state.seekPendingSince)state.seekPendingSince=performance.now();
-    try{video.currentTime=easedTime}catch(e){state.errors.push('reseek:'+e.message);seeking=false}
+    seekWalk(easedTime);
   }else if(!state.seekPendingSince){/* settled */}
 });
 video.addEventListener('error',function(){
@@ -2199,27 +2265,35 @@ video.addEventListener('seeked',function(){if(video.readyState>=3)markReady()});
    If a seek is pending > 3 s, or the video never becomes seekable
    within 12 s, or it errors — switch to the stills page. Never a
    gray canvas: the poster + veil hold until then. */
+/* Mobile watchdog (Dec 31): the stall detector runs on mobile too now
+   (the walkthrough runs there), but with lenient thresholds — a
+   mobile seek may legitimately take longer, and a false positive
+   would swap a working walkthrough for the stills page. First stall
+   re-issues at 5s (desktop 3s); a second consecutive stall falls
+   back at ~10s total (desktop ~6s); "not seekable" gives the light
+   mobile video 20s to become ready (desktop 12s). */
+var STALL_MS=IS_MOBILE?5000:3000;
+var READY_TIMEOUT_MS=IS_MOBILE?20000:12000;
 setInterval(function(){
-  if(IS_MOBILE)return; /* mobile presentation: no walk video to watch */
   if(document.body.classList.contains('fallback')||document.hidden)return;
   if(state.ready&&state.seekPendingSince){
-    /* stall = no seek has LANDED for >3s while one is still pending
+    /* stall = no seek has LANDED for >STALL_MS while one is still pending
        (a slow-but-progressing seek never triggers it) */
     var sinceLanding=performance.now()-(state.lastSeekedAt||state.readySince);
-    if(sinceLanding>3000&&Math.abs(video.currentTime-targetTime)>0.5){
+    if(sinceLanding>STALL_MS&&Math.abs(video.currentTime-targetTime)>0.5){
       if(!stallReissued){
         /* first stall: the seek itself may be stuck in the decoder —
            release it and let tick() re-issue to the current target */
         stallReissued=true; seeking=false; state.seekPendingSince=null;
         state.lastSeekedAt=performance.now();
-        console.warn('[sr] seek stall >3s at target '+targetTime.toFixed(2)+'s — re-issuing seek');
+        console.warn('[sr] seek stall >'+(STALL_MS/1000)+'s at target '+targetTime.toFixed(2)+'s — re-issuing seek');
       }else{
-        enterFallback('seek stall >6s at target '+targetTime.toFixed(2)+'s (video '+video.currentTime.toFixed(2)+'s, last seek landed '+Math.round(sinceLanding)+'ms ago)');
+        enterFallback('seek stall >'+(2*STALL_MS/1000)+'s at target '+targetTime.toFixed(2)+'s (video '+video.currentTime.toFixed(2)+'s, last seek landed '+Math.round(sinceLanding)+'ms ago)');
       }
     }
   }else if(!state.seekPendingSince){stallReissued=false}
-  if(!state.ready&&performance.now()-startTime>12000){
-    enterFallback('video not seekable within 12s (readyState '+video.readyState+')');
+  if(!state.ready&&performance.now()-startTime>READY_TIMEOUT_MS){
+    enterFallback('video not seekable within '+(READY_TIMEOUT_MS/1000)+'s (readyState '+video.readyState+')');
   }
 },500);
 
@@ -2274,9 +2348,11 @@ addEventListener('scroll',function(){tick()},{passive:true});
 addEventListener('resize',function(){tick()},{passive:true});
 
 /* ---- Boot ---- */
-if(IS_MOBILE){
-  enterMobile();
-}else if(FORCE_FALLBACK||REDUCED){
+/* Mobile walkthrough (Dec 31): mobile runs the SAME walkthrough boot
+   as desktop — the scrub loop (tick, 33ms), the stall watchdog and
+   the walk video (light mobile re-encode via <source media>). The
+   stacked presentation (enterMobile) is gone. */
+if(FORCE_FALLBACK||REDUCED){
   enterFallback(FORCE_FALLBACK?'?fallback=1':'reduced motion');
 }else{
   /* test hooks: ?p=0..1 scroll fraction, ?stop=0..8 */
