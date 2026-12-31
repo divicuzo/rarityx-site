@@ -1239,44 +1239,51 @@ body.mob-open{overflow:hidden;}
    pause); the pedestal video loops constantly (muted/loop/autoplay) and is
    independent of scroll. The video frame never moves; only the video
    content plays inside it.
-   FRAMING (measured Dec 31): the videos are 720x1280 portrait (9:16) and
-   the piece's vertical union over its loop spans 61-100% of the frame
-   height (Aurum 99%, Dawn 100%, Myrtle/Gyre 85%, Blush 61%, Sunburst 42%;
-   a single frame's piece alone spans up to 94%). object-fit:cover on a
-   1920x959 landscape viewport shows only ~28% of a portrait video's
-   height, so the piece drifts out of the visible slice and no static
-   object-position can track it; no crop window can contain the piece.
-   The fix is to show the ENTIRE video frame: the video is contained
-   (object-fit:contain) so the whole piece stays visible through the
-   whole loop — never cropped.
-   CONTAINER WIDTH (Dec 31, owner's call): the pedestal gap in the walk
-   video — the display area between the corridor pillars, measured off
-   the hold frames — spans ~700-800px in the 1920-wide frame (~41.7vw;
-   Sunburst/Dawn ~700px, Blush/Myrtle ~795px). A 9:16 video at full
-   height is only ~503px wide, so a panel sized to the video leaves
-   ~150px of corridor showing on each side, which reads as a weird
-   border. The panel is therefore sized to the PEDESTAL GAP (41.67vw)
-   with the video contained inside it; the panel background is a deep
-   burgundy gradient sampled from the pedestal itself, so the letterbox
-   on each side of the video reads as the pedestal, not a dark border.
-   The video is never stretched or cropped to fill the width — a 9:16
-   video cannot fill a ~800px gap at full height without cropping, and
-   the piece spans the full frame for Aurum/Dawn. The panel sits above
-   the text scrim (z-index 2) so the piece is never dimmed; the text keeps
-   its text-shadow and sits above the video in DOM order. On narrow/
-   portrait screens the video stays full-bleed cover, where the viewport
-   aspect is close to the video and the full height is visible. */
+   FRAMING (measured Dec 31, jewelry only — not the bright arch glow or
+   pedestal, which are background and may crop): the videos are 720x1280
+   (9:16). The jewelry's vertical union over its loop, in frame px:
+   Blush 507-888 (30%), Aurum 288-1103 (64%), Myrtle 420-930 (40%),
+   Sunburst 380-1138 (59%), Gyre pendant 620-1068 (35%), Dawn necklace
+   380-880 (39%). The span one crop window must contain is 288-1138 =
+   850px (66% of the frame). The earlier "Aurum 99%, Dawn 100%" figures
+   measured bright content including the arch glow and pedestal — not the
+   jewelry — and are wrong for this decision.
+   WIDTH (Dec 31, owner's call — "stretch it wider, don't stretch the
+   piece"): the pedestal gap in the walk video spans ~700-800px in the
+   1920-wide frame (~41.7vw). A 9:16 video at full height is only ~503px
+   wide (contain), which left ~150px burgundy strips and read as "a video
+   behind and a video in front". The video is now COVER-cropped to fill
+   more of the gap: the panel (.sr-panel) is the pedestal gap itself
+   (41.67vw x calc(100% - 64px), deep burgundy gradient sampled from the
+   pedestal), and the video inside it is 87.5% of the panel (700px on
+   1920, +39% vs the 503px contain) with object-fit:cover. A cover window
+   at this size shows 921px of the 1280px frame height; object-position
+   70% puts the window at video y 252-1173, which contains every piece's
+   union with >=35px margin (tightest: Sunburst bottom marquise 35px,
+   Aurum stone top 36px). The video is never stretched (uniform scale)
+   and the piece is never cut. Full 800px cover is NOT safe: at 800px the
+   window is only 859px and no single object-position contains both the
+   Aurum stone top (288) and the Sunburst bottom marquise (1138) — the
+   two need window tops 279-288 vs 314-380. So 700px is the widest safe
+   width; 50px burgundy strips remain each side, reading as pedestal.
+   The panel height stays calc(100% - 64px) so the piece stays above the
+   walkthrough nav bar (which would hide the video's bottom ~60px).
+   On narrow/portrait screens the video is contain (base rule): full
+   phone width with no side crop, burgundy bands top/bottom. */
+#section-showroom .stop .sr-panel{display:contents}
 #section-showroom .stop .sr-piece{position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center;background:#1c0510;pointer-events:none;z-index:0}
+  object-fit:contain;object-position:center;background:linear-gradient(180deg,#33151f 0%,#241019 55%,#1c0510 100%);pointer-events:none;z-index:0}
 @media (min-aspect-ratio: 9/16){
-  #section-showroom .stop .sr-piece{inset:auto;top:0;left:50%;transform:translateX(-50%);
-    width:41.67vw;height:calc(100% - 64px);
-    object-fit:contain;z-index:2;
+  /* 2026-12-31 (panel rule): the panel IS the pedestal gap (41.67vw),
+     deep burgundy gradient (pedestal tones), NOT transparent — the
+     letterbox on each side of the video reads as the pedestal, never a
+     dark box or a corridor strip sitting inside it. */
+  #section-showroom .stop .sr-panel{position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:41.67vw;height:calc(100% - 64px);z-index:2;display:block;
     background:linear-gradient(180deg,#33151f 0%,#241019 55%,#1c0510 100%)}
-  /* 2026-12-31 (container rule): the panel background is a deep burgundy
-     gradient (pedestal tones), NOT transparent — the panel IS the pedestal
-     gap, so the letterbox on each side of the contained video reads as the
-     pedestal, never a dark box or a corridor strip sitting inside it. */
+  #section-showroom .stop .sr-piece{inset:auto;top:0;left:50%;transform:translateX(-50%);
+    width:87.5%;height:100%;
+    object-fit:cover;object-position:center 70%;z-index:0;background:transparent}
   /* Gyre reframe (Dec 31): the old Gyre video's chain is cut at the top in
      every frame. A slight scale pulls the video inside the panel so the cut
      reads as the video's own close-up framing, with the burgundy corridor
@@ -1344,6 +1351,11 @@ body.mob-open{overflow:hidden;}
 #section-showroom .section h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.4vw,72px);line-height:1.05;color:var(--sr-champagne);margin:0 0 16px}
 #section-showroom .section .sub{font-weight:300;font-size:16px;line-height:1.65;color:var(--sr-muted);margin:0 0 40px;max-width:36em}
 #section-showroom #bench-story{background:linear-gradient(180deg,var(--sr-bg),var(--sr-deep))}
+/* 2026-12-31 (owner's call — "push the Bench up"): the bench-story's
+   wrap top padding was clamp(72px,11vh,128px) (~85px at a 769px viewport),
+   so after the walkthrough ended there was ~85px of empty burgundy
+   before the kicker/heading. Tighten the top only; the bottom stays. */
+#section-showroom #bench-story .wrap{padding-top:clamp(40px,6vh,64px)}
 #section-showroom #bench-story .beats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
 #section-showroom .beat{margin:0}
 #section-showroom .beat .media{aspect-ratio:9/16;overflow:hidden;border:1px solid var(--sr-line);background:#1c0510;margin-bottom:14px}
@@ -1608,7 +1620,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 01 · Blush -->
     <section class="stop left" data-stop="1" aria-label="Blush">
-      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/blush-poster.jpg" src="Jewelry/showroom/blush.mp4" aria-hidden="true"></video>
+      <div class="sr-panel"><video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/blush-poster.jpg" src="Jewelry/showroom/blush.mp4" aria-hidden="true"></video></div>
       <h2 class="name">Blush</h2>
       <p class="vow">Worn every day. Seen only by the ones who look twice.</p>
       <p class="facts">Pear white diamond &middot; hidden pink-diamond halo<br>pear-eternity band &middot; white metal</p>
@@ -1618,7 +1630,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 02 · Aurum -->
     <section class="stop right" data-stop="2" aria-label="Aurum">
-      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/aurum-poster.jpg" src="Jewelry/showroom/aurum.mp4" aria-hidden="true"></video>
+      <div class="sr-panel"><video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/aurum-poster.jpg" src="Jewelry/showroom/aurum.mp4" aria-hidden="true"></video></div>
       <h2 class="name">Aurum</h2>
       <p class="vow">Gold that catches the light before you do.</p>
       <p class="facts">Hexagonal-cut centre stone &middot; double halo<br>yellow gold</p>
@@ -1628,7 +1640,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 03 · Myrtle -->
     <section class="stop left" data-stop="3" aria-label="Myrtle">
-      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/myrtle-poster.jpg" src="Jewelry/showroom/myrtle.mp4" aria-hidden="true"></video>
+      <div class="sr-panel"><video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/myrtle-poster.jpg" src="Jewelry/showroom/myrtle.mp4" aria-hidden="true"></video></div>
       <h2 class="name">Myrtle</h2>
       <p class="vow">For a love that keeps growing.</p>
       <p class="facts">Marquise white diamond &middot; leaf-wrapped<br>vine shank &middot; yellow gold</p>
@@ -1638,7 +1650,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 04 · Sunburst -->
     <section class="stop right" data-stop="4" aria-label="Sunburst">
-      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/sunburst-poster.jpg" src="Jewelry/showroom/sunburst.mp4" aria-hidden="true"></video>
+      <div class="sr-panel"><video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/sunburst-poster.jpg" src="Jewelry/showroom/sunburst.mp4" aria-hidden="true"></video></div>
       <h2 class="name">Sunburst</h2>
       <p class="vow">The first light of the day, kept.</p>
       <p class="facts">Marquise sunburst &middot; white metal</p>
@@ -1648,7 +1660,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 05 · Gyre -->
     <section class="stop left" data-stop="5" aria-label="The Gyre">
-      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/gyre-poster.jpg" src="Jewelry/showroom/gyre.mp4" aria-hidden="true"></video>
+      <div class="sr-panel"><video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/gyre-poster.jpg" src="Jewelry/showroom/gyre.mp4" aria-hidden="true"></video></div>
       <h2 class="name">Gyre</h2>
       <p class="vow">One circle. One stone. No beginning, no end.</p>
       <p class="facts">Round brilliant &middot; gold circle<br>yellow gold</p>
@@ -1658,7 +1670,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 06 · Dawn -->
     <section class="stop right" data-stop="6" aria-label="Dawn">
-      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/dawn-poster.jpg" src="Jewelry/showroom/dawn.mp4" aria-hidden="true"></video>
+      <div class="sr-panel"><video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/dawn-poster.jpg" src="Jewelry/showroom/dawn.mp4" aria-hidden="true"></video></div>
       <h2 class="name">Dawn</h2>
       <p class="vow">The hour the light turns gold.</p>
       <p class="facts">Marquise + round drops &middot; rose gold<br>two tiers</p>
@@ -1805,7 +1817,15 @@ var CAL='https://calendly.com/rarityxcollective/new-meeting';
    departure (ring slides out) take the rest of the dwell — the ring
    is moving for nearly the whole stop, like the other five. */
 var KNOTS=[[0,0],[0.08,2.2],[0.16,8.708],[0.27,11.708],[0.315,12.5],[0.335,13.75],[0.38,14.708],[0.49,17.708],
-           [0.60,20.708],[0.71,23.708],[0.82,26.708],[0.90,27.958],[1,32.7]];
+           [0.60,20.708],[0.71,23.708],[0.82,26.708],[0.94,27.958],[1,32.7]];
+/* 2026-12-31 (owner's call — "push the Bench up"): the tail was
+   [0.90,27.958],[1,32.7], so the Close stop (stage video faded out,
+   solid burgundy + one short line) held ~98vh of scroll — a big empty
+   burgundy stretch before the Bench. The Bench hold now lands at 0.94,
+   so Close holds only ~59vh and the bench-story arrives ~39vh sooner.
+   The Bench dwell lengthens instead (bench pictures + text, not empty).
+   BOUNDS/STOP_TIME are video-time based and unchanged; only the scroll
+   fractions shift. goToStop inverts these knots, so dots/Next still land. */
 /* video-time bounds per stop (midpoint logic) */
 var BOUNDS=[0,6.204,11.708,14.708,17.708,20.708,23.708,26.583,28.829,33.0];
 var PIECE_DATA=[
