@@ -63,8 +63,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-  <link rel="dns-prefetch" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://assets.calendly.com" crossorigin>
   <link rel="preconnect" href="https://calendly.com">
+  <!-- 2026-12-31 (QA): warm the Calendly dialog so the first ENQUIRE click
+       opens it instead of a white spinner. Event unchanged. -->
+  <link rel="prefetch" href="https://calendly.com/rarityxcollective/new-meeting">
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;1,6..96,300;1,6..96,400&family=Outfit:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" as="style" onload="this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;1,6..96,300;1,6..96,400&family=Outfit:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"></noscript>
 
@@ -152,8 +155,12 @@ picture.rx-pic{display:contents}
 /* ============================================================
    HEADER
    ============================================================ */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:calc(var(--header-h) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:transparent;border-bottom:1px solid transparent;will-change:background;}
-/* 2026-12-15: header stays transparent always — no scrolled background/border. */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:calc(var(--header-h) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:rgba(28,5,16,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(198,161,91,.16);will-change:background;}
+/* 2026-12-31 (QA): the Dec 15 transparent-always header washed the pale-pink
+   nav out over light section images (Setting Procedures, Vault). A permanent
+   dark blurred bar keeps ORIGIN/PROCESS/VAULT/ASCENT readable over every
+   section — dark or light — including anchor jumps (no scrolled-state JS to
+   lag). The hero is dark, so the bar blends there. */
 .header-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;height:100%;padding:0 32px;gap:0;}
 .header-left{display:flex;align-items:center;}
 .city-times{display:flex;flex-direction:column;gap:3px;}
@@ -1175,10 +1182,18 @@ body.mob-open{overflow:hidden;}
 #section-showroom img, #section-showroom video{display:block;max-width:100%}
 #section-showroom a{color:var(--sr-champagne)}
 #section-showroom #stage{position:fixed;inset:0;z-index:0;background:#1c0510}
-#section-showroom #stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1c0510}
+#section-showroom #stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1c0510;transition:opacity .6s ease}
+/* 2026-12-31 (QA): at Close the walk video's end card ("Book your consult" +
+   "rarityx.co") would double the HTML Close text — fade the stage out so the
+   Close stop sits on solid burgundy and the HTML copy is the only copy. */
+#section-showroom.sr-close #stage video{opacity:0}
 #section-showroom #stage .veil{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   background:#1c0510 url(Jewelry/showroom/frames/f0001.jpg) center/cover no-repeat;transition:opacity .7s ease}
-#section-showroom #stage.ready .veil{opacity:0;pointer-events:none}
+#section-showroom #stage.ready .veil{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+/* 2026-12-31 (QA): the veil faded to opacity:0 but stayed in the DOM
+   painting — its "ENTERING THE SHOWROOM / 100%" ghosted over the hero
+   title. visibility flips after the fade so it is fully gone (and the
+   JS below removes it from layout as belt-and-braces). */
 #section-showroom #stage .veil img{width:54px;height:auto;opacity:.95;filter:drop-shadow(0 2px 10px rgba(0,0,0,.85))}
 #section-showroom #stage .veil p{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0;text-shadow:0 1px 12px rgba(0,0,0,.9)}
 #section-showroom #loopVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1c0510;
@@ -1209,6 +1224,12 @@ body.mob-open{overflow:hidden;}
 #section-showroom .stop.left::before{background:
   linear-gradient(0deg,rgba(28,5,16,.75) 0%,rgba(28,5,16,.40) 30%,transparent 52%),
   linear-gradient(90deg,rgba(28,5,16,.72) 0%,rgba(28,5,16,.45) 42%,transparent 62%)}
+/* 2026-12-31 (QA): Bench stop sits over bright bench-work pictures (hands,
+   light backgrounds) — strengthen the scrim so THE BENCH / the title read
+   cleanly instead of fighting the picture. The pictures stay visible. */
+#section-showroom .stop[data-stop="7"]::before{background:
+  linear-gradient(0deg,rgba(28,5,16,.90) 0%,rgba(28,5,16,.62) 38%,transparent 62%),
+  linear-gradient(90deg,rgba(28,5,16,.90) 0%,rgba(28,5,16,.64) 52%,transparent 78%)}
 #section-showroom .stop.right::before{background:
   linear-gradient(0deg,rgba(28,5,16,.75) 0%,rgba(28,5,16,.40) 30%,transparent 52%),
   linear-gradient(270deg,rgba(28,5,16,.72) 0%,rgba(28,5,16,.45) 42%,transparent 62%)}
@@ -1240,7 +1261,10 @@ body.mob-open{overflow:hidden;}
 @media (min-aspect-ratio: 9/16){
   #section-showroom .stop .sr-piece{inset:auto;top:0;left:50%;transform:translateX(-50%);
     width:auto;height:calc(100% - 64px);aspect-ratio:9/16;
-    object-fit:contain;z-index:2}
+    object-fit:contain;z-index:2;background:transparent}
+  /* 2026-12-31 (QA, container rule): the panel background is transparent so
+     the Dawn/Gyre scale gaps read as the burgundy corridor — the container
+     stays the pedestal, never a dark box sitting inside it. */
   /* Dawn + Gyre reframe (Dec 31): the source videos push past the frame —
      Dawn's outer drops are cut at the sides at max zoom (true width ~784px
      in a 720px frame; scale .88 verified by frame simulation), Gyre's chain
@@ -1299,6 +1323,11 @@ body.mob-open{overflow:hidden;}
   transition:width .35s ease,background-color .35s ease,border-color .35s ease,transform .35s ease}
 #section-showroom #walknav #index button[aria-current="true"]{width:26px;border-radius:999px;
   background:var(--sr-gold);border-color:var(--sr-gold)}
+/* 2026-12-31 (QA): the active piece NAME, always visible next to the dots
+   (the dots alone hid which piece was which). JS updates it in applyStop. */
+#section-showroom #walknav #walknav-name{flex:0 0 auto;min-width:104px;max-width:180px;text-align:left;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sr-gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #section-showroom #progress{position:fixed;left:0;top:0;height:3px;width:0%;z-index:11;background:var(--sr-gold)}
 #section-showroom .section{position:relative;z-index:5;background:var(--sr-bg)}
 #section-showroom .section .wrap{max-width:1240px;margin:0 auto;padding:clamp(72px,11vh,128px) clamp(20px,6vw,88px)}
@@ -1351,12 +1380,61 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 #section-showroom .beats li span{max-width:12em}
 #section-showroom #walknav button{padding:0 10px}
 }
+/* ── Mobile walkthrough (Dec 31, QA + owner's container rule) ─────────
+   Phone layout: STACK the text above a FULL-WIDTH video container that IS
+   the pedestal (full phone width, fills the pedestal area edge to edge),
+   instead of the desktop three-column layout that squeezed the video into
+   a ~100px slit and cropped every piece to a centre slice. The video uses
+   object-fit:contain so the WHOLE piece is visible (no cropping); the
+   container keeps the dark pedestal background, so the video reads as the
+   pedestal, not a box inside it. Desktop is untouched (this query only).
+   Dawn/Gyre scale does not apply here (it lives in the min-aspect-ratio
+   query, which a portrait phone does not match) — but their source videos
+   still truncate the piece at the frame edges; the v2 wider-framing videos
+   fix that separately. */
+@media (max-width:768px){
+  /* Piece stops only (1-6, the ones with a video). Intro / Bench / Close
+     are text-only and keep their desktop justification. */
+  #section-showroom .stop[data-stop="1"],
+  #section-showroom .stop[data-stop="2"],
+  #section-showroom .stop[data-stop="3"],
+  #section-showroom .stop[data-stop="4"],
+  #section-showroom .stop[data-stop="5"],
+  #section-showroom .stop[data-stop="6"]{
+    justify-content:flex-start;align-items:stretch;text-align:left;
+    padding:16px 20px calc(128px + env(safe-area-inset-bottom,0px))}
+  /* The video is FIRST in the DOM but goes LAST on mobile (text above,
+     video below) and becomes an in-flow flex item that fills the
+     remaining viewport space — full phone width, as tall as the space
+     allows, the whole 9:16 frame visible via contain. */
+  #section-showroom .stop .sr-piece{
+    position:relative;inset:auto;top:auto;left:auto;transform:none;
+    order:99;flex:1 1 auto;min-height:0;width:100%;height:auto;
+    aspect-ratio:auto;object-fit:contain;z-index:1;
+    background:var(--sr-deep);margin-top:18px}
+  /* No scrim over the piece on mobile: the text is stacked above the
+     video, not overlaid on it, so the scrim would only dim the piece. */
+  #section-showroom .stop[data-stop="1"]::before,
+  #section-showroom .stop[data-stop="2"]::before,
+  #section-showroom .stop[data-stop="3"]::before,
+  #section-showroom .stop[data-stop="4"]::before,
+  #section-showroom .stop[data-stop="5"]::before,
+  #section-showroom .stop[data-stop="6"]::before{display:none}
+  /* Compact text so the video gets the maximum remaining height. */
+  #section-showroom .stop .kicker{margin-bottom:8px}
+  #section-showroom .stop .name{font-size:clamp(40px,12vw,56px);line-height:.98;margin-bottom:8px}
+  #section-showroom .stop .vow{font-size:clamp(15px,4.2vw,18px);margin-bottom:10px}
+  #section-showroom .stop .facts{margin-bottom:8px}
+  #section-showroom .stop .piece-line{margin-bottom:14px}
+  #section-showroom .stop .cta{margin-top:0}
+}
 @media (max-width:520px){
 #section-showroom .fb-beats{grid-template-columns:minmax(0,1fr)}
 #section-showroom #bench-story .beats-grid{grid-template-columns:minmax(0,1fr)}
 #section-showroom .name{font-size:clamp(48px,15vw,72px)}
 #section-showroom #walknav{flex-wrap:wrap;justify-content:space-between}
 #section-showroom #index{order:3;flex-basis:100%}
+#section-showroom #walknav #walknav-name{flex:1 1 auto;min-width:0;max-width:none;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){
 #section-showroom .stop{transition:none}
@@ -1366,7 +1444,10 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 /* ── Transplant additions ── */
 #section-showroom.sr-past-track #stage,#section-showroom.sr-past-track #overlays,#section-showroom.sr-past-track #walknav,#section-showroom.sr-past-track #progress{display:none}
 #section-showroom .stop.close{background:transparent;justify-content:flex-end;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
-#section-showroom .stop.close .logo{display:none}
+#section-showroom .stop.close .logo{display:block}
+/* 2026-12-31: was display:none because the video end card already showed the
+   monogram; the end card is now faded out at Close (sr-close), so the HTML
+   logo is the monogram. Width/opacity/margin come from .stop .logo. */
 #section-showroom .stop.close .close-line{font-size:clamp(24px,3.2vw,40px);margin-bottom:8px}
 #section-showroom .stop.close .close-note{margin-bottom:14px}
 #section-showroom .stop.close .credit{margin-top:14px}
@@ -1605,6 +1686,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
       <button type="button" data-goto="7" aria-label="The Bench"></button>
       <button type="button" data-goto="8" aria-label="Close"></button>
     </div>
+    <span id="walknav-name" aria-live="polite">Intro</span>
     <button id="nextBtn" type="button">Next &rarr;</button>
   </nav>
   <div id="progress" aria-hidden="true"></div>
@@ -1754,6 +1836,7 @@ var stage=document.getElementById('stage'),
     prevBtn=document.getElementById('prevBtn'),
     nextBtn=document.getElementById('nextBtn'),
     indexBtns=document.querySelectorAll('#index button'),
+    walkName=document.getElementById('walknav-name'),
     progress=document.getElementById('progress');
 
 /* ---- Fallback stills page (built from the same copy) ---- */
@@ -1873,6 +1956,12 @@ function applyStop(idx){
   /* Dawn stop: dim the corridor's left edge, where a bench-picture
      slides half out of frame at the window edges. */
   document.getElementById('section-showroom').classList.toggle('sr-dawn',idx===6);
+  /* 2026-12-31 (QA): Close — fade the stage video out so the end card
+     (its "Book your consult" + "rarityx.co") cannot double the HTML
+     Close text. Bench is handled in CSS ([data-stop="7"] scrim). */
+  document.getElementById('section-showroom').classList.toggle('sr-close',idx===8);
+  /* 2026-12-31 (QA): the visible piece name tracks the active stop. */
+  if(walkName)walkName.textContent=indexBtns[idx]?indexBtns[idx].getAttribute('aria-label')||'':'';
 }
 
 /* ---- Scrub loop (v1-proven: setInterval, NOT rAF / rvfc) ---- */
@@ -1976,6 +2065,10 @@ function markReady(){
   state.ready=true;state.readySince=performance.now();
   stage.classList.add('ready');
   veilBar.style.width='100%';veilPct.textContent='100%';
+  /* 2026-12-31 (QA): belt-and-braces with the visibility:hidden above —
+     take the veil out of layout once its fade has finished, so no ghost
+     text can linger over the hero title. */
+  setTimeout(function(){veil.style.display='none'},900);
   log('video ready, readyState',video.readyState,'buffered',video.buffered.length?video.buffered.end(0):0);
 }
 video.addEventListener('canplay',markReady);
@@ -2014,6 +2107,14 @@ setInterval(function(){
 
 /* ---- Wiring ---- */
 indexBtns.forEach(function(b){b.addEventListener('click',function(){goToStop(+b.dataset.goto)})});
+/* 2026-12-31 (QA): hovering/focusing a dot previews THAT piece's name in the
+   nav label; leaving restores the active stop's name. */
+indexBtns.forEach(function(b){
+  function showName(){if(walkName)walkName.textContent=b.getAttribute('aria-label')||''}
+  function showActive(){if(walkName)walkName.textContent=indexBtns[state.currentStop]?indexBtns[state.currentStop].getAttribute('aria-label')||'':''}
+  b.addEventListener('mouseenter',showName); b.addEventListener('focus',showName);
+  b.addEventListener('mouseleave',showActive); b.addEventListener('blur',showActive);
+});
 prevBtn.addEventListener('click',function(){goToStop(state.currentStop-1)});
 nextBtn.addEventListener('click',function(){goToStop(state.currentStop+1)});
 document.addEventListener('keydown',function(e){
@@ -2297,7 +2398,10 @@ if(FORCE_FALLBACK||REDUCED){
 
     <div class="horiz-track" id="origin-track">
 
-      <article class="origin-card" data-card="0">
+      <article class="origin-card oc-entered" data-card="0">
+        <!-- 2026-12-31 (QA): first card starts entered so an ORIGIN anchor
+             landing is never an empty viewport; the other cards still
+             enter on scroll via ScrollTrigger. -->
         <div class="oc-num" aria-hidden="true">01 / 07</div>
         <h2 class="origin-year" aria-hidden="true">1477</h2>
         <div class="oc-content">
@@ -2827,7 +2931,7 @@ if(FORCE_FALLBACK||REDUCED){
         <div class="vault-status">By Consultation Only</div>
         <a href="solstice-solitaire.html" style="text-decoration:none"><div class="vault-name">Solstice Solitaire</div></a>
         <div class="vault-detail">950 platinum · four-prong solitaire<br>2.0ct–2.5ct round brilliant<br>D–F color · IF–VS1 clarity<br><br>Solitaire engagement ring designed around peak light performance. The prong geometry was drawn first; the stone was sourced to fill it.</div>
-        <button type="button" class="vault-cta" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/rarityxcollective/new-meeting'});}else{window.location.href='https://calendly.com/rarityxcollective/new-meeting';}">Enquire</button>
+        <button type="button" class="vault-cta" onclick="rxBook('https://calendly.com/rarityxcollective/new-meeting');return false;">Enquire</button>
       </div>
     </div>
     <div class="vault-card" data-rx-scale>
@@ -2836,7 +2940,7 @@ if(FORCE_FALLBACK||REDUCED){
         <div class="vault-status">Portfolio Piece</div>
         <a href="meridian-cluster.html" style="text-decoration:none"><div class="vault-name">Meridian Cluster</div></a>
         <div class="vault-detail">18k white gold · open wireframe mount<br>Multi-shape cluster: round, pear, marquise<br>Twelve stones · micro-pavé bridge<br><br>Custom cluster ring where the structural wireframe is the visible design element. Each stone position was plotted before any metal was drawn.</div>
-        <button type="button" class="vault-cta" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/rarityxcollective/new-meeting'});}else{window.location.href='https://calendly.com/rarityxcollective/new-meeting';}">Enquire</button>
+        <button type="button" class="vault-cta" onclick="rxBook('https://calendly.com/rarityxcollective/new-meeting');return false;">Enquire</button>
       </div>
     </div>
     <div class="vault-card" data-rx-scale>
@@ -2845,7 +2949,7 @@ if(FORCE_FALLBACK||REDUCED){
         <div class="vault-status">Portfolio Piece</div>
         <a href="fragment-band.html" style="text-decoration:none"><div class="vault-name">Fragment Band</div></a>
         <div class="vault-detail">Mixed metals: yellow gold, rose gold, platinum, black rhodium<br>Seven-band stacking set · seven diamond cuts<br>Round · princess · bezel · emerald · marquise · pavé · pavé noir<br><br>Stacking ring set designed to work individually or as a system. The logic holds in every combination.</div>
-        <button type="button" class="vault-cta" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/rarityxcollective/new-meeting'});}else{window.location.href='https://calendly.com/rarityxcollective/new-meeting';}">Enquire</button>
+        <button type="button" class="vault-cta" onclick="rxBook('https://calendly.com/rarityxcollective/new-meeting');return false;">Enquire</button>
       </div>
     </div>
   </div>
@@ -3433,8 +3537,9 @@ if(FORCE_FALLBACK||REDUCED){
   }
 
   // ── 6. HEADER ───────────────────────────────────────────
-  // 2026-12-15: the header bar stays transparent always — no scrolled
-  // background/border, so there is no scroll toggle any more.
+  // 2026-12-31 (QA): the header now carries a permanent dark blurred
+  // background in CSS (readability over light sections); still no
+  // scrolled-state JS toggle — the bar is dark on every section.
 
   // ── 6b. HERO SCROLL PROMPT ──────────────────────────────
   // 2026-12-15: "Scroll ↓" cue on the first screen. Appears on load,
@@ -3497,6 +3602,30 @@ if(FORCE_FALLBACK||REDUCED){
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
   document.querySelectorAll('.reveal').forEach(function(el) { revObs.observe(el); });
+
+  /* 2026-12-31 (QA): anchor landings (ORIGIN / PROCESS) showed a near-empty
+     viewport — the scroll-revealed content only appeared after the user
+     scrolled further. Once the smooth scroll settles, force the target
+     section's near-viewport content visible. Only what is near the
+     viewport is forced, so the rest still animates in on scroll. */
+  function rxRevealSection(id){
+    var sec=document.getElementById(id); if(!sec)return;
+    var vh=window.innerHeight||800;
+    sec.querySelectorAll('.reveal').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<vh*1.2 && r.bottom>-100) el.classList.add('visible');
+    });
+    var first=sec.querySelector('.origin-card');
+    if(first) first.classList.add('oc-entered');
+    if(window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  function rxAnchorReveal(){
+    var h=(location.hash||'').replace('#','');
+    if(!h) return;
+    setTimeout(function(){ rxRevealSection(h); }, 750);
+  }
+  window.addEventListener('hashchange', rxAnchorReveal);
+  if(location.hash) rxAnchorReveal();
 
   // ── 9. SECTION 01 HEADLINE ──────────────────────────────
   var hl = document.querySelector('.s01-headline');
@@ -4129,7 +4258,22 @@ if(FORCE_FALLBACK||REDUCED){
 
 })();
 </script>
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" defer></script>
+<script>
+/* 2026-12-31 (QA): the first ENQUIRE click appeared dead — widget.js was
+   async, so window.Calendly could be undefined on the first press and the
+   fallback navigated away slowly. defer (above) guarantees Calendly is
+   defined before any click; rxBook still polls briefly if it is not ready
+   yet, and only navigates as a last resort. Event URL unchanged. */
+function rxBook(url){
+  var tries=0;
+  (function open(){
+    if(window.Calendly){Calendly.initPopupWidget({url:url});return}
+    if(++tries>20){window.location.href=url;return}
+    setTimeout(open,100);
+  })();
+}
+</script>
 <script>
 /* ── MEDIA PROTECTION ── */
 (function(){
