@@ -1423,61 +1423,86 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 #section-showroom .beats li span{max-width:12em}
 #section-showroom #walknav button{padding:0 10px}
 }
-/* ── Mobile walkthrough (Dec 31, QA + owner's container rule) ─────────
-   Phone layout: STACK the text above a FULL-WIDTH video container that IS
-   the pedestal (full phone width, fills the pedestal area edge to edge),
-   instead of the desktop three-column layout that squeezed the video into
-   a ~100px slit and cropped every piece to a centre slice. The video uses
-   object-fit:contain so the WHOLE piece is visible (no cropping).
-   CONTAINER WIDTH (Dec 31, owner's call): a 9:16 video in a full-width
-   container is height-limited — the container's height sets the video's
-   width, and the leftover sides read as borders. So the text and padding
-   are compacted (bottom padding 128px → 84px, which still clears the
-   ~64px walk nav; tighter name/vow/piece-line margins; the numbered
-   kicker tags are gone, freeing a line) to give the video as much height
-   as the viewport allows, and the container background is the same deep
-   burgundy pedestal gradient as desktop, so any remaining letterbox reads
-   as the pedestal, not a dark border. The video is never stretched or
-   cropped to fill the width. Desktop is untouched (this query only).
-   Dawn/Gyre scale does not apply here (it lives in the min-aspect-ratio
-   query, which a portrait phone does not match) — but their source videos
-   still truncate the piece at the frame edges; the v2 wider-framing videos
-   fix that separately. */
+/* ── Mobile presentation (Dec 31, owner's call — "total layout failure") ──
+   DIAGNOSIS (read from the code): the mobile walkthrough was the desktop
+   mechanism shrunk onto a phone, and it fails on iOS Safari in three
+   independent ways.
+   (1) NO ANIMATION — the "animation" is scroll-scrubbing: tick() (33ms)
+       sets walkVideo.currentTime to an eased scroll target. On iOS the
+       hardware decoder cannot seek a 13.7MB 1080p file at 33ms cadence,
+       so the corridor never moves; at rest the video is a still hold
+       frame BY DESIGN (Dec 31 rest fix). The piece videos rely solely
+       on the `autoplay` attribute — iOS blocks autoplay for videos that
+       are visibility:hidden at load and in Low Power Mode, and nothing
+       ever retries .play(). So on a real iPhone nothing moves.
+   (2) WEIRD TEXTS ALL ABOVE — the mobile rule stacked the text at the
+       TOP (justify-content:flex-start) and pushed the video LAST
+       (order:99) as a flex item with height:auto + flex:1 1 auto, an
+       intrinsic 9:16 sizing iOS Safari's flexbox does not shrink
+       reliably; the text sat over the walk video with NO scrim
+       (::before display:none on mobile), so it was unreadable, and the
+       video could collapse/overflow. The fixed-overlay + 1200vh track
+       + Lenis pattern is a desktop mechanism; on iOS (URL-bar resize,
+       svh/vh churn, fixed-position quirks) it is fragile.
+   (3) The walk video (13.7MB) is pure cost on mobile: it can never
+       scrub on iOS, so it is hidden and never downloaded.
+   FIX — mobile is now a SIMPLE STACKED PRESENTATION (desktop untouched):
+   the walk machinery (#stage, #track, #walknav, #progress) is hidden;
+   #overlays becomes a normal in-flow container and every .stop a normal
+   in-flow section: VIDEO FIRST (full phone width, 9:16, contain — the
+   whole piece visible, never cropped, never stretched), text below it
+   on solid burgundy. The JS (enterMobile) skips the scrub loop + stall
+   watchdog on mobile and plays each piece video via IntersectionObserver
+   when its stop scrolls into view (the iOS-friendly retry the bare
+   autoplay attribute lacks). Desktop walkthrough, Gyre .92 / Aurum .85
+   scales, Bench-gap fix and numbered kickers (still 0) are untouched. */
 @media (max-width:768px){
-  /* Piece stops only (1-6, the ones with a video). Intro / Bench / Close
-     are text-only and keep their desktop justification. */
-  #section-showroom .stop[data-stop="1"],
-  #section-showroom .stop[data-stop="2"],
-  #section-showroom .stop[data-stop="3"],
-  #section-showroom .stop[data-stop="4"],
-  #section-showroom .stop[data-stop="5"],
-  #section-showroom .stop[data-stop="6"]{
+  /* Walk machinery off: no fixed stage, no 1200vh scroll driver, no
+     walk nav / progress bar. The page scrolls normally. */
+  #section-showroom #stage,
+  #section-showroom #track,
+  #section-showroom #walknav,
+  #section-showroom #progress{display:none}
+  /* Overlays become a normal in-flow container. */
+  #section-showroom #overlays{position:relative;inset:auto;z-index:1;
+    pointer-events:auto}
+  /* Every stop is a normal in-flow section, always visible. The
+     #overlays .stop selector (2 IDs) outranks .stop.center/.stop.close/
+     .stop.right, so one rule overrides all of them. */
+  #section-showroom #overlays .stop{
+    position:relative;inset:auto;display:flex;flex-direction:column;
     justify-content:flex-start;align-items:stretch;text-align:left;
-    padding:16px 20px calc(84px + env(safe-area-inset-bottom,0px))}
-  /* The video is FIRST in the DOM but goes LAST on mobile (text above,
-     video below) and becomes an in-flow flex item that fills the
-     remaining viewport space — full phone width, as tall as the space
-     allows, the whole 9:16 frame visible via contain. */
-  #section-showroom .stop .sr-piece{
+    opacity:1 !important;visibility:visible !important;transform:none !important;
+    transition:none;
+    padding:calc(72px + env(safe-area-inset-top,0px)) 20px 48px;
+    background:linear-gradient(180deg,var(--sr-bg),var(--sr-deep));
+    pointer-events:auto}
+  /* No scrim: stops sit on solid burgundy now, not over video. */
+  #section-showroom #overlays .stop::before{display:none}
+  /* The panel is a real block (not display:contents — the most robust
+     box on iOS Safari) holding the video. The video is FIRST in the DOM
+     so it sits on top; text flows below it. */
+  #section-showroom #overlays .stop .sr-panel{display:block;width:100%}
+  #section-showroom #overlays .stop .sr-piece{
     position:relative;inset:auto;top:auto;left:auto;transform:none;
-    order:99;flex:1 1 auto;min-height:0;width:100%;height:auto;
-    aspect-ratio:auto;object-fit:contain;z-index:1;
-    background:linear-gradient(180deg,#33151f 0%,#241019 55%,#1c0510 100%);margin-top:12px}
-  /* No scrim over the piece on mobile: the text is stacked above the
-     video, not overlaid on it, so the scrim would only dim the piece. */
-  #section-showroom .stop[data-stop="1"]::before,
-  #section-showroom .stop[data-stop="2"]::before,
-  #section-showroom .stop[data-stop="3"]::before,
-  #section-showroom .stop[data-stop="4"]::before,
-  #section-showroom .stop[data-stop="5"]::before,
-  #section-showroom .stop[data-stop="6"]::before{display:none}
-  /* Compact text so the video gets the maximum remaining height. */
-  #section-showroom .stop .kicker{margin-bottom:8px}
-  #section-showroom .stop .name{font-size:clamp(40px,12vw,56px);line-height:.98;margin-bottom:6px}
-  #section-showroom .stop .vow{font-size:clamp(15px,4.2vw,18px);margin-bottom:8px}
-  #section-showroom .stop .facts{margin-bottom:8px}
-  #section-showroom .stop .piece-line{margin-bottom:10px}
-  #section-showroom .stop .cta{margin-top:0}
+    width:100%;aspect-ratio:9/16;height:auto;
+    object-fit:contain;z-index:0;display:block;
+    background:linear-gradient(180deg,#33151f 0%,#241019 55%,#1c0510 100%)}
+  /* No "Enter the showroom" cue on mobile: there is no walkthrough to
+     enter; the pieces are right here. */
+  #section-showroom #overlays .stop .scroll-cue{display:none}
+  /* Text sits below the video on solid burgundy: compact, readable. */
+  #section-showroom #overlays .stop .kicker{margin-bottom:8px}
+  #section-showroom #overlays .stop .name{font-size:clamp(44px,13vw,60px);line-height:.98;margin-bottom:6px}
+  #section-showroom #overlays .stop .hero-title{font-size:clamp(48px,13vw,64px)}
+  #section-showroom #overlays .stop .vow{font-size:clamp(15px,4.2vw,18px);margin-bottom:8px}
+  #section-showroom #overlays .stop .facts{margin-bottom:8px}
+  #section-showroom #overlays .stop .piece-line{margin-bottom:12px}
+  #section-showroom #overlays .stop .cta{margin-top:4px;align-self:flex-start}
+  /* Close stop: same stacked treatment (its flex-end / 120px bottom
+     padding came from the desktop overlay). */
+  #section-showroom #overlays .stop.close{justify-content:flex-start}
+  #section-showroom #overlays .stop.close .logo{margin-bottom:14px}
 }
 @media (max-width:520px){
 #section-showroom .fb-beats{grid-template-columns:minmax(0,1fr)}
@@ -1825,6 +1850,19 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 var q=new URLSearchParams(location.search);
 var FORCE_FALLBACK=q.get('fallback')==='1';
 var REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Mobile presentation (Dec 31): a portrait phone (<=768px) gets the
+   simple stacked presentation, not the scroll-driven walkthrough (see
+   the CSS comment + enterMobile). IS_MOBILE is read once at load; a
+   breakpoint crossing reloads the page (listener below) so the mode
+   never goes stale on rotation. */
+var SR_MQ=matchMedia('(max-width:768px)');
+var IS_MOBILE=SR_MQ.matches;
+/* A breakpoint crossing (e.g. rotating a phone) reloads so the
+   presentation mode never goes stale: the CSS switches layout by
+   width, and the JS mode must switch with it — otherwise a rotated
+   phone would get the desktop layout with the walkthrough JS off. */
+if(SR_MQ.addEventListener){SR_MQ.addEventListener('change',function(){location.reload()});}
+else if(SR_MQ.addListener){SR_MQ.addListener(function(){location.reload()});}
 var DEBUG=q.get('debug')==='1';
 function log(){if(DEBUG){console.log.apply(console,['[sr]'].concat([].slice.call(arguments)))}}
 
@@ -1919,6 +1957,7 @@ function playInView(scope){
   vids.forEach(function(v){io.observe(v)});
 }
 function enterFallback(reason){
+  if(IS_MOBILE)return; /* mobile has its own presentation; never swap it out */
   if(document.body.classList.contains('fallback'))return;
   console.warn('[sr] fallback: '+reason);
   document.body.classList.add('fallback');
@@ -1926,6 +1965,30 @@ function enterFallback(reason){
   playInView(document.getElementById('fallback'));
   window.scrollTo(0,0);
   log('fallback entered',reason);
+}
+/* ---- Mobile stacked presentation (Dec 31) ----
+   The scroll-driven walkthrough cannot work on iOS Safari (see the CSS
+   comment): the walk video cannot scrub (slow currentTime seeks on a
+   13.7MB 1080p file; still at rest by design) and the piece videos'
+   bare autoplay is blocked for hidden videos / Low Power Mode. So on
+   a phone the walk machinery is hidden (CSS) and each stop is a normal
+   in-flow section. This only: (a) keeps the walk video from downloading
+   (it can never scrub on iOS — saves ~14MB), (b) plays each piece
+   video via IntersectionObserver when its stop scrolls into view (the
+   iOS-friendly retry the autoplay attribute lacks). The scrub loop and
+   the stall watchdog are skipped on mobile (guarded in tick() and the
+   watchdog). Desktop is untouched. */
+function enterMobile(){
+  if(document.body.classList.contains('sr-mobile'))return;
+  document.body.classList.add('sr-mobile');
+  var wv=document.getElementById('walkVideo');
+  if(wv){try{wv.removeAttribute('src');}catch(e){}}
+  var lv=document.getElementById('loopVideo');
+  if(lv){try{lv.removeAttribute('src');}catch(e){}}
+  playInView(document.getElementById('overlays'));
+  playInView(document.getElementById('bench-story'));
+  playInView(document.getElementById('consult'));
+  log('mobile presentation');
 }
 var state={ready:false,fallback:false,currentStop:-1,videoTime:0,targetTime:0,eased:0,seeking:false,lastSeekedAt:0,lastSeekIssuedAt:0,errors:[],seekPendingSince:null,readySince:0};
 window.__showroom=state;
@@ -2021,6 +2084,7 @@ function applyStop(idx){
 var targetTime=0,easedTime=0,seeking=false,seekIssuedAt=0,stallReissued=false;
 var startTime=performance.now(),firstPainted=false;
 function tick(){
+  if(IS_MOBILE)return; /* mobile presentation: no scrub loop (see enterMobile) */
   if(document.body.classList.contains('fallback'))return;
   var now=performance.now();
   if(scrollY!==lastScrollY){lastScrollY=scrollY;lastScrollAt=now}
@@ -2136,6 +2200,7 @@ video.addEventListener('seeked',function(){if(video.readyState>=3)markReady()});
    within 12 s, or it errors — switch to the stills page. Never a
    gray canvas: the poster + veil hold until then. */
 setInterval(function(){
+  if(IS_MOBILE)return; /* mobile presentation: no walk video to watch */
   if(document.body.classList.contains('fallback')||document.hidden)return;
   if(state.ready&&state.seekPendingSince){
     /* stall = no seek has LANDED for >3s while one is still pending
@@ -2209,7 +2274,9 @@ addEventListener('scroll',function(){tick()},{passive:true});
 addEventListener('resize',function(){tick()},{passive:true});
 
 /* ---- Boot ---- */
-if(FORCE_FALLBACK||REDUCED){
+if(IS_MOBILE){
+  enterMobile();
+}else if(FORCE_FALLBACK||REDUCED){
   enterFallback(FORCE_FALLBACK?'?fallback=1':'reduced motion');
 }else{
   /* test hooks: ?p=0..1 scroll fraction, ?stop=0..8 */
