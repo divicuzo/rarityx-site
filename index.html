@@ -1204,6 +1204,20 @@ body.mob-open{overflow:hidden;}
   background:linear-gradient(270deg,rgba(28,5,16,.72) 0%,rgba(28,5,16,.45) 42%,transparent 62%)}
 #section-showroom .stop.center{align-items:center;text-align:center;justify-content:center;padding-bottom:calc(140px + env(safe-area-inset-bottom,0px));
   background:radial-gradient(62% 58% at 50% 52%,rgba(28,5,16,.72) 0%,rgba(28,5,16,.30) 60%,transparent 78%)}
+/* Pedestal video (Dec 31): each piece's own isolated looping video inside its
+   arch. The walkthrough scene stays still at rest (08e62de rest-seek/pause);
+   the pedestal video loops constantly (muted/loop/autoplay) and is independent
+   of scroll — it is the piece's own video, not the walkthrough. Text stays
+   above the video so it remains readable where they overlap. */
+#section-showroom .stop .sr-piece{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+  height:min(52vh,560px);aspect-ratio:9/16;width:auto;max-width:86vw;
+  object-fit:cover;border:1px solid rgba(198,161,91,.7);border-radius:6px;
+  box-shadow:0 24px 80px rgba(0,0,0,.65);background:#1c0510;pointer-events:none;z-index:1}
+#section-showroom .stop .kicker,#section-showroom .stop .name,#section-showroom .stop .vow,
+#section-showroom .stop .facts,#section-showroom .stop .piece-line,#section-showroom .stop .cta{position:relative;z-index:2}
+@media (max-width:768px){
+  #section-showroom .stop .sr-piece{top:38%;height:min(38vh,340px)}
+}
 #section-showroom .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0 0 14px;text-shadow:0 1px 12px rgba(0,0,0,.75)}
 #section-showroom .stop.center .kicker, #section-showroom .stop.center .hero-line, #section-showroom .stop.center .scroll-cue, #section-showroom .stop.center .credit, #section-showroom .stop.center .close-note{text-shadow:0 1px 12px rgba(0,0,0,.8)}
 #section-showroom .name{font-family:var(--serif);font-weight:400;font-size:clamp(56px,10vw,148px);line-height:.95;
@@ -1462,6 +1476,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 01 · Blush -->
     <section class="stop left" data-stop="1" aria-label="Blush">
+      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/blush-poster.jpg" src="Jewelry/showroom/blush.mp4" aria-hidden="true"></video>
       <p class="kicker">01 &middot; The Showroom</p>
       <h2 class="name">Blush</h2>
       <p class="vow">Worn every day. Seen only by the ones who look twice.</p>
@@ -1472,6 +1487,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 02 · Aurum -->
     <section class="stop right" data-stop="2" aria-label="Aurum">
+      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/aurum-poster.jpg" src="Jewelry/showroom/aurum.mp4" aria-hidden="true"></video>
       <p class="kicker">02 &middot; The Showroom</p>
       <h2 class="name">Aurum</h2>
       <p class="vow">Gold that catches the light before you do.</p>
@@ -1482,6 +1498,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 03 · Myrtle -->
     <section class="stop left" data-stop="3" aria-label="Myrtle">
+      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/myrtle-poster.jpg" src="Jewelry/showroom/myrtle.mp4" aria-hidden="true"></video>
       <p class="kicker">03 &middot; The Showroom</p>
       <h2 class="name">Myrtle</h2>
       <p class="vow">For a love that keeps growing.</p>
@@ -1492,6 +1509,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 04 · Sunburst -->
     <section class="stop right" data-stop="4" aria-label="Sunburst">
+      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/sunburst-poster.jpg" src="Jewelry/showroom/sunburst.mp4" aria-hidden="true"></video>
       <p class="kicker">04 &middot; The Showroom</p>
       <h2 class="name">Sunburst</h2>
       <p class="vow">The first light of the day, kept.</p>
@@ -1502,6 +1520,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 05 · Gyre -->
     <section class="stop left" data-stop="5" aria-label="The Gyre">
+      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/gyre-poster.jpg" src="Jewelry/showroom/gyre.mp4" aria-hidden="true"></video>
       <p class="kicker">05 &middot; The Showroom</p>
       <h2 class="name">Gyre</h2>
       <p class="vow">One circle. One stone. No beginning, no end.</p>
@@ -1512,6 +1531,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 
     <!-- 06 · Dawn -->
     <section class="stop right" data-stop="6" aria-label="Dawn">
+      <video class="sr-piece" muted loop autoplay playsinline preload="auto" poster="Jewelry/showroom/dawn-poster.jpg" src="Jewelry/showroom/dawn.mp4" aria-hidden="true"></video>
       <p class="kicker">06 &middot; The Showroom</p>
       <h2 class="name">Dawn</h2>
       <p class="vow">The hour the light turns gold.</p>
