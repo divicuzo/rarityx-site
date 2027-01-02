@@ -1273,7 +1273,12 @@ body.mob-open{overflow:hidden;}
 #section-showroom .stop .sr-panel{display:contents}
 #section-showroom .stop .sr-piece{position:absolute;inset:0;width:100%;height:100%;
   object-fit:contain;object-position:center;background:linear-gradient(180deg,#33151f 0%,#241019 55%,#1c0510 100%);pointer-events:none;z-index:0}
-@media (min-aspect-ratio: 9/16){
+/* 2027-01-02 (mobile fix): the min-aspect-ratio gate is REMOVED — it left a
+   gap (viewport wider than 768px but taller than 9/16) where the panel fell
+   back to display:contents and the burgundy gradient sat on the video
+   element itself, reading as a wash around the video instead of as the
+   pedestal. The panel is now unconditional; the mobile max-width:768px
+   rule below overrides it on phones. */
   /* 2026-12-31 (panel rule): the panel IS the pedestal gap (41.67vw),
      deep burgundy gradient (pedestal tones), NOT transparent — the
      letterbox on each side of the video reads as the pedestal, never a
@@ -1312,7 +1317,6 @@ body.mob-open{overflow:hidden;}
      only true fix is a re-framed Aurum video (ring inside the frame),
      which is not a CSS job. */
   #section-showroom .stop .sr-piece[src*="aurum.mp4"]{transform:translateX(-50%) scale(.85)}
-}
 #section-showroom .stop>*{position:relative;z-index:2}
 #section-showroom .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sr-champagne);margin:0 0 14px;text-shadow:0 1px 12px rgba(0,0,0,.75)}
 #section-showroom .stop.center .kicker, #section-showroom .stop.center .hero-line, #section-showroom .stop.center .scroll-cue, #section-showroom .stop.center .credit, #section-showroom .stop.center .close-note{text-shadow:0 1px 12px rgba(0,0,0,.8)}
@@ -1463,26 +1467,34 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 @media (max-width:768px){
   /* Walk machinery ON (same as desktop): fixed stage, 1200vh track,
      fixed overlays, walk nav, progress bar. Nothing is hidden. */
-  /* Panel: centred at the top. Width is the smaller of 88vw and the
-     width that leaves 360px of viewport height for the text + the
-     walknav clearance below it (text ~230px compact + 120px bottom
-     padding + margin), so the text never overlaps the video and the
-     piece's bottom is never hidden behind it. The svh line is the
-     real one on iOS (URL-bar churn); the vh line is the fallback. */
+  /* Panel: centred at the top, a REAL pedestal container (2027-01-02
+     mobile fix). Width is the smaller of 88vw and the width whose 9:16
+     video (87.5% of the panel, desktop-identical, so burgundy strips
+     read as the pedestal) leaves 300px of viewport height for the
+     text + walknav below it — the piece's bottom (89% of the frame)
+     stays above the title. The old rule used 100svh - 360px: on a real
+     iPhone svh is ~660px with the Safari chrome shown, so the panel
+     came out ~169px wide (a small square floating on the corridor)
+     instead of the ~272px the 844px-tall emulation showed. dvh is the
+     real one on iOS (it grows as the URL bar hides while scrolling,
+     so the panel grows with it); the vh line is the fallback. */
   #section-showroom .stop .sr-panel{
     position:absolute;top:0;left:50%;transform:translateX(-50%);
     width:88vw;
-    width:min(88vw, calc((100vh - 360px) * 9 / 16));
-    width:min(88vw, calc((100svh - 360px) * 9 / 16));
+    width:min(88vw, calc((100vh - 300px) * 9 / 16 / 0.875));
+    width:min(88vw, calc((100dvh - 300px) * 9 / 16 / 0.875));
     height:auto;z-index:2;display:block;
     background:linear-gradient(180deg,#33151f 0%,#241019 55%,#1c0510 100%)}
   /* Video: in-flow inside the panel, 9:16, contain — the whole piece
-     visible, never cropped, never stretched. (Desktop uses cover in a
-     wider panel; on a phone the panel is narrow, so cover would crop
-     the piece's sides — contain is the safe 1:1.) */
+     visible, never cropped, never stretched. 87.5% of the panel width
+     (desktop-identical) and centred, so the panel's burgundy shows as
+     strips each side and reads as the pedestal — not a wash around a
+     small video. (Desktop uses cover in a wider panel; on a phone the
+     panel is narrow, so cover would crop the piece's sides — contain
+     is the safe 1:1.) */
   #section-showroom .stop .sr-piece{
     position:relative;inset:auto;top:auto;left:auto;transform:none;
-    width:100%;aspect-ratio:9/16;height:auto;
+    width:87.5%;aspect-ratio:9/16;height:auto;margin:0 auto;
     object-fit:contain;z-index:0;display:block;background:transparent}
   /* Gyre / Aurum scales still apply on mobile (same framing issue).
      The rule above sets transform:none, so re-apply them here — same
@@ -1504,14 +1516,14 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
   /* Text: compact mobile sizes so it fits below the panel. Stops are
      left-aligned on mobile (the ≤820px rule); bottom padding clears
      the two-row walk nav (~100px) + safe area. */
-  #section-showroom .stop{padding-left:20px;padding-right:20px;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+  #section-showroom .stop{padding-left:20px;padding-right:20px;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
   #section-showroom .stop.right{align-items:flex-start;text-align:left}
-  #section-showroom .stop .kicker{margin-bottom:8px}
-  #section-showroom .stop .name{font-size:clamp(40px,11vw,56px);line-height:.98;margin-bottom:4px}
+  #section-showroom .stop .kicker{margin-bottom:6px}
+  #section-showroom .stop .name{font-size:clamp(36px,10vw,48px);line-height:.98;margin-bottom:2px}
   #section-showroom .stop .hero-title{font-size:clamp(44px,12vw,60px)}
-  #section-showroom .stop .vow{font-size:clamp(15px,4vw,17px);margin-bottom:6px}
-  #section-showroom .stop .facts{font-size:11px;margin-bottom:6px}
-  #section-showroom .stop .piece-line{font-size:15px;margin-bottom:8px}
+  #section-showroom .stop .vow{font-size:clamp(14px,3.8vw,16px);margin-bottom:4px}
+  #section-showroom .stop .facts{font-size:11px;line-height:1.7;margin-bottom:4px}
+  #section-showroom .stop .piece-line{font-size:14px;margin-bottom:6px}
   #section-showroom .stop .cta{margin-top:4px;align-self:flex-start}
   /* Dots: slightly larger tap targets on touch. */
   #section-showroom #walknav #index button{width:12px;height:12px}
@@ -1525,7 +1537,7 @@ body.fallback #section-showroom .section, body.fallback #section-showroom #consu
 @media (max-width:520px){
 #section-showroom .fb-beats{grid-template-columns:minmax(0,1fr)}
 #section-showroom #bench-story .beats-grid{grid-template-columns:minmax(0,1fr)}
-#section-showroom .name{font-size:clamp(48px,15vw,72px)}
+#section-showroom .name{font-size:clamp(36px,10vw,48px)}
 #section-showroom #walknav{flex-wrap:wrap;justify-content:space-between}
 #section-showroom #index{order:3;flex-basis:100%}
 #section-showroom #walknav #walknav-name{flex:1 1 auto;min-width:0;max-width:none;text-align:center}
@@ -2246,6 +2258,10 @@ video.addEventListener('progress',function(){
 function markReady(){
   if(state.ready)return;
   state.ready=true;state.readySince=performance.now();
+  /* the walk video was played once below to force buffering (iOS will
+     not buffer a paused video); pause it now that it can play — the
+     scrub loop owns the playhead from here. */
+  try{video.pause()}catch(e){}
   stage.classList.add('ready');
   veilBar.style.width='100%';veilPct.textContent='100%';
   /* 2026-12-31 (QA): belt-and-braces with the visibility:hidden above —
@@ -2255,6 +2271,28 @@ function markReady(){
   log('video ready, readyState',video.readyState,'buffered',video.buffered.length?video.buffered.end(0):0);
 }
 video.addEventListener('canplay',markReady);
+/* 2027-01-02 (mobile fix): iOS Safari does not buffer a paused video
+   (preload="auto" is only a hint; on cellular it may load metadata
+   only), so 'canplay' never fires, the veil never lifts, and seeks land
+   nowhere — the walkthrough sits on the static poster with the veil
+   text ghosting behind the piece content. Force buffering by playing
+   the (muted, playsinline) walk video once; markReady pauses it as
+   soon as it can play, and the scrub loop owns the playhead from
+   there. The veil hides the brief initial playback. */
+try{var _srPlay=video.play();if(_srPlay&&_srPlay.catch)_srPlay.catch(function(){})}catch(e){}
+/* 2027-01-02 (mobile fix): the veil must never ghost over the piece
+   content. If the walk video still has not become ready after 8s
+   (very slow connection, or a browser that will not buffer it), hide
+   the veil anyway — the piece content is the page, and the walk video
+   keeps buffering behind it (or the watchdog falls back to the stills
+   at 20s). This only hides the veil; it does not set state.ready, so
+   the watchdog still engages if the walk never becomes seekable. */
+setTimeout(function(){
+  if(!state.ready&&veil.style.display!=='none'){
+    stage.classList.add('ready');
+    setTimeout(function(){veil.style.display='none'},900);
+  }
+},8000);
 video.addEventListener('loadedmetadata',function(){
   /* initial seek to entrance — proves seekability before the veil lifts */
   try{video.currentTime=0}catch(e){state.errors.push('init-seek:'+e.message)}
